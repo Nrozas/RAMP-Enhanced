@@ -55,7 +55,7 @@ Automatic upstream app updates are disabled. The fork must use its own signing k
 
 ## Release maintainers
 
-See [experimental release packaging](docs/RELEASING.md). The source is currently **1.1.7 (12)**; the initial downloadable development binary is **1.1.6 (11)**. A newer source version does not imply a newer compiled app.
+See [experimental release packaging](docs/RELEASING.md). The current source and downloadable development build are **1.1.9 (14)**. The earlier **1.1.6 (11)** experimental binary is retained in release history. Check the version/build in Settings when reporting an issue.
 
 ## License and attribution
 

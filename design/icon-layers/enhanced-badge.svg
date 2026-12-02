@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="Enhanced E plus badge">
+  <defs>
+    <linearGradient id="mint" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#b5fff1"/><stop offset="1" stop-color="#32b8ee"/>
+    </linearGradient>
+  </defs>
+  <rect x="700" y="734" width="236" height="178" rx="54" fill="url(#mint)" stroke="#10213b" stroke-width="8"/>
+  <rect x="707" y="741" width="222" height="164" rx="47" fill="none" stroke="#efffff" stroke-opacity=".65" stroke-width="3"/>
+  <path d="M740 778H803V796H761V815H797V833H761V854H803V872H740Z" fill="#10213b"/>
+  <path d="M848 796H865V817H886V834H865V855H848V834H827V817H848Z" fill="#10213b"/>
+</svg>

@@ -15,4 +15,4 @@ RAMP_SPARKLE_PUBLIC_KEY = TODO_GENERATE_ENHANCED_SPARKLE_KEY
 RAMP_MANIFEST_URL = https:/$()/getramp.net/manifest.json
 
 // Monotonic integer → CFBundleVersion (Sparkle compares it). release-app.sh passes RAMP_BUILD_NUMBER=<n>.
-RAMP_BUILD_NUMBER = 12
+RAMP_BUILD_NUMBER = 14

@@ -96,7 +96,7 @@ targets:
         INFOPLIST_KEY_LSUIElement: NO
         SWIFT_EMIT_LOC_STRINGS: YES
         LOCALIZATION_PREFERS_STRING_CATALOGS: YES
-        MARKETING_VERSION: "1.1.7"
+        MARKETING_VERSION: "1.1.9"
         CURRENT_PROJECT_VERSION: "$(RAMP_BUILD_NUMBER)"   # Distribution.xcconfig; release-app.sh --build
     scheme:
       testTargets: []
