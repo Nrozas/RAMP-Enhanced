@@ -147,10 +147,10 @@ struct HostsFileWriterTests {
 struct HostsHelperConstantsTests {
     @Test("labels")
     func labels() {
-        #expect(RAMPHostsHelper.label == "sk.tyron.ramp.hostshelper")
-        #expect(RAMPHostsHelper.plistName == "sk.tyron.ramp.hostshelper.plist")
-        #expect(RAMPHostsHelper.appIdentifier == "sk.tyron.ramp")
-        #expect(RAMPHostsHelper.version == "1")
+        #expect(RAMPHostsHelper.label == "local.ramp.enhanced.hostshelper")
+        #expect(RAMPHostsHelper.plistName == "local.ramp.enhanced.hostshelper.plist")
+        #expect(RAMPHostsHelper.appIdentifier == "local.ramp.enhanced")
+        #expect(RAMPHostsHelper.version == "2")
     }
 
     @Test("code signing requirement")

@@ -8,8 +8,10 @@ public struct HostsFileWriter: Sendable {
     public static let systemHostsPath = "/private/etc/hosts"
 
     public let path: URL
+    private let scope: HostsBlock.Scope
 
-    public init(path: URL) {
+    public init(path: URL, scope: HostsBlock.Scope = .standard) {
+        self.scope = scope
         self.path = path
     }
 
@@ -22,7 +24,7 @@ public struct HostsFileWriter: Sendable {
     @discardableResult
     public func apply(names: [String]) throws -> Bool {
         let current = try readCurrent()
-        let merged = try HostsBlock.merge(existing: current.content, names: names)
+        let merged = try HostsBlock.merge(existing: current.content, names: names, scope: scope)
         let newBytes = Array(merged.utf8)
         if newBytes.elementsEqual(current.content.utf8) { return false }
         try replace(with: newBytes, like: current.stat)

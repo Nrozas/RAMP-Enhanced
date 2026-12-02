@@ -63,7 +63,7 @@ public struct LiveUninstallActions: UninstallActions {
 
     public func unregisterHelper() async throws {
         guard systemIntegration else { return }
-        let service = SMAppService.daemon(plistName: "sk.tyron.ramp.hostshelper.plist")
+        let service = SMAppService.daemon(plistName: "local.ramp.enhanced.hostshelper.plist")
         guard service.status == .enabled || service.status == .requiresApproval else { return }
         try await service.unregister()
     }

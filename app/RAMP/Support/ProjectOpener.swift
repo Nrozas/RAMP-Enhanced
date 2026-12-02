@@ -45,18 +45,23 @@ final class ProjectOpener {
 
     // MARK: Actions
 
-    static func browserURL(for vhost: Vhost, port: Int) -> URL? {
-        URL(string: port == 80 ? "http://\(vhost.domain)/" : "http://\(vhost.domain):\(port)/")
+    static func browserURL(for vhost: Vhost, port: Int, httpsPort: Int = 8443) -> URL? {
+        let scheme = vhost.httpsEnabled ? "https" : "http"
+        let selected = vhost.httpsEnabled ? httpsPort : port
+        let suffix = (scheme == "https" && selected == 443) || (scheme == "http" && selected == 80) ? "" : ":\(selected)"
+        return URL(string: "\(scheme)://\(vhost.domain)\(suffix)/")
     }
 
     func openInBrowser(_ vhost: Vhost, config: RampConfig) {
-        guard let url = Self.browserURL(for: vhost, port: config.apache.port) else { return }
+        guard let url = Self.browserURL(for: vhost, port: config.apache.port, httpsPort: config.apache.httpsPort) else { return }
         NSWorkspace.shared.open(url)
     }
 
     func revealInFinder(_ path: String) throws(ProjectOpenerError) {
         let url = try existingFolder(path)
-        NSWorkspace.shared.activateFileViewerSelecting([url])
+        guard NSWorkspace.shared.open(url) else {
+            throw ProjectOpenerError(title: "No se pudo abrir la carpeta", message: path)
+        }
     }
 
     func openInPhpStorm(_ path: String) throws(ProjectOpenerError) {
@@ -85,13 +90,16 @@ final class ProjectOpener {
         }
     }
 
-    /// Opens the vhost's project folder (`ProjectRoot.resolve`: the folder with `.idea` / `.git`, not `www/`).
+    /// Finder opens the configured document root. Only the IDE searches for project metadata.
     func openProject(_ vhost: Vhost, target: ProjectOpenTarget) throws(ProjectOpenerError) {
-        let root = ProjectRoot.resolve(docroot: vhost.docroot, home: FileManager.default.homeDirectoryForCurrentUser,
-                                       fs: LiveFileChecking())
         switch target {
-        case .finder: try revealInFinder(root)
-        case .phpStorm: try openInPhpStorm(root)
+        case .finder:
+            try revealInFinder(vhost.docroot)
+        case .phpStorm:
+            let root = ProjectRoot.resolve(docroot: vhost.docroot,
+                                           home: FileManager.default.homeDirectoryForCurrentUser,
+                                           fs: LiveFileChecking())
+            try openInPhpStorm(root)
         }
     }
 

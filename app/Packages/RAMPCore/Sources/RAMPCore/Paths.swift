@@ -65,6 +65,27 @@ public struct Paths: Sendable, Equatable {
         return Paths(root: root, logs: logs)
     }
 
+    /// Enhanced app and bundled CLI never default to the active RAMP profile.
+    public static func enhanced(environment: [String: String] = ProcessInfo.processInfo.environment) -> Paths {
+        var env = environment
+        let home = FileManager.default.homeDirectoryForCurrentUser.path
+        env["RAMP_HOME"] = env["RAMP_HOME"].flatMap { $0.isEmpty ? nil : $0 } ?? home + "/Library/Application Support/RAMPEnhanced"
+        env["RAMP_LOGS"] = env["RAMP_LOGS"].flatMap { $0.isEmpty ? nil : $0 } ?? home + "/Library/Logs/RAMPEnhanced"
+        let original = standard(environment: [:])
+        if let requested = env["RAMP_HOME"], canonicalPath(requested) == canonicalPath(original.root.path) {
+            env["RAMP_HOME"] = home + "/Library/Application Support/RAMPEnhanced"
+        }
+        if let requested = env["RAMP_LOGS"], canonicalPath(requested) == canonicalPath(original.logs.path) {
+            env["RAMP_LOGS"] = home + "/Library/Logs/RAMPEnhanced"
+        }
+        return standard(environment: env)
+    }
+
+    private static func canonicalPath(_ path: String) -> String {
+        URL(filePath: (path as NSString).expandingTildeInPath).standardizedFileURL.resolvingSymlinksInPath()
+            .path.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+    }
+
     private static func nonEmptyDir(_ path: String) -> URL? {
         path.isEmpty ? nil : URL(filePath: (path as NSString).expandingTildeInPath, directoryHint: .isDirectory)
     }

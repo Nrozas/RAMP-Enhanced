@@ -39,12 +39,13 @@ import Testing
         #expect(text.contains("Listen 80\n"))
         #expect(!text.contains("Listen 127.0.0.1"))
         #expect(!text.contains("Listen [::1]"))
-        #expect(text.contains("<Location \"/\">\n    Require local\n</Location>"))
+        #expect(text.contains("<Location \"/\">\n        AuthMerging And\n        Require local\n    </Location>"))
     }
 
-    @Test func unprivilegedPortKeepsLoopbackListenWithoutLocationGate() throws {
+    @Test func unprivilegedPortKeepsLoopbackListenAndLocalAuthorization() throws {
         let text = try render()
-        #expect(!text.contains("<Location \"/\">"))
+        #expect(text.contains("<Location \"/\">"))
+        #expect(text.contains("AuthMerging And"))
     }
 
     @Test func port443Rejected() {
@@ -254,6 +255,7 @@ enum ApacheGolden {
 
 ServerRoot "/Users/t/Library/Application Support/RAMP/apache/2.4/current"
 PidFile "/Users/t/Library/Application Support/RAMP/run/httpd.pid"
+DefaultRuntimeDir "/Users/t/Library/Application Support/RAMP/run"
 ServerName localhost
 Listen 127.0.0.1:8080
 Listen [::1]:8080
@@ -348,6 +350,10 @@ ProxyTimeout 300
 
 <VirtualHost *:8080>
     ServerName localhost
+    <Location "/">
+        AuthMerging And
+        Require local
+    </Location>
     DocumentRoot "/Users/t/Library/Application Support/RAMP/www/default"
     <Directory "/Users/t/Library/Application Support/RAMP/www/default">
         <FilesMatch "\.php$">

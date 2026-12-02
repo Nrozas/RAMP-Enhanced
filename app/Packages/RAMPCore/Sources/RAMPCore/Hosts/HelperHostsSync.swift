@@ -3,12 +3,13 @@ import RAMPHostsKit
 import Security
 import ServiceManagement
 
-/// Hosts sync through the privileged LaunchDaemon embedded in RAMP.app (`sk.tyron.ramp.hostshelper`),
+/// Hosts sync through the privileged LaunchDaemon embedded in RAMP.app (`local.ramp.enhanced.hostshelper`),
 /// registered with `SMAppService.daemon`. The XPC peer is pinned to the helper's signing identifier and
 /// RAMP's own Team ID; without a team signature (rampctl, ad-hoc builds) this path is unavailable.
 public actor HelperHostsSync: PrivilegedHostsSyncing {
-    public static let helperIdentifier = "sk.tyron.ramp.hostshelper"
+    public static let helperIdentifier = "local.ramp.enhanced.hostshelper"
 
+    public nonisolated let managedScope: HostsBlock.Scope = .enhanced
     private let timeout: Duration
     private var versionChecked = false
     /// One repair attempt per app run (see `repairRegistration`).
@@ -38,6 +39,9 @@ public actor HelperHostsSync: PrivilegedHostsSyncing {
     /// that is reported as `.requiresApproval`, not as an error.
     @discardableResult
     public func register() throws -> HelperStatus {
+        guard Self.ownTeamID() != nil else {
+            throw HostsSyncError.helperUnavailable("Firma la aplicación y el helper con tu equipo de Apple en Xcode para autorizar una sola vez.")
+        }
         do {
             try service.register()
         } catch let error as NSError {

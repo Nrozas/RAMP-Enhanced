@@ -5,6 +5,28 @@ import Testing
 
 /// Per-service API used by the GUI (05-01). Lives in the serialized `StackControllerTests` suite.
 extension StackControllerTests {
+    @Test func listenerChangeRestartsOnlyAffectedService() async throws {
+        let env = try TestEnv()
+        defer { env.cleanup() }
+        let store = ConfigStore(paths: env.paths)
+        let controller = StackController(paths: env.paths, configStore: store,
+            supervisor: ServiceSupervisor(paths: env.paths, cleanupOrphans: false),
+            specProvider: { config, _ in
+                var spec = sleepSpec("listener")
+                spec.listenAddresses = [String(config.apache.port)]
+                return [spec, sleepSpec("untouched")]
+            }, renderer: { _, _ in [] })
+        _ = try await controller.startAll()
+        let before = await controller.status()
+        try await store.update { $0.apache.port = 8080 }
+        let report = try await controller.applyConfigChanges()
+        let after = await controller.status()
+        #expect(report.restarted == [.custom("listener")])
+        #expect(before[.custom("listener")]?.pid != after[.custom("listener")]?.pid)
+        #expect(before[.custom("untouched")]?.pid == after[.custom("untouched")]?.pid)
+        await controller.stopAll()
+    }
+
     @Test func startStopRestartSingleService() async throws {
         let env = try TestEnv()
         defer { env.cleanup() }

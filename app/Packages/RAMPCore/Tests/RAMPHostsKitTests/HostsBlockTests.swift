@@ -18,6 +18,33 @@ let macOSDefaultHosts = """
 
 @Suite("HostsBlock render/merge/parse")
 struct HostsBlockTests {
+    @Test func enhancedRenamePreservesOriginalRAMPAndForeignEntries() throws {
+        let foreign = macOSDefaultHosts + "192.168.1.25\tmanual.local\n"
+        let original = try HostsBlock.merge(existing: foreign, names: ["original.local"])
+        let first = try HostsBlock.merge(existing: original, names: ["vhost.site"], scope: .enhanced)
+        let renamed = try HostsBlock.merge(existing: first, names: ["pruebas.local"], scope: .enhanced)
+        #expect(renamed.hasPrefix(original))
+        #expect(HostsBlock.names(in: renamed) == ["original.local"])
+        #expect(HostsBlock.names(in: renamed, scope: .enhanced) == ["pruebas.local"])
+        #expect(!renamed.contains("vhost.site"))
+        #expect(try HostsBlock.merge(existing: renamed, names: ["pruebas.local"], scope: .enhanced) == renamed)
+        #expect(try HostsBlock.merge(existing: renamed, names: [], scope: .enhanced) == original)
+    }
+
+    @Test func standardUpdatesPreserveEnhancedEntries() throws {
+        let enhanced = try HostsBlock.merge(existing: macOSDefaultHosts, names: ["pruebas.local"], scope: .enhanced)
+        let original = try HostsBlock.merge(existing: enhanced, names: ["original.local"])
+        let edited = try HostsBlock.merge(existing: original, names: ["renamed.local"])
+        #expect(edited.hasPrefix(enhanced))
+        #expect(HostsBlock.names(in: edited, scope: .enhanced) == ["pruebas.local"])
+    }
+
+    @Test func enhancedMalformedBlockIsRejected() {
+        #expect(throws: HostsError.self) {
+            try HostsBlock.merge(existing: "# RAMP ENHANCED BEGIN\n127.0.0.1 test.local\n", names: ["pruebas.local"], scope: .enhanced)
+        }
+    }
+
     static let header = "# RAMP BEGIN — managed by RAMP, do not edit (changes are overwritten)"
 
     static let twoNamesBlock = """

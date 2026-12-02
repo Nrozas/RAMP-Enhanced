@@ -58,13 +58,14 @@ final class AppModel {
     /// Package being installed at launch (first launch / missing packages), shown in Služby; nil otherwise.
     private(set) var launchInstall: InstallProgress?
 
-    init(paths: Paths = .standard()) {
+    var needsEnhancedSetup = false
+    init(paths: Paths = .enhanced()) {
         self.paths = paths
         let store = ConfigStore(paths: paths)
         configStore = store
         let stack = StackController(paths: paths, configStore: store,
-                                    mysqlTmpSocketLink: MySQLTmpSocketLink.standardPath(),
-                                    cliHome: CLIIntegration.automaticHome())   // shims follow every config render
+                                    mysqlTmpSocketLink: nil,
+                                    cliHome: nil)   // shims follow every config render
         self.stack = stack
         let hostsHelper = HostsHelperModel(paths: paths)
         self.hostsHelper = hostsHelper
@@ -100,6 +101,10 @@ final class AppModel {
 
     /// App launch: install missing packages (dev: `RAMP_DEV_MANIFEST`), render configs, start the stack.
     func launch() async {
+        guard FileManager.default.fileExists(atPath: paths.configFile.path) else {
+            needsEnhancedSetup = true
+            return
+        }
         elasticsearch.startScheduler()   // 06-04: ES never autostarts; the scheduler only stops it
         busy.insert("launch")
         defer { busy.remove("launch") }
@@ -108,8 +113,10 @@ final class AppModel {
         var installSucceeded = true
         do {
             // RAMP_DEV_MANIFEST (dev) → else the release manifest baked into Info.plist (08-03; fresh installs only)
-            let dev = ProcessInfo.processInfo.environment["RAMP_DEV_MANIFEST"].flatMap { URL(string: $0) }
-                ?? DistributionConfig.defaultManifestURL
+            let candidate = ProcessInfo.processInfo.environment["RAMP_DEV_MANIFEST"].flatMap { URL(string: $0) }
+            let dev = candidate.flatMap { url in
+                url.isFileURL && !FileManager.default.fileExists(atPath: url.path) ? nil : url
+            } ?? DistributionConfig.defaultManifestURL
             let (progress, continuation) = AsyncStream<InstallProgress>.makeStream()
             let observer = Task { [weak self] in
                 for await event in progress {
@@ -135,8 +142,17 @@ final class AppModel {
             installSucceeded = false
             report(title: String(localized: "Inštalácia balíkov zlyhala"), error: error)
         }
+        // One-time migration from the isolated iteration that disabled domain resolution.
+        let hostsMigrationKey = "enhancedHostsSyncV1.\(paths.root.path)"
+        if !UserDefaults.standard.bool(forKey: hostsMigrationKey) {
+            do {
+                try await configStore.update { $0.hosts.manageHostsFile = true }
+                UserDefaults.standard.set(true, forKey: hostsMigrationKey)
+            } catch { report(title: "No se pudo activar la resolución de dominios", error: error) }
+        }
         await reloadConfig()
-        await terminal.onLaunch(freshInstall: freshInstall && installSucceeded && !(config.installed["php"] ?? [:]).isEmpty)
+        // Enhanced development builds do not install shared terminal shims.
+        _ = freshInstall; _ = installSucceeded
         await services.startAll()
         await syncHosts()
         updates.start()
@@ -175,6 +191,7 @@ final class AppModel {
     /// Brings the /etc/hosts RAMP block in line with ramp.json (helper, else password prompt — only when
     /// something differs). A cancelled prompt is reported, never fatal (03-05).
     func syncHosts() async {
+        guard config.hosts.manageHostsFile else { return }
         await hostsHelper.refreshStatus()
         let state = await vhostService.syncHosts()
         hostsHelper.record(state)

@@ -9,21 +9,25 @@ import RAMPCore
 final class HostsHelperModel {
     private(set) var status: HelperStatus = .notRegistered
     private(set) var lastSync: HostsSyncState?
+    private(set) var approvalError: String?
+    var supportsPersistentApproval: Bool { HelperHostsSync.ownTeamID() != nil }
 
     @ObservationIgnored let helper = HelperHostsSync()
     @ObservationIgnored let syncer: HostsSyncCoordinator
     @ObservationIgnored private var poller: Task<Void, Never>?
 
     init(paths: Paths) {
-        syncer = HostsSyncCoordinator(helper: helper, fallback: AdminPromptHostsSync(paths: paths))
+        // This daemon has an Enhanced-only identity and owns only the Enhanced hosts block.
+        syncer = HostsSyncCoordinator(helper: helper,
+            fallback: AdminPromptHostsSync(paths: paths, scope: .enhanced), scope: .enhanced)
     }
 
     var statusText: String {
         switch status {
-        case .enabled: String(localized: "povolený")
-        case .requiresApproval: String(localized: "čaká na schválenie")
-        case .notRegistered: String(localized: "neregistrovaný")
-        case .notFound: String(localized: "nenájdený v RAMP.app")
+        case .enabled: "Autorizado"
+        case .requiresApproval: "Pendiente de aprobación en macOS"
+        case .notRegistered: "Sin autorizar"
+        case .notFound: "Helper no disponible en esta aplicación"
         }
     }
 
@@ -37,10 +41,13 @@ final class HostsHelperModel {
     /// Registers the daemon (first time → "requires approval") and opens System Settings › Login Items so the
     /// user can switch RAMP on; then polls the status for two minutes (there is no callback API).
     func approve() async {
+        approvalError = nil
         do {
             status = try await helper.register()
         } catch {
+            approvalError = error.localizedDescription
             status = await helper.status
+            return
         }
         guard status != .enabled else { return }
         helper.openApprovalSettings()

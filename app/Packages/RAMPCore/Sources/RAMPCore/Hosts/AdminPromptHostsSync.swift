@@ -25,10 +25,12 @@ public struct AdminPromptHostsSync: HostsSyncing {
     public let paths: Paths
     /// Target hosts file; the system file unless a test passes another one.
     public let hostsPath: String
+    private let scope: HostsBlock.Scope
     private let runner: any AppleScriptRunning
 
     public init(paths: Paths, hostsPath: String = HostsFileWriter.systemHostsPath,
-                runner: (any AppleScriptRunning)? = nil) {
+                runner: (any AppleScriptRunning)? = nil, scope: HostsBlock.Scope = .standard) {
+        self.scope = scope
         self.paths = paths
         self.hostsPath = hostsPath
         self.runner = runner ?? OsascriptRunner(tempDir: paths.tmp)
@@ -36,7 +38,7 @@ public struct AdminPromptHostsSync: HostsSyncing {
 
     public func apply(names: [String]) async throws -> HostsSyncOutcome {
         let current = try HostsFileWriter(path: URL(filePath: hostsPath)).read()
-        let merged = try HostsBlock.merge(existing: current, names: names)
+        let merged = try HostsBlock.merge(existing: current, names: names, scope: scope)
         if merged == current { return .unchanged }
 
         let fm = FileManager.default

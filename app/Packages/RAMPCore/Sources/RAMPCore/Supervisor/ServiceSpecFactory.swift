@@ -25,7 +25,8 @@ public enum ServiceSpecFactory {
             specs.append(ServiceSpec(
                 id: .apache, executable: httpd, arguments: base + ["-DFOREGROUND"],
                 workingDirectory: paths.root,
-                ports: [config.apache.port], listenAddresses: config.apache.listenAddresses,
+                ports: [config.apache.port] + (config.vhosts.contains { $0.enabled && $0.httpsEnabled } ? [config.apache.httpsPort] : []),
+                listenAddresses: config.apache.lanEnabled ? ["0.0.0.0"] : config.apache.listenAddresses,
                 readiness: .tcp(host: connectHost(config.apache.listenAddresses.first ?? "127.0.0.1"),
                                 port: config.apache.port),
                 readinessTimeout: .seconds(15), stopSignal: SIGTERM, stopTimeout: .seconds(10),

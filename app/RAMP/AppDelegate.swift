@@ -31,9 +31,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return
         }
         Self.instanceLock = lock
-        AppUpdater.shared.start()   // 08-03 Sparkle (no-op in DEBUG / unconfigured builds)
+        // Enhanced development builds do not run the upstream app updater.
         Task { await model.launch() }
-        Task { await HelperUpgradeCheck.run(model.hostsHelper.helper) }   // 08-03 helper after app update
+        // Shared hosts-helper upgrade disabled in this isolated iteration.
     }
 
     /// Held for the whole process lifetime (released by the kernel when RAMP exits).

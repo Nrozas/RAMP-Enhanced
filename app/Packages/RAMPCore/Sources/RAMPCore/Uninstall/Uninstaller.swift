@@ -172,7 +172,7 @@ public struct UninstallPlanner: Sendable {
             kinds.append((.removeHostsBlock, "Remove the # RAMP block from /etc/hosts"))
         }
         if options.unregisterHelper {
-            kinds.append((.unregisterHelper, "Unregister the hosts helper daemon (sk.tyron.ramp.hostshelper)"))
+            kinds.append((.unregisterHelper, "Unregister the hosts helper daemon (local.ramp.enhanced.hostshelper)"))
         } else {
             notes.append("Hosts helper daemon is not unregistered here (app only)")
         }
@@ -374,7 +374,7 @@ public struct Uninstaller: Sendable {
     }
 
     public static let manualHostsCleanup = "sudo sed -i '' '/^# RAMP BEGIN/,/^# RAMP END/d' /etc/hosts"
-    public static let manualHelperCleanup = "sudo launchctl bootout system/sk.tyron.ramp.hostshelper"
+    public static let manualHelperCleanup = "sudo launchctl bootout system/local.ramp.enhanced.hostshelper"
     public static let manualShellCleanup = "Remove the '# >>> RAMP >>>' … '# <<< RAMP <<<' block from ~/.zprofile, ~/.zshrc, "
         + "~/.bash_profile, ~/.profile and drop the '# [RAMP disabled MAMP] ' prefix from MAMP lines"
     public static let manualLoginItemCleanup = "System Settings › General › Login Items & Extensions → remove RAMP"

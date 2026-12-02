@@ -3,14 +3,14 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleIdentifier</key>
-	<string>sk.tyron.ramp.hostshelper</string>
+	<string>local.ramp.enhanced.hostshelper</string>
 	<key>CFBundleName</key>
-	<string>sk.tyron.ramp.hostshelper</string>
+	<string>local.ramp.enhanced.hostshelper</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleShortVersionString</key>
 	<string>1.0</string>
 	<key>CFBundleVersion</key>
-	<string>1</string>
+	<string>2</string>
 </dict>
 </plist>

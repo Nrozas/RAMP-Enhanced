@@ -19,6 +19,8 @@ struct VhostDraft: Identifiable, Equatable {
     var enabled: Bool
     /// UI folder; "" = ungrouped.
     var group: String
+    var httpsEnabled = false
+    var lanEnabled = false
 
     static func new() -> VhostDraft {
         VhostDraft(id: UUID(), isNew: true, domain: "", aliases: [], docroot: "", phpBranch: nil, enabled: true,
@@ -40,11 +42,13 @@ struct VhostDraft: Identifiable, Equatable {
     init(_ vhost: Vhost) {
         self.init(id: vhost.id, isNew: false, domain: vhost.domain, aliases: vhost.aliases.map { Alias(name: $0) },
                   docroot: vhost.docroot, phpBranch: vhost.phpBranch, enabled: vhost.enabled, group: vhost.group ?? "")
+        httpsEnabled = vhost.httpsEnabled
+        lanEnabled = vhost.lanEnabled
     }
 
     var vhost: Vhost {
         Vhost(id: id, domain: domain, aliases: aliases.map(\.name), docroot: docroot, phpBranch: phpBranch,
-              enabled: enabled, group: Vhost.normalizeGroup(group))
+              enabled: enabled, group: Vhost.normalizeGroup(group), httpsEnabled: httpsEnabled, lanEnabled: lanEnabled)
     }
 }
 
@@ -222,10 +226,7 @@ final class VhostsModel {
         return reason
     }
 
-    var showHelperBanner: Bool {
-        guard let app, config.hosts.manageHostsFile else { return false }
-        return app.hostsHelper.status != .enabled
-    }
+    var showHelperBanner: Bool { false } // Enhanced uses its own hosts block and the macOS password prompt.
 
     func normalizedDomain(_ input: String) -> String {
         Vhost.normalizeDomain(input, tld: config.hosts.defaultTLD)

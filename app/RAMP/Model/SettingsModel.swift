@@ -13,6 +13,7 @@ final class SettingsModel {
 
     /// Stack settings draft (text fields → validated on save).
     struct Draft: Equatable {
+        var profile: PortProfile = .custom
         var apachePort = ""
         var defaultPHP: String?
         var tld = ""
@@ -31,6 +32,7 @@ final class SettingsModel {
     private(set) var loaded = Draft()
     private(set) var errors: [Field: String] = [:]
     private(set) var isSaving = false
+    var networkSaving = false
     /// Transient "Uložené" confirmation.
     private(set) var savedAt: Date?
 
@@ -46,6 +48,7 @@ final class SettingsModel {
     func load(force: Bool = false) {
         guard let config = app?.config else { return }
         let fresh = Draft(
+            profile: config.portProfile ?? PortProfile.inferred(http: config.apache.port, https: config.apache.httpsPort, mysql: config.mysql.port, redis: config.redis.port),
             apachePort: String(config.apache.port),
             defaultPHP: config.apache.defaultPHP,
             tld: config.hosts.defaultTLD,
@@ -60,6 +63,15 @@ final class SettingsModel {
 
     func revert() {
         draft = loaded
+        errors = [:]
+    }
+
+    func selectProfile(_ profile: PortProfile) {
+        draft.profile = profile
+        guard let ports = profile.ports else { return }
+        draft.apachePort = String(ports[0])
+        draft.mysqlPort = String(ports[2])
+        draft.redisPort = String(ports[3])
         errors = [:]
     }
 
@@ -95,6 +107,11 @@ final class SettingsModel {
         if errors[.mysqlPort] == nil, mysql == apache { errors[.mysqlPort] = duplicate }
         if errors[.redisPort] == nil, redis == apache || redis == mysql { errors[.redisPort] = duplicate }
 
+        if let https = app?.config.apache.httpsPort {
+            if apache == https { errors[.apachePort] = duplicate }
+            if mysql == https { errors[.mysqlPort] = duplicate }
+            if redis == https { errors[.redisPort] = duplicate }
+        }
         let tld = draft.tld.trimmingCharacters(in: CharacterSet(charactersIn: ". \t\n")).lowercased()
         if tld.wholeMatch(of: /[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?/) == nil {
             errors[.tld] = String(localized: "TLD môže obsahovať len písmená, číslice a pomlčku (napr. local)")
@@ -119,12 +136,26 @@ final class SettingsModel {
 
     /// "Uložiť": ramp.json → `applyConfigChanges()` (Apache graceful / service restart per 02-05) → hosts sync.
     func save() async {
-        guard let app, !isSaving, let v = validate() else { return }
+        guard let app, !isSaving, !networkSaving, let v = validate() else { return }
         isSaving = true
         defer { isSaving = false }
+        savedAt = nil
+        let current = try? await app.configStore.load()
+        guard let current else { app.report(title: "Configuración", message: "No se pudo leer ramp.json."); return }
+        let checks: [(Field, Int, Int, [String], String)] = [
+            (.apachePort, v.apachePort, current.apache.port, current.apache.lanEnabled ? ["0.0.0.0"] : current.apache.listenAddresses, "Apache"),
+            (.mysqlPort, v.mysqlPort, current.mysql.port, [current.mysql.bindAddress], "MySQL"),
+            (.redisPort, v.redisPort, current.redis.port, [current.redis.bindAddress], "Redis")]
+        for (field, port, old, addresses, name) in checks where port != old {
+            let status = await Task.detached { PortProbe.check(port: port, addresses: addresses, serviceName: name) }.value
+            if case .inUse(let conflict) = status { errors[field] = conflict.description }
+        }
+        guard errors.isEmpty else { return }
+        let profile = draft.profile
         let hostsWasManaged = app.config.hosts.manageHostsFile
         do {
             try await app.configStore.update { config in
+                config.portProfile = profile
                 config.apache.port = v.apachePort
                 config.apache.defaultPHP = v.defaultPHP
                 config.hosts.defaultTLD = v.tld
@@ -139,8 +170,10 @@ final class SettingsModel {
             app.report(title: String(localized: "Nastavenia sa nepodarilo uložiť"), error: error)
             return
         }
+        var applied = false
         do {
             let report = try await app.stack.applyConfigChanges()
+            applied = report.errors.isEmpty
             if !report.errors.isEmpty {
                 app.report(title: String(localized: "Niektoré služby odmietli novú konfiguráciu"),
                            message: report.errors.sorted { $0.key.description < $1.key.description }
@@ -161,6 +194,6 @@ final class SettingsModel {
             await app.syncHosts()
         }
         load(force: true)
-        savedAt = .now
+        savedAt = applied ? .now : nil
     }
 }

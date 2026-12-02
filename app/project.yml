@@ -26,12 +26,18 @@ settings:
     SUPPORTS_MACCATALYST: NO
     ENABLE_HARDENED_RUNTIME: YES
     CODE_SIGN_STYLE: Automatic
-    # Tyron s.r.o. company team (Apple Development for Debug; Developer ID is Phase 8).
+    # Local developer team: application, CLI and hosts helper must use the same signing team.
     CODE_SIGN_IDENTITY: "Apple Development"
-    DEVELOPMENT_TEAM: S25RFUK37U
-  # Release = Developer ID (08-03): manual style, secure timestamp. Debug stays Apple Development/automatic.
+    DEVELOPMENT_TEAM: QHBM5UN2J4
+  # Persistent hosts authorization requires app and helper signed by the same Apple team.
+  # Release still requires a real Developer ID identity and a configured team.
   # app/scripts/release-app.sh --dry-run overrides these on the command line (no Developer ID cert yet).
   configs:
+    Debug:
+      CODE_SIGN_STYLE: Automatic
+      CODE_SIGN_IDENTITY: "Apple Development"
+      DEVELOPMENT_TEAM: QHBM5UN2J4
+      ENABLE_HARDENED_RUNTIME: NO
     Release:
       CODE_SIGN_STYLE: Manual
       CODE_SIGN_IDENTITY: "Developer ID Application"
@@ -49,7 +55,7 @@ targets:
           - Info.plist
           - "*.xcconfig"
       # launchd plist for SMAppService.daemon — Contents/Library/LaunchDaemons, no code sign on copy.
-      - path: RAMP/LaunchDaemons/sk.tyron.ramp.hostshelper.plist
+      - path: RAMP/LaunchDaemons/local.ramp.enhanced.hostshelper.plist
         buildPhase:
           copyFiles:
             destination: wrapper
@@ -64,7 +70,7 @@ targets:
     dependencies:
       - package: RAMPCore
       - package: Sparkle   # 08-03
-      # Privileged helper → Contents/MacOS/sk.tyron.ramp.hostshelper (code sign on copy).
+      # Privileged helper → Contents/MacOS/local.ramp.enhanced.hostshelper (code sign on copy).
       - target: RAMPHostsHelper
         embed: true
         codeSign: true
@@ -78,8 +84,8 @@ targets:
           destination: executables
     settings:
       base:
-        PRODUCT_NAME: RAMP
-        PRODUCT_BUNDLE_IDENTIFIER: sk.tyron.ramp
+        PRODUCT_NAME: RAMPEnhanced
+        PRODUCT_BUNDLE_IDENTIFIER: local.ramp.enhanced
         CODE_SIGN_ENTITLEMENTS: RAMP/RAMP.entitlements
         GENERATE_INFOPLIST_FILE: YES
         # custom keys (SU*, RAMPDefaultManifestURL) merged into the generated plist (08-03)
@@ -90,7 +96,7 @@ targets:
         INFOPLIST_KEY_LSUIElement: NO
         SWIFT_EMIT_LOC_STRINGS: YES
         LOCALIZATION_PREFERS_STRING_CATALOGS: YES
-        MARKETING_VERSION: "1.1.4"
+        MARKETING_VERSION: "1.1.7"
         CURRENT_PROJECT_VERSION: "$(RAMP_BUILD_NUMBER)"   # Distribution.xcconfig; release-app.sh --build
     scheme:
       testTargets: []
@@ -134,8 +140,8 @@ targets:
         product: RAMPHostsKit
     settings:
       base:
-        PRODUCT_NAME: sk.tyron.ramp.hostshelper
-        PRODUCT_BUNDLE_IDENTIFIER: sk.tyron.ramp.hostshelper
+        PRODUCT_NAME: local.ramp.enhanced.hostshelper
+        PRODUCT_BUNDLE_IDENTIFIER: local.ramp.enhanced.hostshelper
         INFOPLIST_FILE: RAMPHostsHelper/Info.plist
         CREATE_INFOPLIST_SECTION_IN_BINARY: YES
         GENERATE_INFOPLIST_FILE: NO

@@ -11,10 +11,10 @@ import Foundation
 
 /// Identifiers shared by the app and the helper.
 public enum RAMPHostsHelper {
-    public static let label = "sk.tyron.ramp.hostshelper"
+    public static let label = "local.ramp.enhanced.hostshelper"
     public static let plistName = label + ".plist"
-    public static let appIdentifier = "sk.tyron.ramp"
-    public static let version = "1"
+    public static let appIdentifier = "local.ramp.enhanced"
+    public static let version = "2"
 
     /// Code-signing requirement pinning a peer to an exact identifier and Team ID.
     /// - Throws: `HostsError.invalidTeamID` unless `teamID` matches `^[A-Z0-9]{10}$`;

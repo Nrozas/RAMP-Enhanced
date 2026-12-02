@@ -20,7 +20,7 @@ public struct VhostConfigGenerator: Sendable {
     public func files() throws -> [GeneratedFile] {
         let port = config.apache.port
         try GeneratorSupport.validatePort(port, key: "apache.port")
-        if port == 443 { throw GeneratorError.invalidValue(key: "apache.port", value: "443 (SSL is not supported)") }
+        if port == 443 { throw GeneratorError.invalidValue(key: "apache.port", value: "443 (use apache.httpsPort for HTTPS)") }
 
         var rendered: [(domain: String, file: GeneratedFile)] = []
         for vhost in config.vhosts where vhost.enabled {
@@ -45,6 +45,7 @@ public struct VhostConfigGenerator: Sendable {
         var t = ConfigText(dialect: .apache, separator: " ", commentPrefix: "#")
         try t.block("<VirtualHost *:\(port)>", "</VirtualHost>") { v in
             try v.directive("ServerName", domain)
+            try LocalNetwork.access(&v, lan: config.apache.lanEnabled && vhost.lanEnabled)
             if !aliases.isEmpty { try v.directive("ServerAlias", aliases.joined(separator: " ")) }
             try v.directive("DocumentRoot", docroot, quoted: true)
             try v.block("<Directory \(try v.quote(docroot))>", "</Directory>") { d in
@@ -61,6 +62,21 @@ public struct VhostConfigGenerator: Sendable {
                 }
             }
             try v.directive("ErrorLog", paths.log("apache-\(domain)-error.log"))
+        }
+        if vhost.httpsEnabled {
+            let tlsPort = config.apache.httpsPort
+            try GeneratorSupport.validatePort(tlsPort, key: "apache.httpsPort")
+            guard tlsPort != port else { throw EnhancedError.message("HTTP and HTTPS ports must differ.") }
+            var secure = vhost
+            secure.httpsEnabled = false
+            let body = try render(secure, domain: domain, port: tlsPort)
+            let certs = LocalCertificates(paths: paths)
+            // ConfigText quotes certificate paths below; never interpolate unvalidated paths.
+            var ssl = ConfigText(dialect: .apache, separator: " ", commentPrefix: "#")
+            try ssl.directive("SSLEngine", "on")
+            try ssl.directive("SSLCertificateFile", certs.certificate(vhost))
+            try ssl.directive("SSLCertificateKeyFile", certs.key(vhost))
+            return t.rendered + body.replacingOccurrences(of: "</VirtualHost>", with: ssl.rendered + "</VirtualHost>")
         }
         return t.rendered
     }

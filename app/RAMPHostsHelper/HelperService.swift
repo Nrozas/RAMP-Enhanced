@@ -53,7 +53,7 @@ final class IdleExit: Sendable {
 /// hostnames are validated by RAMPHostsKit before anything is written. All writes are serialized on `queue`.
 /// Sendable without `@unchecked`: only immutable, Sendable stored properties.
 final class HelperService: NSObject, RAMPHostsHelperProtocol, Sendable {
-    private let queue = DispatchQueue(label: "sk.tyron.ramp.hostshelper.write")
+    private let queue = DispatchQueue(label: "local.ramp.enhanced.hostshelper.write")
     private let idle: IdleExit
 
     init(idle: IdleExit) {
@@ -77,7 +77,7 @@ final class HelperService: NSObject, RAMPHostsHelperProtocol, Sendable {
         queue.async { [idle] in
             defer { idle.end() }
             do {
-                let writer = HostsFileWriter(path: URL(filePath: HostsFileWriter.systemHostsPath))
+                let writer = HostsFileWriter(path: URL(filePath: HostsFileWriter.systemHostsPath), scope: .enhanced)
                 let changed = try writer.apply(names: names)
                 if changed { Self.flushDNSCache() }
                 helperLog.notice("setHostsBlock: \(names.count) names, \(changed ? "changed" : "unchanged", privacy: .public)")

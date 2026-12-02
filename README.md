@@ -1,150 +1,62 @@
-# RAMP
+# RAMP Enhanced
 
-**English** · [Slovensky](./README.sk.md)
+Community fork of [Tyron s.r.o.'s RAMP](https://github.com/Tyron-s-r-o/ramp), a native macOS local development stack. This fork adds configurable port profiles, a selectable localhost folder, private-network access and per-project HTTPS.
 
-RAMP is a native macOS app (SwiftUI, menu bar + window) that replaces MAMP PRO for local PHP development.
-It installs and supervises Apache 2.4, PHP-FPM 7.3 and 8.1–8.5 (via `mod_proxy_fcgi`), MySQL 9.7 LTS,
-Redis and phpMyAdmin, plus optional Elasticsearch — no Homebrew, no manual installs.
+**Experimental software — macOS 27 or later, Apple Silicon (arm64).** The first downloadable build is a development build, not a Developer ID signed/notarized distribution. Keep backups before importing existing installations. This project is independent of the original maintainers.
 
-> **Status: feature-complete, not released yet.** The GUI, vhosts, PHP management, Elasticsearch, service
-> updates, the MAMP PRO migration wizard and uninstall are all implemented (see [Status](#status)). What's
-> left: a signed, notarized public release (Sparkle keys pending), and running the MAMP PRO migration against
-> a real MAMP PRO installation. There is no downloadable build yet.
+## Download
 
-![RAMP main window](./docs/screenshots/main-window.png)
+Download the application ZIP and its SHA-256 checksum from [GitHub Releases](https://github.com/Nrozas/RAMP-Enhanced/releases). The ZIP filename and release notes identify the actual application version and build number. The source branch can be newer than the existing binary; check the release notes.
 
-## Why
+Extract the ZIP and move `RAMPEnhanced.app` to Applications. macOS may require explicit approval under System Settings → Privacy & Security because this experimental build is not notarized. Do not disable Gatekeeper globally. If macOS refuses the development build on your computer, build from source instead and report the exact error.
 
-MAMP PRO runs PHP through `mod_fastcgi`, which forks PHP children from Apache; after a graceful restart
-(e.g. saving settings) macOS kills those forks (`objc … fork() was called … Crashing instead`) and the
-stack goes down. RAMP runs PHP-FPM as separate supervised processes and talks to them over Unix sockets,
-so there is nothing to fork.
+The app downloads the stack services separately from the upstream `getramp.net` manifest and verifies their checksums. These service binaries are not included in the application ZIP. Their availability and licensing remain separate from this fork; see [third-party licenses](THIRD_PARTY_LICENSES.md).
 
-## Status
+## Features
 
-| Area | State |
-|---|---|
-| Relocatable arm64 builds (PHP 7.3/8.1–8.5 + extensions, Apache, Redis), MySQL/phpMyAdmin packaging, `manifest.json` | done |
-| Swift core: layout, `ramp.json`, config generators, package installer, service supervisor | done |
-| Vhost model, validation, `<VirtualHost>` generation, privileged `/etc/hosts` helper | done |
-| php.ini layers, OPcache / APCu / Xdebug settings, extension catalog, phpMyAdmin | done |
-| Elasticsearch: settings, install, start/stop, auto-stop scheduler | done |
-| Full GUI (Services, Vhosts, PHP, Logs, Database, Settings, menu bar) | done |
-| Hosts sync + vhost apply from the app, PHP manager, phpMyAdmin auto-login | done |
-| Service updates with rollback, MAMP PRO import wizard, in-app uninstall | done |
-| `rampctl` CLI (`install`, `up`, `status`, `reload`, `paths`, …) | done |
-| MAMP PRO migration run against a real (non-synthetic) MAMP PRO installation | pending |
-| Developer ID signing, notarization, public GitHub release | pending |
-| Sparkle app updates | pending — needs signing keys |
+- HTTP/MySQL/Redis profiles: standard `80 / 3306 / 6379`, alternative `8080 / 13306 / 16379`, or custom ports.
+- HTTPS port presets `443` and `8443`, saved separately from the other ports.
+- Separate LAN and HTTPS settings sections and independent save actions.
+- Vhosts, PHP selection, project grouping, database tools and service management inherited from RAMP.
+- Finder opens the exact document root configured for a vhost.
+- Automatic local domain mapping in a dedicated `# RAMP ENHANCED BEGIN/END` hosts block. The original RAMP block is preserved.
+- Dedicated, code-signature-pinned hosts helper. Persistent approval requires a valid team-signed application/helper and macOS approval. If unavailable, domain updates use the per-operation administrator prompt.
+- Local HTTPS certificates and a private CA. Trusting the public CA certificate is a separate, explicit action. Private keys never belong in the repository or release ZIP.
 
-## Requirements
+Enhanced keeps its runtime under `~/Library/Application Support/RAMPEnhanced` and its logs under `~/Library/Logs/RAMPEnhanced`. The original RAMP data remains separate. Two installations cannot use the same TCP ports at the same time.
 
-- macOS 27 or newer, **Apple Silicon only**
-- An administrator password once, to approve the helper that edits `/etc/hosts`
-- Ports 80 (Apache), 3306 (MySQL) and 6379 (Redis) free — stop MAMP's servers first
+## Import from original RAMP
 
-## Install (planned)
+The included importer is intentionally conservative: it requires the exact same MySQL version and no existing project databases in Enhanced. It preserves project files in their original folders, imports vhost settings and offline MySQL/Redis data, and keeps the previous Enhanced data/configuration as a rollback backup. Existing Enhanced vhosts are retained; domain conflicts stop the import.
 
-1. Download the notarized `RAMP.zip` from the GitHub Releases page.
-2. Move `RAMP.app` to `/Applications` and open it.
-3. On first launch RAMP downloads the services listed in its manifest (checksums verified) into
-   `~/Library/Application Support/RAMP`.
-4. Approve the hosts helper in **System Settings › General › Login Items & Extensions**.
+First inspect the proposed import:
 
-Until the first release, build from source (below).
-
-## Migrating from MAMP PRO
-
-An import wizard reads your MAMP PRO setup:
-
-1. Reads MAMP PRO's Apache config: vhosts, aliases, document roots, PHP version per host; shows a dry-run plan.
-2. Copies the MySQL data directory **without binlogs**, upgrades it 8.0 → 8.4 → 9.7 in RAMP's own datadir
-   (falls back to per-database `mysqldump` if needed). Resumable.
-3. Asks you to stop MAMP's MySQL while the copy runs.
-
-MAMP's files and data are **never modified**. Your project folders are never touched.
-
-The wizard is implemented and verified against a synthetic MySQL 8.0 → 9.7 upgrade; running it against a real
-MAMP PRO installation is the last verification step before general use.
-
-## Daily use
-
-- **Menu bar**: service status, start/stop, quick actions (open localhost, logs folder), Xdebug/update
-  indicator, OPcache clear and the vhost list.
-- **Vhosts**: domain (e.g. `project.local`), aliases, document root, PHP version per vhost. The TLD is
-  configurable (default `.local`); RAMP writes both `127.0.0.1` and `::1` into a marked block in `/etc/hosts`.
-- **PHP**: one set of php.ini defaults for all versions → global override → per-version override.
-  OPcache/APCu settings, Xdebug off by default (not even loaded) with a per-version toggle.
-- **Logs**: one log per service in `~/Library/Logs/RAMP`.
-- phpMyAdmin at `http://localhost/phpmyadmin`, with auto-login over the local socket.
-
-![Vhost editor](./docs/screenshots/vhosts.png)
-
-## Updates
-
-- **Services**: checked against the manifest at launch; updates install side by side, switch the `current`
-  symlink, health-check and roll back on failure. A dump is made before a MySQL major upgrade.
-- **App**: Sparkle (signed appcast) — pending signing keys.
-
-## Uninstall
-
-In-app uninstall removes services, generated configs, databases (optional dump to the Desktop first), the
-hosts block, the helper and the login item. **Project folders are never deleted.**
-
-## Non-goals
-
-- SSL / port 443 — not needed on localhost
-- nginx — RAMP uses Apache, like typical production servers
-- Intel Macs, Windows, Linux
-- Homebrew or any other runtime dependency
-- `mod_php` / `mod_fastcgi`
-
-## Building from source
-
-Binaries (needs Xcode 27 command line tools; Homebrew is used **only** for build-time tools):
-
-```bash
-build/build-all.sh              # deps → PHP → extensions → Apache → Redis → MySQL → phpMyAdmin → package → manifest
-build/third-party-licenses.sh   # regenerate THIRD_PARTY_LICENSES.md from build/versions.env
+```sh
+python3 tools/migrate-ramp.py
 ```
 
-See [build/README.md](./build/README.md) for individual steps. All versions and checksums are pinned in
-[build/versions.env](./build/versions.env).
+Quit **both** applications and stop all their services, then apply:
 
-App:
-
-```bash
-cd app
-xcodegen                         # generates RAMP.xcodeproj from project.yml
-open RAMP.xcodeproj              # Debug scheme installs from the local build/dist/manifest.json
-cd Packages/RAMPCore && swift test
-swift run rampctl status         # or: install --manifest <url|path>, up, reload, paths
+```sh
+python3 tools/migrate-ramp.py --apply
 ```
 
-## Architecture
+The importer uses APFS copy-on-write clones and compares file SHA-256 hashes before changing the destination. It refuses to overwrite an existing destination project database and does not migrate a saved remote-connection vault automatically. Backups and `RESTORE.txt` are under the Enhanced runtime's `backups/ramp-import-*` directory. Do not delete the original RAMP installation until your projects and databases have been checked in Enhanced.
 
-```
-~/Library/Application Support/RAMP/
-├── ramp.json               # all settings (vhosts, PHP, ports, TLD) — the single source of truth
-├── php/8.3/current -> ../8.3.x   # installed packages, versioned, `current` symlink per branch
-├── apache/ mysql/ redis/ phpmyadmin/
-├── conf/                   # generated: apache/httpd.conf + vhosts/, php/<ver>/, mysql/<major>/my.cnf, redis/
-├── run/                    # PHP-FPM + MySQL sockets, pid files
-├── mysql-data/ redis-data/ elasticsearch-data/
-└── www/default/            # http://localhost/
-~/Library/Logs/RAMP/        # one log per service
-```
+This is an offline physical import for matching MySQL versions, not a general MySQL upgrade tool or an independent backup against disk failure. Projects may still contain explicit database socket paths, credentials or URLs that require updating.
 
-- **RAMPCore** (Swift package): `Paths`, `ramp.json` model + `ConfigStore`, config generators, package
-  installer (manifest, sha256, safe `.tar.xz` extraction), `ServiceSupervisor` (auto-restart with backoff).
-- **RAMP.app**: SwiftUI app + embedded privileged helper (XPC, code-signature pinned) that can only rewrite
-  RAMP's block in `/etc/hosts`.
-- **rampctl**: CLI over the same core.
-- **build/**: reproducible arm64 builds of every service; binaries live outside the app bundle so they update
-  independently.
+## Build from source
 
-## License
+Open `app/RAMP.xcodeproj` in Xcode 27 with the macOS 27 SDK, select scheme **RAMP** and your own Apple development team for the app, CLI and helper. The product is `RAMPEnhanced.app`. Dependencies are resolved through Swift Package Manager. Source builds require a suitable Mac and Xcode; this project does not build on Windows or Linux.
 
-RAMP is released under the [MIT License](./LICENSE). The services it installs are separate programs under
-their own licenses (Apache-2.0, PHP License, GPLv2, AGPLv3, …) — see
-[THIRD_PARTY_LICENSES.md](./THIRD_PARTY_LICENSES.md), including source-code links for copyleft components.
+For a local ad-hoc build you can override signing, but the persistent privileged helper will be unavailable. Never weaken the helper's peer-signature checks to accommodate an unsigned build.
+
+Automatic upstream app updates are disabled. The fork must use its own signing keys before enabling an update feed. GitHub workflows are manual-only; pushing source does not start a build or publish a release.
+
+## Release maintainers
+
+See [experimental release packaging](docs/RELEASING.md). The source is currently **1.1.7 (12)**; the initial downloadable development binary is **1.1.6 (11)**. A newer source version does not imply a newer compiled app.
+
+## License and attribution
+
+The application source is distributed under the [MIT License](LICENSE), preserving the original copyright notice. The original project and its contributors are credited above. Bundled/downloaded components have their own licenses; see [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) and `build/licenses/`.

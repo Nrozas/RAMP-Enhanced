@@ -1,4 +1,5 @@
 import SwiftUI
+import AppKit
 import RAMPCore
 
 /// Domain cell: primary name + aliases in secondary text.
@@ -56,6 +57,12 @@ struct VhostActions: View {
             Label("Otvoriť v prehliadači", systemImage: "safari")
         }
         .help("Otvoriť v prehliadači")
+        Button("Copiar URL") {
+            if let url = ProjectOpener.browserURL(for: vhost, port: model.config.apache.port, httpsPort: model.config.apache.httpsPort) {
+                NSPasteboard.general.clearContents()
+                NSPasteboard.general.setString(url.absoluteString, forType: .string)
+            }
+        }
         Button { model.open(vhost, target: .finder) } label: {
             Label("Zobraziť vo Finderi", systemImage: "folder")
         }

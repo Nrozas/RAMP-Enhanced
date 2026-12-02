@@ -25,9 +25,6 @@ on:
         description: "Publish a GitHub Release (requires approval of the 'release' environment)"
         type: boolean
         default: false
-  schedule:
-    # weekly rebuild/validation (upstream bumps land as versions.env PRs); never publishes, never signs
-    - cron: "17 3 * * 1"
 
 permissions:
   contents: read

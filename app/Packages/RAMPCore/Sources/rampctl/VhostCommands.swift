@@ -66,10 +66,10 @@ struct DetachedVhostApplier: VhostConfigApplying {
 func hostsSyncer(paths: Paths) -> HostsSyncCoordinator {
     if let file = ProcessInfo.processInfo.environment["RAMP_HOSTS_FILE"], !file.isEmpty {
         let url = URL(filePath: (file as NSString).expandingTildeInPath)
-        return HostsSyncCoordinator(helper: nil, fallback: DirectHostsSync(path: url),
-                                    reader: { try DirectHostsSync(path: url).read() })
+        return HostsSyncCoordinator(helper: nil, fallback: DirectHostsSync(path: url, scope: .enhanced),
+                                    reader: { try DirectHostsSync(path: url).read() }, scope: .enhanced)
     }
-    return HostsSyncCoordinator(helper: nil, fallback: AdminPromptHostsSync(paths: paths))
+    return HostsSyncCoordinator(helper: nil, fallback: AdminPromptHostsSync(paths: paths, scope: .enhanced), scope: .enhanced)
 }
 
 private func describe(_ state: HostsSyncState) -> String {

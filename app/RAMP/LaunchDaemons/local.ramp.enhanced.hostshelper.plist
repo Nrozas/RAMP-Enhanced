@@ -3,17 +3,17 @@
 <plist version="1.0">
 <dict>
 	<key>Label</key>
-	<string>sk.tyron.ramp.hostshelper</string>
+	<string>local.ramp.enhanced.hostshelper</string>
 	<key>BundleProgram</key>
-	<string>Contents/MacOS/sk.tyron.ramp.hostshelper</string>
+	<string>Contents/MacOS/local.ramp.enhanced.hostshelper</string>
 	<key>MachServices</key>
 	<dict>
-		<key>sk.tyron.ramp.hostshelper</key>
+		<key>local.ramp.enhanced.hostshelper</key>
 		<true/>
 	</dict>
 	<key>AssociatedBundleIdentifiers</key>
 	<array>
-		<string>sk.tyron.ramp</string>
+		<string>local.ramp.enhanced</string>
 	</array>
 </dict>
 </plist>

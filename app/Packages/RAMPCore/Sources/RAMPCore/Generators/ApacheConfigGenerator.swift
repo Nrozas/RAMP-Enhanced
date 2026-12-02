@@ -2,7 +2,7 @@ import Foundation
 
 /// Renders `conf/apache/httpd.conf`: event MPM, PHP only via mod_proxy_fcgi to per-branch FPM unix sockets.
 ///
-/// Never emits mod_php / mod_fastcgi / mod_fcgid / SSL / `Listen 443` (MAMP fork-crash root cause),
+/// Never emits mod_php / mod_fastcgi / mod_fcgid (MAMP fork-crash root cause),
 /// nor `User`/`Group` (httpd runs as the logged-in user; those are honored only as root).
 public struct ApacheConfigGenerator: Sendable {
     public let config: RampConfig
@@ -43,7 +43,7 @@ public struct ApacheConfigGenerator: Sendable {
     public func render() throws -> String {
         let port = config.apache.port
         try GeneratorSupport.validatePort(port, key: "apache.port")
-        if port == 443 { throw GeneratorError.invalidValue(key: "apache.port", value: "443 (SSL is not supported)") }
+        if port == 443 { throw GeneratorError.invalidValue(key: "apache.port", value: "443 (use apache.httpsPort for HTTPS)") }
         guard !config.apache.listenAddresses.isEmpty else {
             throw GeneratorError.invalidValue(key: "apache.listenAddresses", value: "[]")
         }
@@ -69,6 +69,7 @@ public struct ApacheConfigGenerator: Sendable {
         t.blank()
         try t.directive("ServerRoot", serverRoot)
         try t.directive("PidFile", paths.httpdPidFile)
+        try t.directive("DefaultRuntimeDir", paths.runDir)
         try t.directive("ServerName", "localhost")
         for address in config.apache.listenAddresses {
             try GeneratorSupport.validateToken(address, key: "apache.listenAddresses")
@@ -77,7 +78,7 @@ public struct ApacheConfigGenerator: Sendable {
         // 127.0.0.1 / ::1 (EACCES). Loopback-only config on a privileged port therefore listens on all
         // interfaces and is restricted to local clients by the `Require local` <Location> below.
         let wildcardLoopback = Self.needsWildcardListen(port: port, addresses: config.apache.listenAddresses)
-        if wildcardLoopback {
+        if wildcardLoopback || config.apache.lanEnabled {
             try t.directive("Listen", "\(port)")
         } else {
             for address in config.apache.listenAddresses {
@@ -88,6 +89,21 @@ public struct ApacheConfigGenerator: Sendable {
         t.blank()
         for module in Self.modules {
             try t.directive("LoadModule", "\(module)_module modules/mod_\(module).so")
+        }
+        let tls = config.vhosts.contains { $0.enabled && $0.httpsEnabled }
+        if tls {
+            try GeneratorSupport.validatePort(config.apache.httpsPort, key: "apache.httpsPort")
+            guard config.apache.httpsPort != port else { throw EnhancedError.message("HTTP and HTTPS ports must differ.") }
+            try t.directive("LoadModule", "ssl_module modules/mod_ssl.so")
+            try t.directive("LoadModule", "socache_shmcb_module modules/mod_socache_shmcb.so")
+            if config.apache.lanEnabled || config.apache.httpsPort < 1024 {
+                try t.directive("Listen", "\(config.apache.httpsPort) https")
+            } else {
+                try t.directive("Listen", "127.0.0.1:\(config.apache.httpsPort) https")
+                try t.directive("Listen", "[::1]:\(config.apache.httpsPort) https")
+            }
+            try t.directive("SSLProtocol", "all -SSLv3 -TLSv1 -TLSv1.1")
+            try t.directive("SSLSessionCache", "none")
         }
         t.blank()
         t.comment("Event MPM — modest development sizing.")
@@ -129,10 +145,6 @@ public struct ApacheConfigGenerator: Sendable {
             try $0.directive("Require", "all denied")
         }
         try t.directive("DirectoryIndex", "index.php index.html")
-        if wildcardLoopback {
-            // Wildcard listen (see above) — still only reachable from this Mac.
-            try t.block(#"<Location "/">"#, "</Location>") { try $0.directive("Require", "local") }
-        }
         t.blank()
         t.comment("PHP reaches Apache only through mod_proxy_fcgi + per-branch FPM unix sockets.")
         try t.block(#"<Proxy "fcgi://localhost" enablereuse=off>"#, "</Proxy>") { _ in }
@@ -142,6 +154,7 @@ public struct ApacheConfigGenerator: Sendable {
         let elasticvue = ElasticvueConfigGenerator(config: config, paths: paths).site()
         try t.block("<VirtualHost *:\(port)>", "</VirtualHost>") { v in
             try v.directive("ServerName", "localhost")
+            try LocalNetwork.access(&v, lan: config.apache.lanEnabled)
             try v.directive("DocumentRoot", docroot, quoted: true)
             // Handler scoped to the docroot (not vhost-wide) so the /phpmyadmin alias can use another branch.
             if let phpBranch {

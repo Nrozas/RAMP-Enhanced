@@ -19,7 +19,7 @@ import RAMPCore
 //                                           with `up` running handed over via run/update-requests + SIGUSR1
 //   rampctl cli …                           terminal: ~/.ramp/bin shims, PATH block, MAMP lines (CLICommands.swift)
 
-let paths = Paths.standard()
+let paths = Paths.enhanced()
 let upPidFile = paths.runDir.appending(path: "rampctl.pid", directoryHint: .notDirectory)
 
 func out(_ s: String) { print(s); fflush(stdout) }
@@ -107,8 +107,8 @@ func up() async -> Int32 {
         return src
     }
 
-    let controller = StackController(paths: paths, mysqlTmpSocketLink: MySQLTmpSocketLink.standardPath(),
-                                     cliHome: CLIIntegration.automaticHome())
+    let controller = StackController(paths: paths, mysqlTmpSocketLink: nil,
+                                     cliHome: nil)
     let eventTask = Task {
         for await event in controller.events {
             switch event {

@@ -9,8 +9,6 @@
 name: app-release
 
 on:
-  push:
-    tags: ["v*"]
   workflow_dispatch:
     inputs:
       version:
@@ -95,8 +93,8 @@ jobs:
         with:
           name: app-release
           path: |
-            dist-app/RAMP-*.zip
-            dist-app/RAMP-*.md
+            dist-app/RAMPEnhanced-*.zip
+            dist-app/RAMPEnhanced-*.md
             dist-app/appcast.xml
           retention-days: 14
           if-no-files-found: error
@@ -125,6 +123,6 @@ jobs:
         run: |
           set -euo pipefail
           tag="v$VERSION"
-          gh release create "$tag" dist-app/RAMP-"$VERSION".zip dist-app/appcast.xml \
-            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "RAMP $VERSION" \
-            --notes-file "dist-app/RAMP-$VERSION.md" --latest
+          gh release create "$tag" dist-app/RAMPEnhanced-"$VERSION".zip dist-app/appcast.xml \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "RAMP Enhanced $VERSION" \
+            --notes-file "dist-app/RAMPEnhanced-$VERSION.md" --latest

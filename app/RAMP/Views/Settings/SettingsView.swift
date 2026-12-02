@@ -19,14 +19,15 @@ struct SettingsView: View {
     var body: some View {
         Form {
             generalSection
+            EnhancedSettingsSection()
             ServicesSettingsSection(model: app.settings)
-            HelperSettingsSection(model: app.settings)
-            TerminalSettingsSection()
+            // Shared /etc/hosts helper disabled in this isolated iteration.
+            // Shared terminal integration disabled in this isolated iteration.
             UpdatesSettingsSection()
-            AppUpdateSettingsSection()   // 08-03 Sparkle
+            // Upstream app updates are disabled for the Enhanced fork.
             ElasticsearchSettingsSection()   // 06-04
             aboutSection
-            advancedSection
+            // Legacy import/uninstall tools manage shared integration; disabled in Enhanced.
         }
         .formStyle(.grouped)
         .onAppear {
@@ -187,6 +188,13 @@ struct ServicesSettingsSection: View {
 
     var body: some View {
         Section {
+            Picker("Perfil de puertos", selection: Binding(get: { model.draft.profile }, set: { model.selectProfile($0) })) {
+                Text("Estándar — 80 / 443 / 3306 / 6379").tag(PortProfile.standard)
+                Text("Alternativos — 8080 / 8443 / 13306 / 16379").tag(PortProfile.alternative)
+                Text("Personalizados").tag(PortProfile.custom)
+            }
+            Text("Este guardado aplica HTTP, MySQL y Redis. HTTPS y LAN tienen botones independientes. Los puertos privilegiados se comprueban sin elevar los permisos de RAMP.")
+                .font(.caption).foregroundStyle(.secondary)
             portField("Port Apache", text: $model.draft.apachePort, field: .apachePort)
             Picker("Predvolená PHP verzia", selection: $model.draft.defaultPHP) {
                 Text("Najvyššia nainštalovaná").tag(String?.none)
@@ -236,6 +244,7 @@ struct ServicesSettingsSection: View {
                     .disabled(!model.isDirty || model.isSaving)
             }
         }
+        .disabled(model.networkSaving)
     }
 
     private func portField(_ title: LocalizedStringKey, text: Binding<String>, field: SettingsModel.Field)
@@ -245,6 +254,7 @@ struct ServicesSettingsSection: View {
                 TextField(text: text) { EmptyView() }
                     .multilineTextAlignment(.trailing)
                     .frame(maxWidth: 90)
+                    .disabled(model.draft.profile != .custom || model.isSaving)
             }
             errorText(field)
         }

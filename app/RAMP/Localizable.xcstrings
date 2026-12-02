@@ -1,6 +1,70 @@
 {
   "sourceLanguage" : "sk",
   "strings" : {
+    "· zostáva %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "· %@ left"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "· zostáva %@"
+          }
+        }
+      }
+    },
+    "/etc/hosts je aktuálny" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/etc/hosts is up to date"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/etc/hosts je aktuálny"
+          }
+        }
+      }
+    },
+    "/etc/hosts nie je aktuálny" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/etc/hosts is out of date"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/etc/hosts nie je aktuálny"
+          }
+        }
+      }
+    },
+    "%@ · vypnutá" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · disabled"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · vypnutá"
+          }
+        }
+      }
+    },
     "%@ (kópia)" : {
       "localizations" : {
         "en" : {
@@ -141,22 +205,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ zapnutý · Apache znovu načítaný"
-          }
-        }
-      }
-    },
-    "%@ · vypnutá" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ · disabled"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ · vypnutá"
           }
         }
       }
@@ -309,34 +357,18 @@
         }
       }
     },
-    "/etc/hosts je aktuálny" : {
+    "⌥-klik otvorí" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/etc/hosts is up to date"
+            "value" : "⌥-click opens"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/etc/hosts je aktuálny"
-          }
-        }
-      }
-    },
-    "/etc/hosts nie je aktuálny" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "/etc/hosts is out of date"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "/etc/hosts nie je aktuálny"
+            "value" : "⌥-klik otvorí"
           }
         }
       }
@@ -405,53 +437,17 @@
         }
       }
     },
-    "APCu nie je v balíku" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "APCu is not in the package"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "APCu nie je v balíku"
-          }
-        }
-      }
+    "Abrir aprobación en macOS…" : {
+
     },
-    "APCu pre PHP %@ vyčistené" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "APCu cleared for PHP %@"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "APCu pre PHP %@ vyčistené"
-          }
-        }
-      }
+    "Acceso LAN" : {
+
     },
-    "APFS klon" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "APFS clone"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "APFS klon"
-          }
-        }
-      }
+    "Activa HTTPS en el editor de cada proyecto. Para otros dispositivos: copia únicamente ca.pem, instala su confianza y configura DNS/hosts para que el nombre del proyecto apunte a la IP de este Mac. El certificado no cubre la URL por IP. Nunca compartas ca-key.pem ni key.pem. En iOS hay que activar además la confianza total del certificado raíz; Firefox puede necesitar importación en su propio almacén." : {
+
+    },
+    "Actualizar IP" : {
+
     },
     "Adresa" : {
       "localizations" : {
@@ -470,6 +466,7 @@
       }
     },
     "Adresa: http://%@/" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -491,6 +488,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Entering the name of an existing group merges them. An empty name removes the group."
+          }
+        }
+      }
+    },
+    "Aktivácia v RAMP" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activation in RAMP"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktivácia v RAMP"
+          }
+        }
+      }
+    },
+    "Aktívna podpora" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Active support"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktívna podpora"
           }
         }
       }
@@ -527,18 +556,67 @@
         }
       }
     },
-    "Aktivácia v RAMP" : {
+    "Aktualizácia zlyhala – podrobnosti v Nastaveniach" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activation in RAMP"
+            "value" : "An update failed – details in Settings"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aktivácia v RAMP"
+            "value" : "Aktualizácia zlyhala – podrobnosti v Nastaveniach"
+          }
+        }
+      }
+    },
+    "Aktualizácie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updates"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktualizácie"
+          }
+        }
+      }
+    },
+    "Aktualizácie aplikácie nie sú v tejto verzii nakonfigurované." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App updates are not configured in this build."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktualizácie aplikácie nie sú v tejto verzii nakonfigurované."
+          }
+        }
+      }
+    },
+    "Aktualizácie služieb" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Service updates"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktualizácie služieb"
           }
         }
       }
@@ -607,70 +685,6 @@
         }
       }
     },
-    "Aktualizácia zlyhala – podrobnosti v Nastaveniach" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "An update failed – details in Settings"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aktualizácia zlyhala – podrobnosti v Nastaveniach"
-          }
-        }
-      }
-    },
-    "Aktualizácie" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Updates"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aktualizácie"
-          }
-        }
-      }
-    },
-    "Aktualizácie aplikácie nie sú v tejto verzii nakonfigurované." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "App updates are not configured in this build."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aktualizácie aplikácie nie sú v tejto verzii nakonfigurované."
-          }
-        }
-      }
-    },
-    "Aktualizácie služieb" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Service updates"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aktualizácie služieb"
-          }
-        }
-      }
-    },
     "Aktuálne" : {
       "localizations" : {
         "en" : {
@@ -683,22 +697,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aktuálne"
-          }
-        }
-      }
-    },
-    "Aktívna podpora" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Active support"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aktívna podpora"
           }
         }
       }
@@ -735,6 +733,25 @@
         }
       }
     },
+    "Alternativos — 8080 / 8443 / 13306 / 16379" : {
+
+    },
+    "áno" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "yes"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "áno"
+          }
+        }
+      }
+    },
     "Apache konfiguráciu odmietol — zmena bola vrátená späť" : {
       "localizations" : {
         "en" : {
@@ -766,6 +783,57 @@
           }
         }
       }
+    },
+    "APCu nie je v balíku" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "APCu is not in the package"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "APCu nie je v balíku"
+          }
+        }
+      }
+    },
+    "APCu pre PHP %@ vyčistené" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "APCu cleared for PHP %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "APCu pre PHP %@ vyčistené"
+          }
+        }
+      }
+    },
+    "APFS klon" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "APFS clone"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "APFS klon"
+          }
+        }
+      }
+    },
+    "Aplicar carpeta" : {
+
     },
     "Aplikácia" : {
       "localizations" : {
@@ -843,6 +911,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Auto-stop vypnutý"
+          }
+        }
+      }
+    },
+    "automaticky" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "automatic"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "automaticky"
           }
         }
       }
@@ -927,6 +1011,12 @@
         }
       }
     },
+    "Autoriza el helper de Ramp Enhanced una vez en macOS. Después podrá actualizar los dominios locales sin pedir la contraseña en cada cambio. Solo gestiona las entradas de Enhanced; conserva las de RAMP y las tuyas." : {
+
+    },
+    "Autorizar una vez…" : {
+
+    },
     "Bez expirácie" : {
       "localizations" : {
         "en" : {
@@ -987,6 +1077,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bez pomocníka sa zmeny /etc/hosts zapisujú cez výzvu na heslo"
+          }
+        }
+      }
+    },
+    "bez ServerName" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "no ServerName"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bez ServerName"
           }
         }
       }
@@ -1055,18 +1161,34 @@
         }
       }
     },
-    "Binlogy (vynechané)" : {
+    "beží na nej phpMyAdmin" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Binlogs (excluded)"
+            "value" : "phpMyAdmin runs on it"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Binlogy (vynechané)"
+            "value" : "beží na nej phpMyAdmin"
+          }
+        }
+      }
+    },
+    "bezpečnostné opravy do %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "security fixes until %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bezpečnostné opravy do %@"
           }
         }
       }
@@ -1086,6 +1208,93 @@
           }
         }
       }
+    },
+    "Binlogy (vynechané)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Binlogs (excluded)"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Binlogy (vynechané)"
+          }
+        }
+      }
+    },
+    "Čaká" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čaká"
+          }
+        }
+      }
+    },
+    "čaká na schválenie" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "awaiting approval"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "čaká na schválenie"
+          }
+        }
+      }
+    },
+    "Čaká na schválenie v Nastaveniach systému › Položky pri prihlásení" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Awaiting approval in System Settings › Login Items"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čaká na schválenie v Nastaveniach systému › Položky pri prihlásení"
+          }
+        }
+      }
+    },
+    "Čaká sa…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting…"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čaká sa…"
+          }
+        }
+      }
+    },
+    "Carpeta localhost" : {
+
+    },
+    "Carpeta localhost (ruta absoluta)" : {
+
     },
     "Certifikát servera sa nebude overovať. Spojenie je šifrované, ale neoverí sa, či naozaj hovoríte so správnym serverom." : {
       "localizations" : {
@@ -1145,6 +1354,22 @@
         }
       }
     },
+    "Čiastočne beží" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partially running"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čiastočne beží"
+          }
+        }
+      }
+    },
     "Cieľ" : {
       "localizations" : {
         "en" : {
@@ -1157,6 +1382,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cieľ"
+          }
+        }
+      }
+    },
+    "Člen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Member"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Člen"
           }
         }
       }
@@ -1209,18 +1450,81 @@
         }
       }
     },
-    "DEBUG: falošný domovský priečinok (RAMP_UNINSTALL_FAKE_HOME) — systémové položky sa nemenia." : {
+    "Comprobar autorización" : {
+
+    },
+    "Confiar en la CA local en este Mac…" : {
+
+    },
+    "Confiar en Ramp Enhanced Local CA" : {
+
+    },
+    "Copiar contenido actual y actualizar proyectos dentro de localhost" : {
+
+    },
+    "Copiar URL" : {
+
+    },
+    "Ďalej" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DEBUG: fake home folder (RAMP_UNINSTALL_FAKE_HOME) — system items are left unchanged."
+            "value" : "Next"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DEBUG: falošný domovský priečinok (RAMP_UNINSTALL_FAKE_HOME) — systémové položky sa nemenia."
+            "value" : "Ďalej"
+          }
+        }
+      }
+    },
+    "Ďalšie akcie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More actions"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ďalšie akcie"
+          }
+        }
+      }
+    },
+    "Dáta" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dáta"
+          }
+        }
+      }
+    },
+    "Dáta presunuté do RAMP" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data moved into RAMP"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dáta presunuté do RAMP"
           }
         }
       }
@@ -1257,22 +1561,6 @@
         }
       }
     },
-    "Databáza Redisu (SELECT)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Redis database (SELECT)"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Databáza Redisu (SELECT)"
-          }
-        }
-      }
-    },
     "Databáza je prázdna" : {
       "localizations" : {
         "en" : {
@@ -1285,6 +1573,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Databáza je prázdna"
+          }
+        }
+      }
+    },
+    "Databáza Redisu (SELECT)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redis database (SELECT)"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Databáza Redisu (SELECT)"
           }
         }
       }
@@ -1317,6 +1621,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Debug"
+          }
+        }
+      }
+    },
+    "DEBUG: falošný domovský priečinok (RAMP_UNINSTALL_FAKE_HOME) — systémové položky sa nemenia." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DEBUG: fake home folder (RAMP_UNINSTALL_FAKE_HOME) — system items are left unchanged."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DEBUG: falošný domovský priečinok (RAMP_UNINSTALL_FAKE_HOME) — systémové položky sa nemenia."
           }
         }
       }
@@ -1401,6 +1721,25 @@
         }
       }
     },
+    "Dominios locales — autorización" : {
+
+    },
+    "dostupné aktualizácie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "updates available"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dostupné aktualizácie"
+          }
+        }
+      }
+    },
     "Dostupné aktualizácie (%lld)" : {
       "localizations" : {
         "en" : {
@@ -1433,6 +1772,22 @@
         }
       }
     },
+    "Dôverovať a pripojiť" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trust and Connect"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dôverovať a pripojiť"
+          }
+        }
+      }
+    },
     "Dump po databázach" : {
       "localizations" : {
         "en" : {
@@ -1445,6 +1800,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dump po databázach"
+          }
+        }
+      }
+    },
+    "duplicitný záznam" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "duplicate entry"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "duplicitný záznam"
           }
         }
       }
@@ -1477,54 +1848,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dvojklikom na prístup sa pripojíte."
-          }
-        }
-      }
-    },
-    "Dáta" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Data"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dáta"
-          }
-        }
-      }
-    },
-    "Dáta presunuté do RAMP" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Data moved into RAMP"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dáta presunuté do RAMP"
-          }
-        }
-      }
-    },
-    "Dôverovať a pripojiť" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trust and Connect"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dôverovať a pripojiť"
           }
         }
       }
@@ -1673,6 +1996,9 @@
         }
       }
     },
+    "Elegir carpeta…" : {
+
+    },
     "English" : {
       "localizations" : {
         "en" : {
@@ -1685,6 +2011,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "English"
+          }
+        }
+      }
+    },
+    "Esta copia necesita firma de Apple Development con tu equipo en la aplicación y en el helper. La firma local sin equipo solo permite el permiso por operación." : {
+
+    },
+    "Esta edición usa datos, puertos y registros separados de RAMP. Elige la carpeta para localhost antes de instalar los servicios." : {
+
+    },
+    "Estándar — 80 / 443 / 3306 / 6379" : {
+
+    },
+    "Este guardado aplica HTTP, MySQL y Redis. HTTPS y LAN tienen botones independientes. Los puertos privilegiados se comprueban sin elevar los permisos de RAMP." : {
+
+    },
+    "Ešte neprebehla kontrola" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not checked yet"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ešte neprebehla kontrola"
           }
         }
       }
@@ -1721,18 +2075,66 @@
         }
       }
     },
-    "Ešte neprebehla kontrola" : {
+    "Filtrovať direktívy" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Not checked yet"
+            "value" : "Filter directives"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ešte neprebehla kontrola"
+            "value" : "Filtrovať direktívy"
+          }
+        }
+      }
+    },
+    "Filtrovať podľa verzie PHP" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filter by PHP version"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtrovať podľa verzie PHP"
+          }
+        }
+      }
+    },
+    "Filtrovať riadky" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filter lines"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtrovať riadky"
+          }
+        }
+      }
+    },
+    "Finder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finder"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finder"
           }
         }
       }
@@ -1749,6 +2151,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "FLUSHALL zlyhal"
+          }
+        }
+      }
+    },
+    "Formátované" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Formatted"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Formátované"
           }
         }
       }
@@ -1843,86 +2261,6 @@
         }
       }
     },
-    "Filtrovať direktívy" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Filter directives"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Filtrovať direktívy"
-          }
-        }
-      }
-    },
-    "Filtrovať podľa verzie PHP" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Filter by PHP version"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Filtrovať podľa verzie PHP"
-          }
-        }
-      }
-    },
-    "Filtrovať riadky" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Filter lines"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Filtrovať riadky"
-          }
-        }
-      }
-    },
-    "Finder" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Finder"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Finder"
-          }
-        }
-      }
-    },
-    "Formátované" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Formatted"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Formátované"
-          }
-        }
-      }
-    },
     "Globálne" : {
       "localizations" : {
         "en" : {
@@ -1971,21 +2309,14 @@
         }
       }
     },
-    "HTTP" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "HTTP"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "HTTP"
-          }
-        }
-      }
+    "Guardar e iniciar instalación" : {
+
+    },
+    "Guardar HTTPS" : {
+
+    },
+    "Guardar LAN" : {
+
     },
     "Heap" : {
       "localizations" : {
@@ -2015,6 +2346,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Heap %@"
+          }
+        }
+      }
+    },
+    "Heslá (%lld) sú vo FileZille chránené jej hlavným heslom. Zadajte ho, aby sa preniesli aj heslá." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passwords (%lld) are protected by the FileZilla master password. Enter it to import the passwords too."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heslá (%lld) sú vo FileZille chránené jej hlavným heslom. Zadajte ho, aby sa preniesli aj heslá."
+          }
+        }
+      }
+    },
+    "Heslá k FTP prístupom sa ukladajú zašifrované týmto heslom. RAMP si ho vypýta raz za spustenie, keď ho prvý raz potrebuje." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FTP passwords are stored encrypted with this password. RAMP asks for it once per launch, the first time it is needed."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heslá k FTP prístupom sa ukladajú zašifrované týmto heslom. RAMP si ho vypýta raz za spustenie, keď ho prvý raz potrebuje."
+          }
+        }
+      }
+    },
+    "Heslá z FileZilly sú odomknuté." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FileZilla passwords are unlocked."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heslá z FileZilly sú odomknuté."
           }
         }
       }
@@ -2163,50 +2542,92 @@
         }
       }
     },
-    "Heslá (%lld) sú vo FileZille chránené jej hlavným heslom. Zadajte ho, aby sa preniesli aj heslá." : {
+    "Hľadať FTP" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Passwords (%lld) are protected by the FileZilla master password. Enter it to import the passwords too."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Heslá (%lld) sú vo FileZille chránené jej hlavným heslom. Zadajte ho, aby sa preniesli aj heslá."
+            "value" : "Search FTP"
           }
         }
       }
     },
-    "Heslá k FTP prístupom sa ukladajú zašifrované týmto heslom. RAMP si ho vypýta raz za spustenie, keď ho prvý raz potrebuje." : {
+    "Hľadať prístupy" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FTP passwords are stored encrypted with this password. RAMP asks for it once per launch, the first time it is needed."
+            "value" : "Search sites"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Heslá k FTP prístupom sa ukladajú zašifrované týmto heslom. RAMP si ho vypýta raz za spustenie, keď ho prvý raz potrebuje."
+            "value" : "Hľadať prístupy"
           }
         }
       }
     },
-    "Heslá z FileZilly sú odomknuté." : {
+    "Hľadať v hodnote" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FileZilla passwords are unlocked."
+            "value" : "Search in value"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Heslá z FileZilly sú odomknuté."
+            "value" : "Hľadať v hodnote"
+          }
+        }
+      }
+    },
+    "Hľadať v načítaných" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search loaded"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hľadať v načítaných"
+          }
+        }
+      }
+    },
+    "Hľadať vhost" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search vhosts"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hľadať vhost"
+          }
+        }
+      }
+    },
+    "Hľadať vhosty" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search vhosts"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hľadať vhosty"
           }
         }
       }
@@ -2371,95 +2792,24 @@
         }
       }
     },
-    "Hľadať FTP" : {
+    "HTTP" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Search FTP"
-          }
-        }
-      }
-    },
-    "Hľadať prístupy" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Search sites"
+            "value" : "HTTP"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hľadať prístupy"
+            "value" : "HTTP"
           }
         }
       }
     },
-    "Hľadať v hodnote" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Search in value"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hľadať v hodnote"
-          }
-        }
-      }
-    },
-    "Hľadať v načítaných" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Search loaded"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hľadať v načítaných"
-          }
-        }
-      }
-    },
-    "Hľadať vhost" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Search vhosts"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hľadať vhost"
-          }
-        }
-      }
-    },
-    "Hľadať vhosty" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Search vhosts"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hľadať vhosty"
-          }
-        }
-      }
+    "HTTPS local" : {
+
     },
     "Import databáz" : {
       "localizations" : {
@@ -2733,21 +3083,56 @@
         }
       }
     },
-    "Interval kontroly: %lld h" : {
+    "Inštalácia a odinštalovanie PHP verzií" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Check interval: %lld h"
+            "value" : "Install and uninstall PHP versions"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Interval kontroly: %lld h"
+            "value" : "Inštalácia a odinštalovanie PHP verzií"
           }
         }
       }
+    },
+    "Inštalácia balíkov zlyhala" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Package installation failed"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inštalácia balíkov zlyhala"
+          }
+        }
+      }
+    },
+    "Inštalácia zlyhala" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installation failed"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inštalácia zlyhala"
+          }
+        }
+      }
+    },
+    "Instalar confianza para mi usuario" : {
+
     },
     "Inštalovať" : {
       "localizations" : {
@@ -2797,50 +3182,50 @@
         }
       }
     },
-    "Inštalácia a odinštalovanie PHP verzií" : {
+    "Interval kontroly: %lld h" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Install and uninstall PHP versions"
+            "value" : "Check interval: %lld h"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inštalácia a odinštalovanie PHP verzií"
+            "value" : "Interval kontroly: %lld h"
           }
         }
       }
     },
-    "Inštalácia balíkov zlyhala" : {
+    "Jazyk" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Package installation failed"
+            "value" : "Language"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inštalácia balíkov zlyhala"
+            "value" : "Jazyk"
           }
         }
       }
     },
-    "Inštalácia zlyhala" : {
+    "je predvolená verzia (Nastavenia)" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Installation failed"
+            "value" : "it is the default version (Settings)"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inštalácia zlyhala"
+            "value" : "je predvolená verzia (Nastavenia)"
           }
         }
       }
@@ -2893,22 +3278,6 @@
         }
       }
     },
-    "Jazyk" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Language"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jazyk"
-          }
-        }
-      }
-    },
     "Klaster" : {
       "localizations" : {
         "en" : {
@@ -2953,6 +3322,198 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Klon súborov MySQL 8.0 (bez binlogov) → upgrade 8.4 → 9.7. MAMP MySQL musí byť zastavený."
+          }
+        }
+      }
+    },
+    "Kľúč" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Key"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kľúč"
+          }
+        }
+      }
+    },
+    "Kľúč „%@“ sa natrvalo vymaže." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Key “%@” will be deleted permanently."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kľúč „%@“ sa natrvalo vymaže."
+          }
+        }
+      }
+    },
+    "Kľúč „%@“ už existuje." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Key “%@” already exists."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kľúč „%@“ už existuje."
+          }
+        }
+      }
+    },
+    "Kľúč sa nepodarilo premenovať" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not rename the key"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kľúč sa nepodarilo premenovať"
+          }
+        }
+      }
+    },
+    "Kľúč sa nepodarilo vymazať" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not delete the key"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kľúč sa nepodarilo vymazať"
+          }
+        }
+      }
+    },
+    "Kľúč servera sa nepodarilo odstrániť" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not remove the server key"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kľúč servera sa nepodarilo odstrániť"
+          }
+        }
+      }
+    },
+    "Kľúč servera sa nepodarilo uložiť" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not save the server key"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kľúč servera sa nepodarilo uložiť"
+          }
+        }
+      }
+    },
+    "Kľúč už neexistuje" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Key no longer exists"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kľúč už neexistuje"
+          }
+        }
+      }
+    },
+    "Kľúče" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keys"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kľúče"
+          }
+        }
+      }
+    },
+    "Kľúče sa nepodarilo spočítať" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not count the keys"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kľúče sa nepodarilo spočítať"
+          }
+        }
+      }
+    },
+    "Kľúče sa nepodarilo vymazať" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not delete the keys"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kľúče sa nepodarilo vymazať"
+          }
+        }
+      }
+    },
+    "Kľúče: %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keys: %lld"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kľúče: %lld"
           }
         }
       }
@@ -3053,6 +3614,38 @@
         }
       }
     },
+    "Kópia datadiru" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datadir copy"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kópia datadiru"
+          }
+        }
+      }
+    },
+    "Kópia datadiru + upgrade — odporúčané" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datadir copy + upgrade — recommended"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kópia datadiru + upgrade — odporúčané"
+          }
+        }
+      }
+    },
     "Kopírovať" : {
       "localizations" : {
         "en" : {
@@ -3149,230 +3742,6 @@
         }
       }
     },
-    "Kópia datadiru" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Datadir copy"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kópia datadiru"
-          }
-        }
-      }
-    },
-    "Kópia datadiru + upgrade — odporúčané" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Datadir copy + upgrade — recommended"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kópia datadiru + upgrade — odporúčané"
-          }
-        }
-      }
-    },
-    "Kľúč" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Key"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kľúč"
-          }
-        }
-      }
-    },
-    "Kľúč sa nepodarilo premenovať" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Could not rename the key"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kľúč sa nepodarilo premenovať"
-          }
-        }
-      }
-    },
-    "Kľúč sa nepodarilo vymazať" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Could not delete the key"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kľúč sa nepodarilo vymazať"
-          }
-        }
-      }
-    },
-    "Kľúč servera sa nepodarilo odstrániť" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Could not remove the server key"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kľúč servera sa nepodarilo odstrániť"
-          }
-        }
-      }
-    },
-    "Kľúč servera sa nepodarilo uložiť" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Could not save the server key"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kľúč servera sa nepodarilo uložiť"
-          }
-        }
-      }
-    },
-    "Kľúč už neexistuje" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Key no longer exists"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kľúč už neexistuje"
-          }
-        }
-      }
-    },
-    "Kľúč „%@“ sa natrvalo vymaže." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Key “%@” will be deleted permanently."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kľúč „%@“ sa natrvalo vymaže."
-          }
-        }
-      }
-    },
-    "Kľúč „%@“ už existuje." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Key “%@” already exists."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kľúč „%@“ už existuje."
-          }
-        }
-      }
-    },
-    "Kľúče" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keys"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kľúče"
-          }
-        }
-      }
-    },
-    "Kľúče sa nepodarilo spočítať" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Could not count the keys"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kľúče sa nepodarilo spočítať"
-          }
-        }
-      }
-    },
-    "Kľúče sa nepodarilo vymazať" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Could not delete the keys"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kľúče sa nepodarilo vymazať"
-          }
-        }
-      }
-    },
-    "Kľúče: %lld" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keys: %lld"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kľúče: %lld"
-          }
-        }
-      }
-    },
     "Label" : {
       "localizations" : {
         "en" : {
@@ -3388,6 +3757,9 @@
           }
         }
       }
+    },
+    "LAN requiere activar el acceso general en Ajustes. HTTPS usa una CA local; la confianza se instala desde Ajustes." : {
+
     },
     "LaunchAgent odstránený, plist je v Koši" : {
       "localizations" : {
@@ -3437,6 +3809,38 @@
         }
       }
     },
+    "len HTTPS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HTTPS only"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "len HTTPS"
+          }
+        }
+      }
+    },
+    "len presmerovanie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "redirect only"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "len presmerovanie"
+          }
+        }
+      }
+    },
     "Licencie tretích strán" : {
       "localizations" : {
         "en" : {
@@ -3452,6 +3856,25 @@
           }
         }
       }
+    },
+    "localhost patrí RAMP" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "localhost belongs to RAMP"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "localhost patrí RAMP"
+          }
+        }
+      }
+    },
+    "localhost será accesible por IP. Cada proyecto requiere además su propio permiso LAN. Solo se admiten clientes locales y redes privadas; las redes VPN privadas también pueden tener acceso. phpMyAdmin y Elasticvue permanecen locales." : {
+
     },
     "Log" : {
       "localizations" : {
@@ -3500,6 +3923,12 @@
           }
         }
       }
+    },
+    "Los certificados emitidos por esta CA serán de confianza para HTTPS en tu cuenta. Para revocarla, elimina Ramp Enhanced Local CA de Acceso a Llaveros. Generar certificados por sí solo no instala confianza." : {
+
+    },
+    "Los dominios se configuran automáticamente en este Mac, con autorización de macOS. Se conservan las entradas del RAMP original. No se modifican /tmp/mysql.sock ni los comandos de terminal compartidos." : {
+
     },
     "MAMP MySQL beží — zastav ho v MAMP PRO (Stop) a klikni Znova skontrolovať" : {
       "localizations" : {
@@ -3597,22 +4026,6 @@
         }
       }
     },
-    "Migrovať dáta" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Migrate Data"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Migrovať dáta"
-          }
-        }
-      }
-    },
     "Migrácia dokončená" : {
       "localizations" : {
         "en" : {
@@ -3644,6 +4057,35 @@
           }
         }
       }
+    },
+    "Migrovať dáta" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Migrate Data"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Migrovať dáta"
+          }
+        }
+      }
+    },
+    "Môj web" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My site"
+          }
+        }
+      }
+    },
+    "Mostrar certificado público de la CA" : {
+
     },
     "MySQL %@ – stiahnutie" : {
       "localizations" : {
@@ -3709,12 +4151,18 @@
         }
       }
     },
-    "Môj web" : {
+    "mysqldump každej databázy do RAMP MySQL. MAMP MySQL musí bežať." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "My site"
+            "value" : "mysqldump of each database into RAMP MySQL. MAMP MySQL must be running."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mysqldump každej databázy do RAMP MySQL. MAMP MySQL musí bežať."
           }
         }
       }
@@ -3763,6 +4211,86 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Na serveri už existuje: %lld"
+          }
+        }
+      }
+    },
+    "Načítané: %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loaded: %lld"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Načítané: %lld"
+          }
+        }
+      }
+    },
+    "Načítané: %lld z %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loaded: %1$lld of %2$lld"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Načítané: %1$lld z %2$lld"
+          }
+        }
+      }
+    },
+    "Načítať ďalšie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Load more"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Načítať ďalšie"
+          }
+        }
+      }
+    },
+    "Načítať znova" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reload"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Načítať znova"
+          }
+        }
+      }
+    },
+    "Náhľad" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Náhľad"
           }
         }
       }
@@ -3959,70 +4487,6 @@
         }
       }
     },
-    "Nastavenia" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Settings"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nastavenia"
-          }
-        }
-      }
-    },
-    "Nastavenia Elasticsearch…" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elasticsearch Settings…"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nastavenia Elasticsearch…"
-          }
-        }
-      }
-    },
-    "Nastavenia aktualizácií sa nepodarilo uložiť" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Could not save the update settings"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nastavenia aktualizácií sa nepodarilo uložiť"
-          }
-        }
-      }
-    },
-    "Nastavenia sa nepodarilo uložiť" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Settings could not be saved"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nastavenia sa nepodarilo uložiť"
-          }
-        }
-      }
-    },
     "Nastavené — otvorte nový terminál" : {
       "localizations" : {
         "en" : {
@@ -4055,6 +4519,70 @@
         }
       }
     },
+    "Nastavenia" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nastavenia"
+          }
+        }
+      }
+    },
+    "Nastavenia aktualizácií sa nepodarilo uložiť" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not save the update settings"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nastavenia aktualizácií sa nepodarilo uložiť"
+          }
+        }
+      }
+    },
+    "Nastavenia Elasticsearch…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elasticsearch Settings…"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nastavenia Elasticsearch…"
+          }
+        }
+      }
+    },
+    "Nastavenia sa nepodarilo uložiť" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings could not be saved"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nastavenia sa nepodarilo uložiť"
+          }
+        }
+      }
+    },
     "Nastaviť" : {
       "localizations" : {
         "en" : {
@@ -4067,6 +4595,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nastaviť"
+          }
+        }
+      }
+    },
+    "Nastaviť terminál" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set up terminal"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nastaviť terminál"
           }
         }
       }
@@ -4103,22 +4647,6 @@
         }
       }
     },
-    "Nastaviť terminál" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Set up terminal"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nastaviť terminál"
-          }
-        }
-      }
-    },
     "Nastavte hlavné heslo" : {
       "localizations" : {
         "en" : {
@@ -4151,66 +4679,82 @@
         }
       }
     },
-    "Načítané: %lld" : {
+    "Návrhy" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Loaded: %lld"
+            "value" : "Suggestions"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Načítané: %lld"
+            "value" : "Návrhy"
           }
         }
       }
     },
-    "Načítané: %lld z %lld" : {
+    "Názov" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Loaded: %1$lld of %2$lld"
+            "value" : "Name"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Načítané: %1$lld z %2$lld"
+            "value" : "Názov"
           }
         }
       }
     },
-    "Načítať znova" : {
+    "Názov môže mať najviac %lld znakov." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reload"
+            "value" : "The name can have at most %lld characters."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Načítať znova"
+            "value" : "Názov môže mať najviac %lld znakov."
           }
         }
       }
     },
-    "Načítať ďalšie" : {
+    "Názov priečinka" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Load more"
+            "value" : "Folder name"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Načítať ďalšie"
+            "value" : "Názov priečinka"
+          }
+        }
+      }
+    },
+    "Názov skupiny" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Group name"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Názov skupiny"
           }
         }
       }
@@ -4227,6 +4771,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nechajte prázdne, ak sa uložené heslo nemá meniť."
+          }
+        }
+      }
+    },
+    "nenájdený v RAMP.app" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "not found in RAMP.app"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nenájdený v RAMP.app"
           }
         }
       }
@@ -4263,22 +4824,6 @@
         }
       }
     },
-    "Neplatná veľkosť pamäte (napr. 768m, 3g; 256m – 31g)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Invalid memory size (e.g. 768m, 3g; 256m – 31g)"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Neplatná veľkosť pamäte (napr. 768m, 3g; 256m – 31g)"
-          }
-        }
-      }
-    },
     "Neplatná veľkosť — napr. 128M alebo 1G" : {
       "localizations" : {
         "en" : {
@@ -4291,6 +4836,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Neplatná veľkosť — napr. 128M alebo 1G"
+          }
+        }
+      }
+    },
+    "Neplatná veľkosť pamäte (napr. 768m, 3g; 256m – 31g)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invalid memory size (e.g. 768m, 3g; 256m – 31g)"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neplatná veľkosť pamäte (napr. 768m, 3g; 256m – 31g)"
           }
         }
       }
@@ -4323,6 +4884,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Neprevedené účty (mysql_native_password, v MySQL 9.7 sa neprihlásia):"
+          }
+        }
+      }
+    },
+    "neregistrovaný" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "not registered"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "neregistrovaný"
           }
         }
       }
@@ -4439,6 +5017,54 @@
         }
       }
     },
+    "Nič sa nenašlo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing found"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nič sa nenašlo"
+          }
+        }
+      }
+    },
+    "Nič sa nezapíše, kým neklikneš Importovať. MAMP PRO konfigurácia sa len číta." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing is written until you click Import. The MAMP PRO configuration is only read."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nič sa nezapíše, kým neklikneš Importovať. MAMP PRO konfigurácia sa len číta."
+          }
+        }
+      }
+    },
+    "nie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "no"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nie"
+          }
+        }
+      }
+    },
     "Nie je nainštalovaný" : {
       "localizations" : {
         "en" : {
@@ -4451,6 +5077,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nie je nainštalovaný"
+          }
+        }
+      }
+    },
+    "nie je v balíku" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "not in the package"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nie je v balíku"
           }
         }
       }
@@ -4483,38 +5125,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Niektoré služby sa nepodarilo spustiť"
-          }
-        }
-      }
-    },
-    "Nič sa nenašlo" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nothing found"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nič sa nenašlo"
-          }
-        }
-      }
-    },
-    "Nič sa nezapíše, kým neklikneš Importovať. MAMP PRO konfigurácia sa len číta." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nothing is written until you click Import. The MAMP PRO configuration is only read."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nič sa nezapíše, kým neklikneš Importovať. MAMP PRO konfigurácia sa len číta."
           }
         }
       }
@@ -4615,102 +5225,6 @@
         }
       }
     },
-    "Náhľad" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Preview"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Náhľad"
-          }
-        }
-      }
-    },
-    "Návrhy" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suggestions"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Návrhy"
-          }
-        }
-      }
-    },
-    "Názov" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Name"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Názov"
-          }
-        }
-      }
-    },
-    "Názov môže mať najviac %lld znakov." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The name can have at most %lld characters."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Názov môže mať najviac %lld znakov."
-          }
-        }
-      }
-    },
-    "Názov priečinka" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Folder name"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Názov priečinka"
-          }
-        }
-      }
-    },
-    "Názov skupiny" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Group name"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Názov skupiny"
-          }
-        }
-      }
-    },
     "O aplikácii" : {
       "localizations" : {
         "en" : {
@@ -4739,70 +5253,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O priečinok vyššie"
-          }
-        }
-      }
-    },
-    "ODINSTALOVAT" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "UNINSTALL"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ODINSTALOVAT"
-          }
-        }
-      }
-    },
-    "OK" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OK"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OK"
-          }
-        }
-      }
-    },
-    "OPcache pre PHP %@ vyčistená" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OPcache cleared for PHP %@"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OPcache pre PHP %@ vyčistená"
-          }
-        }
-      }
-    },
-    "OPcache zapnutý" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OPcache enabled"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OPcache zapnutý"
           }
         }
       }
@@ -4955,18 +5405,18 @@
         }
       }
     },
-    "Odinštalovanie PHP %@ zlyhalo" : {
+    "od %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uninstalling PHP %@ failed"
+            "value" : "since %@"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odinštalovanie PHP %@ zlyhalo"
+            "value" : "od %@"
           }
         }
       }
@@ -4999,6 +5449,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Odinštalovanie je zablokované — tieto cesty RAMP nesmie zmazať:"
+          }
+        }
+      }
+    },
+    "Odinštalovanie PHP %@ zlyhalo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uninstalling PHP %@ failed"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odinštalovanie PHP %@ zlyhalo"
+          }
+        }
+      }
+    },
+    "ODINSTALOVAT" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UNINSTALL"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ODINSTALOVAT"
           }
         }
       }
@@ -5285,54 +5767,6 @@
         }
       }
     },
-    "Odstrániť LaunchAgent" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remove LaunchAgent"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Odstrániť LaunchAgent"
-          }
-        }
-      }
-    },
-    "Odstrániť RAMP z PATH v termináli a obnoviť vypnuté riadky MAMPu" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remove RAMP from the terminal PATH and restore disabled MAMP lines"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Odstrániť RAMP z PATH v termináli a obnoviť vypnuté riadky MAMPu"
-          }
-        }
-      }
-    },
-    "Odstrániť RAMP z položiek pri prihlásení" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remove RAMP from Login Items"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Odstrániť RAMP z položiek pri prihlásení"
-          }
-        }
-      }
-    },
     "Odstrániť alias" : {
       "localizations" : {
         "en" : {
@@ -5365,6 +5799,22 @@
         }
       }
     },
+    "Odstrániť LaunchAgent" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove LaunchAgent"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odstrániť LaunchAgent"
+          }
+        }
+      }
+    },
     "Odstrániť nastavenia %@" : {
       "localizations" : {
         "en" : {
@@ -5377,6 +5827,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Odstrániť nastavenia %@"
+          }
+        }
+      }
+    },
+    "Odstrániť RAMP z PATH v termináli a obnoviť vypnuté riadky MAMPu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove RAMP from the terminal PATH and restore disabled MAMP lines"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odstrániť RAMP z PATH v termináli a obnoviť vypnuté riadky MAMPu"
+          }
+        }
+      }
+    },
+    "Odstrániť RAMP z položiek pri prihlásení" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove RAMP from Login Items"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odstrániť RAMP z položiek pri prihlásení"
           }
         }
       }
@@ -5461,6 +5943,54 @@
         }
       }
     },
+    "OK" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "OPcache pre PHP %@ vyčistená" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OPcache cleared for PHP %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OPcache pre PHP %@ vyčistená"
+          }
+        }
+      }
+    },
+    "OPcache zapnutý" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OPcache enabled"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OPcache zapnutý"
+          }
+        }
+      }
+    },
     "Ostatné" : {
       "localizations" : {
         "en" : {
@@ -5473,6 +6003,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ostatné"
+          }
+        }
+      }
+    },
+    "Otvorí Elasticvue v predvolenom prehliadači (%@)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens Elasticvue in the default browser (%@)"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otvorí Elasticvue v predvolenom prehliadači (%@)"
           }
         }
       }
@@ -5509,38 +6055,6 @@
         }
       }
     },
-    "Otvoriť Nastavenia systému" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open System Settings"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otvoriť Nastavenia systému"
-          }
-        }
-      }
-    },
-    "Otvoriť RAMP" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open RAMP"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otvoriť RAMP"
-          }
-        }
-      }
-    },
     "Otvoriť import" : {
       "localizations" : {
         "en" : {
@@ -5569,6 +6083,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Otvoriť log v inej aplikácii"
+          }
+        }
+      }
+    },
+    "Otvoriť Nastavenia systému" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open System Settings"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otvoriť Nastavenia systému"
           }
         }
       }
@@ -5622,6 +6152,38 @@
         }
       }
     },
+    "Otvoriť RAMP" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open RAMP"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otvoriť RAMP"
+          }
+        }
+      }
+    },
+    "Otvoriť v editore" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open in editor"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otvoriť v editore"
+          }
+        }
+      }
+    },
     "Otvoriť v Konzole" : {
       "localizations" : {
         "en" : {
@@ -5650,22 +6212,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Otvoriť v PhpStorme"
-          }
-        }
-      }
-    },
-    "Otvoriť v editore" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open in editor"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otvoriť v editore"
           }
         }
       }
@@ -5718,22 +6264,6 @@
         }
       }
     },
-    "Otvorí Elasticvue v predvolenom prehliadači (%@)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Opens Elasticvue in the default browser (%@)"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otvorí Elasticvue v predvolenom prehliadači (%@)"
-          }
-        }
-      }
-    },
     "Overenie" : {
       "localizations" : {
         "en" : {
@@ -5765,6 +6295,104 @@
           }
         }
       }
+    },
+    "Pamäť" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memory"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pamäť"
+          }
+        }
+      }
+    },
+    "Pamäť (heap)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memory (heap)"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pamäť (heap)"
+          }
+        }
+      }
+    },
+    "Para copiar, indica una carpeta nueva que todavía no exista. Detén los servicios y los editores que escriban en ella. Se verifica la copia y se conserva el original. Sin copiar, se usa la carpeta elegida tal como está." : {
+
+    },
+    "Pasívny režim" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passive mode"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pasívny režim"
+          }
+        }
+      }
+    },
+    "Passphrase" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passphrase"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passphrase"
+          }
+        }
+      }
+    },
+    "Passphrase ku kľúču pre %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Key passphrase for %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passphrase ku kľúču pre %@"
+          }
+        }
+      }
+    },
+    "Perfil de puertos" : {
+
+    },
+    "Permiso permanente" : {
+
+    },
+    "Permitir acceso desde la red privada" : {
+
+    },
+    "Permitir acceso LAN a este proyecto" : {
+
+    },
+    "Personalizados" : {
+
     },
     "PHP" : {
       "localizations" : {
@@ -6038,6 +6666,22 @@
         }
       }
     },
+    "php v novom termináli" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "php in a new terminal"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "php v novom termináli"
+          }
+        }
+      }
+    },
     "PHP verzia" : {
       "localizations" : {
         "en" : {
@@ -6054,114 +6698,34 @@
         }
       }
     },
-    "PID %@" : {
+    "php.ini direktívy pre všetky PHP verzie" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PID %@"
+            "value" : "php.ini directives for all PHP versions"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PID %@"
+            "value" : "php.ini direktívy pre všetky PHP verzie"
           }
         }
       }
     },
-    "POZOR: Kľúč servera sa zmenil!" : {
+    "phpMyAdmin" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "WARNING: The server key has changed!"
+            "value" : "phpMyAdmin"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "POZOR: Kľúč servera sa zmenil!"
-          }
-        }
-      }
-    },
-    "Pamäť" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Memory"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pamäť"
-          }
-        }
-      }
-    },
-    "Pamäť (heap)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Memory (heap)"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pamäť (heap)"
-          }
-        }
-      }
-    },
-    "Passphrase" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Passphrase"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Passphrase"
-          }
-        }
-      }
-    },
-    "Passphrase ku kľúču pre %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Key passphrase for %@"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Passphrase ku kľúču pre %@"
-          }
-        }
-      }
-    },
-    "Pasívny režim" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Passive mode"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pasívny režim"
+            "value" : "phpMyAdmin"
           }
         }
       }
@@ -6226,6 +6790,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "PhpStorm sa nepodarilo spustiť"
+          }
+        }
+      }
+    },
+    "PID %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PID %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PID %@"
           }
         }
       }
@@ -6354,6 +6934,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Po migrácii overiť (spustí a zastaví RAMP Elasticsearch)"
+          }
+        }
+      }
+    },
+    "Počet vhostov: %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vhosts: %lld"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Počet vhostov: %lld"
+          }
+        }
+      }
+    },
+    "Počiatočný priečinok" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Initial folder"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Počiatočný priečinok"
           }
         }
       }
@@ -6550,38 +7162,6 @@
         }
       }
     },
-    "Port MySQL" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MySQL port"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Port MySQL"
-          }
-        }
-      }
-    },
-    "Port Redis" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Redis port"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Port Redis"
-          }
-        }
-      }
-    },
     "Port musí byť číslo" : {
       "localizations" : {
         "en" : {
@@ -6626,6 +7206,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Port musí byť číslo 1–65535"
+          }
+        }
+      }
+    },
+    "Port MySQL" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MySQL port"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Port MySQL"
+          }
+        }
+      }
+    },
+    "Port Redis" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redis port"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Port Redis"
           }
         }
       }
@@ -6726,6 +7338,22 @@
         }
       }
     },
+    "používajú ju vhosty (%lld): %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "used by vhosts (%1$lld): %2$@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "používajú ju vhosty (%1$lld): %2$@"
+          }
+        }
+      }
+    },
     "Používateľ" : {
       "localizations" : {
         "en" : {
@@ -6738,6 +7366,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Používateľ"
+          }
+        }
+      }
+    },
+    "Pôvodné dáta RAMP" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previous RAMP data"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pôvodné dáta RAMP"
+          }
+        }
+      }
+    },
+    "povolený" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "enabled"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "povolený"
           }
         }
       }
@@ -6806,34 +7467,50 @@
         }
       }
     },
-    "Počet vhostov: %lld" : {
+    "POZOR: Kľúč servera sa zmenil!" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vhosts: %lld"
+            "value" : "WARNING: The server key has changed!"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Počet vhostov: %lld"
+            "value" : "POZOR: Kľúč servera sa zmenil!"
           }
         }
       }
     },
-    "Počiatočný priečinok" : {
+    "Práva" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Initial folder"
+            "value" : "Permissions"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Počiatočný priečinok"
+            "value" : "Práva"
+          }
+        }
+      }
+    },
+    "Prázdny priečinok" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empty folder"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prázdny priečinok"
           }
         }
       }
@@ -6886,22 +7563,6 @@
         }
       }
     },
-    "Prebiehajú prenosy" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Transfers in progress"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prebiehajú prenosy"
-          }
-        }
-      }
-    },
     "Prebieha…" : {
       "localizations" : {
         "en" : {
@@ -6914,6 +7575,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prebieha…"
+          }
+        }
+      }
+    },
+    "Prebiehajú prenosy" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transfers in progress"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prebiehajú prenosy"
           }
         }
       }
@@ -6950,6 +7627,54 @@
         }
       }
     },
+    "Predĺžené" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extended"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Predĺžené"
+          }
+        }
+      }
+    },
+    "Predĺžiť o 1 h" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extend by 1 h"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Predĺžiť o 1 h"
+          }
+        }
+      }
+    },
+    "predvolená" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "default"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "predvolená"
+          }
+        }
+      }
+    },
     "Predvolená" : {
       "localizations" : {
         "en" : {
@@ -6962,6 +7687,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Predvolená"
+          }
+        }
+      }
+    },
+    "predvolená (%@)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "default (%@)"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "predvolená (%@)"
           }
         }
       }
@@ -7014,34 +7755,34 @@
         }
       }
     },
-    "Predĺžené" : {
+    "predvolene len 8.2" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Extended"
+            "value" : "default on 8.2 only"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Predĺžené"
+            "value" : "predvolene len 8.2"
           }
         }
       }
     },
-    "Predĺžiť o 1 h" : {
+    "predvolený catch-all vhost" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Extend by 1 h"
+            "value" : "default catch-all vhost"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Predĺžiť o 1 h"
+            "value" : "predvolený catch-all vhost"
           }
         }
       }
@@ -7193,6 +7934,9 @@
           }
         }
       }
+    },
+    "Preparando…" : {
+
     },
     "Prepína sa verzia…" : {
       "localizations" : {
@@ -7692,6 +8436,64 @@
         }
       }
     },
+    "Príkazy terminálu sa nepodarilo pripraviť" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminal commands could not be prepared"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Príkazy terminálu sa nepodarilo pripraviť"
+          }
+        }
+      }
+    },
+    "Pripájam sa k %@…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connecting to %@…"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pripájam sa k %@…"
+          }
+        }
+      }
+    },
+    "Pripojené" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connected"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pripojené"
+          }
+        }
+      }
+    },
+    "Pripojené k %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connected to %@"
+          }
+        }
+      }
+    },
     "Pripojenie bolo ukončené." : {
       "localizations" : {
         "en" : {
@@ -7756,32 +8558,6 @@
         }
       }
     },
-    "Pripojené" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connected"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pripojené"
-          }
-        }
-      }
-    },
-    "Pripojené k %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connected to %@"
-          }
-        }
-      }
-    },
     "Pripojiť" : {
       "localizations" : {
         "en" : {
@@ -7831,18 +8607,50 @@
         }
       }
     },
-    "Pripájam sa k %@…" : {
+    "Prístup sa nepodarilo duplikovať" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Connecting to %@…"
+            "value" : "Could not duplicate the site"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pripájam sa k %@…"
+            "value" : "Prístup sa nepodarilo duplikovať"
+          }
+        }
+      }
+    },
+    "Prístup sa nepodarilo odstrániť" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not delete the site"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prístup sa nepodarilo odstrániť"
+          }
+        }
+      }
+    },
+    "Prístup sa nepodarilo uložiť" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not save the site"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prístup sa nepodarilo uložiť"
           }
         }
       }
@@ -7943,117 +8751,8 @@
         }
       }
     },
-    "Práva" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permissions"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Práva"
-          }
-        }
-      }
-    },
-    "Prázdny priečinok" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Empty folder"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prázdny priečinok"
-          }
-        }
-      }
-    },
-    "Príkazy terminálu sa nepodarilo pripraviť" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Terminal commands could not be prepared"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Príkazy terminálu sa nepodarilo pripraviť"
-          }
-        }
-      }
-    },
-    "Prístup sa nepodarilo duplikovať" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Could not duplicate the site"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prístup sa nepodarilo duplikovať"
-          }
-        }
-      }
-    },
-    "Prístup sa nepodarilo odstrániť" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Could not delete the site"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prístup sa nepodarilo odstrániť"
-          }
-        }
-      }
-    },
-    "Prístup sa nepodarilo uložiť" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Could not save the site"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prístup sa nepodarilo uložiť"
-          }
-        }
-      }
-    },
-    "Pôvodné dáta RAMP" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Previous RAMP data"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pôvodné dáta RAMP"
-          }
-        }
-      }
+    "Puerto HTTPS" : {
+
     },
     "RAMP" : {
       "localizations" : {
@@ -8102,6 +8801,15 @@
           }
         }
       }
+    },
+    "RAMP configura este dominio automáticamente en este Mac. macOS puede pedir autorización al guardarlo. En otros dispositivos necesitas configurar DNS o hosts." : {
+
+    },
+    "Ramp Enhanced — localhost" : {
+
+    },
+    "Ramp Enhanced — primera instalación" : {
+
     },
     "RAMP má vlastný auto-stop Elasticsearch — starý LaunchAgent už netreba." : {
       "localizations" : {
@@ -8241,6 +8949,22 @@
         }
       }
     },
+    "RAMP: čiastočne beží" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RAMP: partially running"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RAMP: čiastočne beží"
+          }
+        }
+      }
+    },
     "RAMP: všetko beží" : {
       "localizations" : {
         "en" : {
@@ -8273,39 +8997,9 @@
         }
       }
     },
-    "RAMP: čiastočne beží" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RAMP: partially running"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RAMP: čiastočne beží"
-          }
-        }
-      }
+    "Redis" : {
+
     },
-    "RSA kľúč: moderné servery (OpenSSH 8.8+) ho môžu odmietnuť, lebo RAMP ním zatiaľ podpisuje cez SHA-1. Odporúčame kľúč ed25519 (ssh-keygen -t ed25519)." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RSA key: modern servers (OpenSSH 8.8+) may reject it because RAMP still signs with SHA-1. An ed25519 key is recommended (ssh-keygen -t ed25519)."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RSA kľúč: moderné servery (OpenSSH 8.8+) ho môžu odmietnuť, lebo RAMP ním zatiaľ podpisuje cez SHA-1. Odporúčame kľúč ed25519 (ssh-keygen -t ed25519)."
-          }
-        }
-      }
-    },
-    "Redis" : {},
     "Redis nebeží" : {
       "localizations" : {
         "en" : {
@@ -8610,6 +9304,22 @@
         }
       }
     },
+    "Rozšírenia" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extensions"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rozšírenia"
+          }
+        }
+      }
+    },
     "Rozumiem, RAMP ho odstráni (plist pôjde do Koša)" : {
       "localizations" : {
         "en" : {
@@ -8626,18 +9336,18 @@
         }
       }
     },
-    "Rozšírenia" : {
+    "RSA kľúč: moderné servery (OpenSSH 8.8+) ho môžu odmietnuť, lebo RAMP ním zatiaľ podpisuje cez SHA-1. Odporúčame kľúč ed25519 (ssh-keygen -t ed25519)." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Extensions"
+            "value" : "RSA key: modern servers (OpenSSH 8.8+) may reject it because RAMP still signs with SHA-1. An ed25519 key is recommended (ssh-keygen -t ed25519)."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rozšírenia"
+            "value" : "RSA kľúč: moderné servery (OpenSSH 8.8+) ho môžu odmietnuť, lebo RAMP ním zatiaľ podpisuje cez SHA-1. Odporúčame kľúč ed25519 (ssh-keygen -t ed25519)."
           }
         }
       }
@@ -8702,6 +9412,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schémy"
+          }
+        }
+      }
+    },
+    "sekúnd" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "seconds"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sekúnd"
           }
         }
       }
@@ -8850,6 +9576,22 @@
         }
       }
     },
+    "Skóre" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Score"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skóre"
+          }
+        }
+      }
+    },
     "Skript" : {
       "localizations" : {
         "en" : {
@@ -8962,22 +9704,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Skupiny"
-          }
-        }
-      }
-    },
-    "Skóre" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Score"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Skóre"
           }
         }
       }
@@ -9098,6 +9824,22 @@
         }
       }
     },
+    "Späť na pripojený prístup %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back to connected site %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Späť na pripojený prístup %@"
+          }
+        }
+      }
+    },
     "Spolu sa zmaže: %@" : {
       "localizations" : {
         "en" : {
@@ -9146,18 +9888,34 @@
         }
       }
     },
-    "Spustite Redis, aby ste mohli prehliadať kľúče." : {
+    "Spúšťa sa" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Start Redis to browse keys."
+            "value" : "Starting"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Spustite Redis, aby ste mohli prehliadať kľúče."
+            "value" : "Spúšťa sa"
+          }
+        }
+      }
+    },
+    "Spúšťať pri prihlásení" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Launch at login"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spúšťať pri prihlásení"
           }
         }
       }
@@ -9243,50 +10001,98 @@
         }
       }
     },
-    "Späť na pripojený prístup %@" : {
+    "Spustite Redis, aby ste mohli prehliadať kľúče." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Back to connected site %@"
+            "value" : "Start Redis to browse keys."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Späť na pripojený prístup %@"
+            "value" : "Spustite Redis, aby ste mohli prehliadať kľúče."
           }
         }
       }
     },
-    "Spúšťa sa" : {
+    "Sťahuje sa…" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Starting"
+            "value" : "Downloading…"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Spúšťa sa"
+            "value" : "Sťahuje sa…"
           }
         }
       }
     },
-    "Spúšťať pri prihlásení" : {
+    "Sťahuje sa… %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Launch at login"
+            "value" : "Downloading… %@"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Spúšťať pri prihlásení"
+            "value" : "Sťahuje sa… %@"
+          }
+        }
+      }
+    },
+    "Sťahuje sa… %@ · %@/s" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloading… %1$@ · %2$@/s"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sťahuje sa… %1$@ · %2$@/s"
+          }
+        }
+      }
+    },
+    "Sťahuje sa… %@ / %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloading… %1$@ of %2$@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sťahuje sa… %1$@ / %2$@"
+          }
+        }
+      }
+    },
+    "Sťahuje sa… %@ / %@ · %@/s · zostáva %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloading… %1$@ of %2$@ · %3$@/s · %4$@ left"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sťahuje sa… %1$@ / %2$@ · %3$@/s · zostáva %4$@"
           }
         }
       }
@@ -9339,22 +10145,6 @@
         }
       }
     },
-    "Stiahnutý %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Downloaded %@"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stiahnutý %@"
-          }
-        }
-      }
-    },
     "Stiahnuť sem" : {
       "localizations" : {
         "en" : {
@@ -9383,6 +10173,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stiahnuť…"
+          }
+        }
+      }
+    },
+    "Stiahnutý %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloaded %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stiahnutý %@"
           }
         }
       }
@@ -9435,70 +10241,6 @@
         }
       }
     },
-    "Surové" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Raw"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Surové"
-          }
-        }
-      }
-    },
-    "Symbolický odkaz (pri sťahovaní sa preskočí)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Symbolic link (skipped when downloading)"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Symbolický odkaz (pri sťahovaní sa preskočí)"
-          }
-        }
-      }
-    },
-    "Synchronizovať /etc/hosts teraz" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sync /etc/hosts now"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Synchronizovať /etc/hosts teraz"
-          }
-        }
-      }
-    },
-    "Systém" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "System"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Systém"
-          }
-        }
-      }
-    },
     "Súbor /etc/hosts nie je aktuálny" : {
       "localizations" : {
         "en" : {
@@ -9527,6 +10269,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Súbor FileZilly sa nedá načítať"
+          }
+        }
+      }
+    },
+    "súbory %lld/%lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "files %1$lld/%2$lld"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "súbory %1$lld/%2$lld"
           }
         }
       }
@@ -9595,130 +10353,66 @@
         }
       }
     },
-    "Sťahuje sa…" : {
+    "Surové" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Downloading…"
+            "value" : "Raw"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sťahuje sa…"
+            "value" : "Surové"
           }
         }
       }
     },
-    "Sťahuje sa… %@" : {
+    "Symbolický odkaz (pri sťahovaní sa preskočí)" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Downloading… %@"
+            "value" : "Symbolic link (skipped when downloading)"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sťahuje sa… %@"
+            "value" : "Symbolický odkaz (pri sťahovaní sa preskočí)"
           }
         }
       }
     },
-    "Sťahuje sa… %@ / %@" : {
+    "Synchronizovať /etc/hosts teraz" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Downloading… %1$@ of %2$@"
+            "value" : "Sync /etc/hosts now"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sťahuje sa… %1$@ / %2$@"
+            "value" : "Synchronizovať /etc/hosts teraz"
           }
         }
       }
     },
-    "Sťahuje sa… %@ / %@ · %@/s · zostáva %@" : {
+    "Systém" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Downloading… %1$@ of %2$@ · %3$@/s · %4$@ left"
+            "value" : "System"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sťahuje sa… %1$@ / %2$@ · %3$@/s · zostáva %4$@"
-          }
-        }
-      }
-    },
-    "Sťahuje sa… %@ · %@/s" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Downloading… %1$@ · %2$@/s"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sťahuje sa… %1$@ · %2$@/s"
-          }
-        }
-      }
-    },
-    "TLD môže obsahovať len písmená, číslice a pomlčku (napr. local)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TLD may only contain letters, digits and hyphens (e.g. local)"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TLD môže obsahovať len písmená, číslice a pomlčku (napr. local)"
-          }
-        }
-      }
-    },
-    "TTL %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TTL %@"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TTL %@"
-          }
-        }
-      }
-    },
-    "TTL sa nepodarilo zmeniť" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Could not change the TTL"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TTL sa nepodarilo zmeniť"
+            "value" : "Systém"
           }
         }
       }
@@ -9768,6 +10462,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tabuľky"
+          }
+        }
+      }
+    },
+    "Táto verzia" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This version"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Táto verzia"
           }
         }
       }
@@ -9900,6 +10610,22 @@
         }
       }
     },
+    "TLD môže obsahovať len písmená, číslice a pomlčku (napr. local)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TLD may only contain letters, digits and hyphens (e.g. local)"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TLD môže obsahovať len písmená, číslice a pomlčku (napr. local)"
+          }
+        }
+      }
+    },
     "Tracing JIT, buffer 128M" : {
       "localizations" : {
         "en" : {
@@ -9948,18 +10674,50 @@
         }
       }
     },
-    "Typ kľúča %@ RAMP nepodporuje. Použite kľúč ed25519 (ssh-keygen -t ed25519)." : {
+    "TTL %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "RAMP does not support the key type %@. Use an ed25519 key (ssh-keygen -t ed25519)."
+            "value" : "TTL %@"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Typ kľúča %@ RAMP nepodporuje. Použite kľúč ed25519 (ssh-keygen -t ed25519)."
+            "value" : "TTL %@"
+          }
+        }
+      }
+    },
+    "TTL sa nepodarilo zmeniť" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not change the TTL"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TTL sa nepodarilo zmeniť"
+          }
+        }
+      }
+    },
+    "Túto verziu nepoužíva žiadny vhost" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No vhost uses this version"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Túto verziu nepoužíva žiadny vhost"
           }
         }
       }
@@ -9980,34 +10738,18 @@
         }
       }
     },
-    "Táto verzia" : {
+    "Typ kľúča %@ RAMP nepodporuje. Použite kľúč ed25519 (ssh-keygen -t ed25519)." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This version"
+            "value" : "RAMP does not support the key type %@. Use an ed25519 key (ssh-keygen -t ed25519)."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Táto verzia"
-          }
-        }
-      }
-    },
-    "Túto verziu nepoužíva žiadny vhost" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No vhost uses this version"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Túto verziu nepoužíva žiadny vhost"
+            "value" : "Typ kľúča %@ RAMP nepodporuje. Použite kľúč ed25519 (ssh-keygen -t ed25519)."
           }
         }
       }
@@ -10333,6 +11075,38 @@
         }
       }
     },
+    "Úroveň" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Úroveň"
+          }
+        }
+      }
+    },
+    "už existuje v RAMP" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "already exists in RAMP"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "už existuje v RAMP"
+          }
+        }
+      }
+    },
     "Uzly" : {
       "localizations" : {
         "en" : {
@@ -10345,38 +11119,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uzly"
-          }
-        }
-      }
-    },
-    "V cieľovom priečinku už existuje: %lld" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Already in the destination folder: %lld"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "V cieľovom priečinku už existuje: %lld"
-          }
-        }
-      }
-    },
-    "V súbore nie sú žiadne prístupy." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The file contains no sites."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "V súbore nie sú žiadne prístupy."
           }
         }
       }
@@ -10441,6 +11183,86 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "V čase %@"
+          }
+        }
+      }
+    },
+    "V cieľovom priečinku už existuje: %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Already in the destination folder: %lld"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V cieľovom priečinku už existuje: %lld"
+          }
+        }
+      }
+    },
+    "V súbore nie sú žiadne prístupy." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The file contains no sites."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V súbore nie sú žiadne prístupy."
+          }
+        }
+      }
+    },
+    "Veľkosť" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Size"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veľkosť"
+          }
+        }
+      }
+    },
+    "Veľkosť pamäte (shm_size)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memory size (shm_size)"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veľkosť pamäte (shm_size)"
+          }
+        }
+      }
+    },
+    "Veľkosť zdroja" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Source size"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veľkosť zdroja"
           }
         }
       }
@@ -10553,54 +11375,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verzie PHP"
-          }
-        }
-      }
-    },
-    "Veľkosť" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Size"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Veľkosť"
-          }
-        }
-      }
-    },
-    "Veľkosť pamäte (shm_size)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Memory size (shm_size)"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Veľkosť pamäte (shm_size)"
-          }
-        }
-      }
-    },
-    "Veľkosť zdroja" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Source size"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Veľkosť zdroja"
           }
         }
       }
@@ -10877,6 +11651,134 @@
         }
       }
     },
+    "Všeobecné" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "General"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Všeobecné"
+          }
+        }
+      }
+    },
+    "Všetko" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Všetko"
+          }
+        }
+      }
+    },
+    "Všetko beží" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All running"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Všetko beží"
+          }
+        }
+      }
+    },
+    "Všetko je aktuálne" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Everything is up to date"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Všetko je aktuálne"
+          }
+        }
+      }
+    },
+    "Všetky" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Všetky"
+          }
+        }
+      }
+    },
+    "Všetky bežia (%lld)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All running (%lld)"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Všetky bežia (%lld)"
+          }
+        }
+      }
+    },
+    "Všetky PHP verzie znovu načítané" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All PHP versions reloaded"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Všetky PHP verzie znovu načítané"
+          }
+        }
+      }
+    },
+    "Všetky verzie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All versions"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Všetky verzie"
+          }
+        }
+      }
+    },
     "Vyberte kľúč" : {
       "localizations" : {
         "en" : {
@@ -11005,262 +11907,6 @@
         }
       }
     },
-    "Vymazať" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vymazať"
-          }
-        }
-      }
-    },
-    "Vymazať %lld kľúčov" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete %lld keys"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vymazať %lld kľúčov"
-          }
-        }
-      }
-    },
-    "Vymazať dokončené" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Clear Finished"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vymazať dokončené"
-          }
-        }
-      }
-    },
-    "Vymazať kľúč?" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete key?"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vymazať kľúč?"
-          }
-        }
-      }
-    },
-    "Vymazať kľúče podľa vzoru?" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete keys by pattern?"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vymazať kľúče podľa vzoru?"
-          }
-        }
-      }
-    },
-    "Vymazať kľúče podľa vzoru…" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete keys by pattern…"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vymazať kľúče podľa vzoru…"
-          }
-        }
-      }
-    },
-    "Vymazať kľúč…" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete key…"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vymazať kľúč…"
-          }
-        }
-      }
-    },
-    "Vymazať všetko (FLUSHALL)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete everything (FLUSHALL)"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vymazať všetko (FLUSHALL)"
-          }
-        }
-      }
-    },
-    "Vymazať všetko (FLUSHALL)…" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete everything (FLUSHALL)…"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vymazať všetko (FLUSHALL)…"
-          }
-        }
-      }
-    },
-    "Vymazať všetky kľúče v Redise?" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete all keys in Redis?"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vymazať všetky kľúče v Redise?"
-          }
-        }
-      }
-    },
-    "Vypnutá" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Disabled"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vypnutá"
-          }
-        }
-      }
-    },
-    "Vypnutá verzia nemá bežiace PHP-FPM a nedá sa zvoliť pre vhosty" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A disabled version has no running PHP-FPM and can't be chosen for vhosts"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vypnutá verzia nemá bežiace PHP-FPM a nedá sa zvoliť pre vhosty"
-          }
-        }
-      }
-    },
-    "Vypnutý" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Off"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vypnutý"
-          }
-        }
-      }
-    },
-    "Vypnúť riadky MAMPu a použiť RAMP" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Disable MAMP lines and use RAMP"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vypnúť riadky MAMPu a použiť RAMP"
-          }
-        }
-      }
-    },
-    "Vypnúť vhost" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Disable vhost"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vypnúť vhost"
-          }
-        }
-      }
-    },
-    "Vytvoriť" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Create"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vytvoriť"
-          }
-        }
-      }
-    },
     "Vyčistiť APCu" : {
       "localizations" : {
         "en" : {
@@ -11325,38 +11971,6 @@
         }
       }
     },
-    "Vzor (MATCH), napr. user:*" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pattern (MATCH), e.g. user:*"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vzor (MATCH), napr. user:*"
-          }
-        }
-      }
-    },
-    "Vzor „%@“ v DB %lld zodpovedá %lld kľúčom. Vymažú sa natrvalo (SCAN + UNLINK)." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pattern “%1$@” in DB %2$lld matches %3$lld keys. They will be deleted permanently (SCAN + UNLINK)."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vzor „%1$@“ v DB %2$lld zodpovedá %3$lld kľúčom. Vymažú sa natrvalo (SCAN + UNLINK)."
-          }
-        }
-      }
-    },
     "Výkon" : {
       "localizations" : {
         "en" : {
@@ -11389,6 +12003,246 @@
         }
       }
     },
+    "Vymazať" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vymazať"
+          }
+        }
+      }
+    },
+    "Vymazať %lld kľúčov" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete %lld keys"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vymazať %lld kľúčov"
+          }
+        }
+      }
+    },
+    "Vymazať dokončené" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear Finished"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vymazať dokončené"
+          }
+        }
+      }
+    },
+    "Vymazať kľúč?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete key?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vymazať kľúč?"
+          }
+        }
+      }
+    },
+    "Vymazať kľúč…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete key…"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vymazať kľúč…"
+          }
+        }
+      }
+    },
+    "Vymazať kľúče podľa vzoru?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete keys by pattern?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vymazať kľúče podľa vzoru?"
+          }
+        }
+      }
+    },
+    "Vymazať kľúče podľa vzoru…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete keys by pattern…"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vymazať kľúče podľa vzoru…"
+          }
+        }
+      }
+    },
+    "Vymazať všetko (FLUSHALL)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete everything (FLUSHALL)"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vymazať všetko (FLUSHALL)"
+          }
+        }
+      }
+    },
+    "Vymazať všetko (FLUSHALL)…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete everything (FLUSHALL)…"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vymazať všetko (FLUSHALL)…"
+          }
+        }
+      }
+    },
+    "Vymazať všetky kľúče v Redise?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete all keys in Redis?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vymazať všetky kľúče v Redise?"
+          }
+        }
+      }
+    },
+    "Vypnúť riadky MAMPu a použiť RAMP" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disable MAMP lines and use RAMP"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vypnúť riadky MAMPu a použiť RAMP"
+          }
+        }
+      }
+    },
+    "Vypnúť vhost" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disable vhost"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vypnúť vhost"
+          }
+        }
+      }
+    },
+    "Vypnutá" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disabled"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vypnutá"
+          }
+        }
+      }
+    },
+    "Vypnutá verzia nemá bežiace PHP-FPM a nedá sa zvoliť pre vhosty" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A disabled version has no running PHP-FPM and can't be chosen for vhosts"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vypnutá verzia nemá bežiace PHP-FPM a nedá sa zvoliť pre vhosty"
+          }
+        }
+      }
+    },
+    "Vypnutý" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Off"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vypnutý"
+          }
+        }
+      }
+    },
     "Výsledok" : {
       "localizations" : {
         "en" : {
@@ -11401,6 +12255,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Výsledok"
+          }
+        }
+      }
+    },
+    "Vytvoriť" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vytvoriť"
           }
         }
       }
@@ -11438,130 +12308,34 @@
         }
       }
     },
-    "Všeobecné" : {
+    "Vzor „%@“ v DB %lld zodpovedá %lld kľúčom. Vymažú sa natrvalo (SCAN + UNLINK)." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "General"
+            "value" : "Pattern “%1$@” in DB %2$lld matches %3$lld keys. They will be deleted permanently (SCAN + UNLINK)."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Všeobecné"
+            "value" : "Vzor „%1$@“ v DB %2$lld zodpovedá %3$lld kľúčom. Vymažú sa natrvalo (SCAN + UNLINK)."
           }
         }
       }
     },
-    "Všetko" : {
+    "Vzor (MATCH), napr. user:*" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "All"
+            "value" : "Pattern (MATCH), e.g. user:*"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Všetko"
-          }
-        }
-      }
-    },
-    "Všetko beží" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "All running"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Všetko beží"
-          }
-        }
-      }
-    },
-    "Všetko je aktuálne" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Everything is up to date"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Všetko je aktuálne"
-          }
-        }
-      }
-    },
-    "Všetky" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "All"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Všetky"
-          }
-        }
-      }
-    },
-    "Všetky PHP verzie znovu načítané" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "All PHP versions reloaded"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Všetky PHP verzie znovu načítané"
-          }
-        }
-      }
-    },
-    "Všetky bežia (%lld)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "All running (%lld)"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Všetky bežia (%lld)"
-          }
-        }
-      }
-    },
-    "Všetky verzie" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "All versions"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Všetky verzie"
+            "value" : "Vzor (MATCH), napr. user:*"
           }
         }
       }
@@ -11646,22 +12420,6 @@
         }
       }
     },
-    "Zabudnuté heslo…" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Forgot Password…"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zabudnuté heslo…"
-          }
-        }
-      }
-    },
     "Zabudnúť starý kľúč" : {
       "localizations" : {
         "en" : {
@@ -11674,6 +12432,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zabudnúť starý kľúč"
+          }
+        }
+      }
+    },
+    "Zabudnuté heslo…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forgot Password…"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zabudnuté heslo…"
           }
         }
       }
@@ -11726,6 +12500,70 @@
         }
       }
     },
+    "Záloha databáz: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Database backup: %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Záloha databáz: %@"
+          }
+        }
+      }
+    },
+    "Záloha MySQL…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backing up MySQL…"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Záloha MySQL…"
+          }
+        }
+      }
+    },
+    "Zálohovať databázy (mysqldump) na Plochu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back up databases (mysqldump) to the Desktop"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zálohovať databázy (mysqldump) na Plochu"
+          }
+        }
+      }
+    },
+    "Zálohovať databázy do %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back up databases to %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zálohovať databázy do %@"
+          }
+        }
+      }
+    },
     "Zamknúť" : {
       "localizations" : {
         "en" : {
@@ -11758,22 +12596,6 @@
         }
       }
     },
-    "Zapnutý" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enabled"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zapnutý"
-          }
-        }
-      }
-    },
     "Zapnúť vhost" : {
       "localizations" : {
         "en" : {
@@ -11786,6 +12608,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zapnúť vhost"
+          }
+        }
+      }
+    },
+    "Zapnutý" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enabled"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapnutý"
           }
         }
       }
@@ -11950,6 +12788,22 @@
         }
       }
     },
+    "Záznamov: %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entries: %lld"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Záznamov: %lld"
+          }
+        }
+      }
+    },
     "Zbalené" : {
       "localizations" : {
         "en" : {
@@ -12046,6 +12900,230 @@
         }
       }
     },
+    "Žiadna PHP verzia" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No PHP version"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žiadna PHP verzia"
+          }
+        }
+      }
+    },
+    "Žiadne" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žiadne"
+          }
+        }
+      }
+    },
+    "Žiadne databázy" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No databases"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žiadne databázy"
+          }
+        }
+      }
+    },
+    "Žiadne FTP prístupy" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No FTP sites"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žiadne FTP prístupy"
+          }
+        }
+      }
+    },
+    "Žiadne indexy" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No indices"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žiadne indexy"
+          }
+        }
+      }
+    },
+    "Žiadne kľúče nezodpovedajú vzoru" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No keys match the pattern"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žiadne kľúče nezodpovedajú vzoru"
+          }
+        }
+      }
+    },
+    "Žiadne logy" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No logs"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žiadne logy"
+          }
+        }
+      }
+    },
+    "Žiadne pluginy" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No plugins"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žiadne pluginy"
+          }
+        }
+      }
+    },
+    "Žiadne prístupy" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No sites"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žiadne prístupy"
+          }
+        }
+      }
+    },
+    "Žiadne služby" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Services"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žiadne služby"
+          }
+        }
+      }
+    },
+    "Žiadne vhosty" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Vhosts"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žiadne vhosty"
+          }
+        }
+      }
+    },
+    "Žiadne zapnuté vhosty" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No enabled vhosts"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žiadne zapnuté vhosty"
+          }
+        }
+      }
+    },
+    "Žiadne zodpovedajúce riadky" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No matching lines"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žiadne zodpovedajúce riadky"
+          }
+        }
+      }
+    },
+    "Žiadny vhost bez skupiny nemá docroot vnorený v podpriečinku ~/Sites." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No ungrouped vhost has its docroot nested in a ~/Sites subfolder."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žiadny vhost bez skupiny nemá docroot vnorený v podpriečinku ~/Sites."
+          }
+        }
+      }
+    },
     "Zlyhalo" : {
       "localizations" : {
         "en" : {
@@ -12074,6 +13152,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zlyhalo: %@"
+          }
+        }
+      }
+    },
+    "zmazanie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "delete"
           }
         }
       }
@@ -12290,6 +13378,22 @@
         }
       }
     },
+    "Zmeň im heslo cez phpMyAdmin (ALTER USER … IDENTIFIED WITH caching_sha2_password)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change their password in phpMyAdmin (ALTER USER … IDENTIFIED WITH caching_sha2_password)."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zmeň im heslo cez phpMyAdmin (ALTER USER … IDENTIFIED WITH caching_sha2_password)."
+          }
+        }
+      }
+    },
     "Zmena PHP %@ zlyhala" : {
       "localizations" : {
         "en" : {
@@ -12386,22 +13490,6 @@
         }
       }
     },
-    "Zmeň im heslo cez phpMyAdmin (ALTER USER … IDENTIFIED WITH caching_sha2_password)." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Change their password in phpMyAdmin (ALTER USER … IDENTIFIED WITH caching_sha2_password)."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zmeň im heslo cez phpMyAdmin (ALTER USER … IDENTIFIED WITH caching_sha2_password)."
-          }
-        }
-      }
-    },
     "Znova načítať údaje o databázach" : {
       "localizations" : {
         "en" : {
@@ -12478,6 +13566,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zobraziť celé"
+          }
+        }
+      }
+    },
+    "Zobraziť ďalších %lld (zostáva %lld)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show %lld more (%lld remaining)"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobraziť ďalších %lld (zostáva %lld)"
           }
         }
       }
@@ -12584,22 +13688,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zobraziť všetky riadky alebo len chyby"
-          }
-        }
-      }
-    },
-    "Zobraziť ďalších %lld (zostáva %lld)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show %lld more (%lld remaining)"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zobraziť ďalších %lld (zostáva %lld)"
           }
         }
       }
@@ -12818,960 +13906,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zrušiť zmeny"
-          }
-        }
-      }
-    },
-    "Záloha MySQL…" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Backing up MySQL…"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Záloha MySQL…"
-          }
-        }
-      }
-    },
-    "Záloha databáz: %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Database backup: %@"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Záloha databáz: %@"
-          }
-        }
-      }
-    },
-    "Zálohovať databázy (mysqldump) na Plochu" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Back up databases (mysqldump) to the Desktop"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zálohovať databázy (mysqldump) na Plochu"
-          }
-        }
-      }
-    },
-    "Zálohovať databázy do %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Back up databases to %@"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zálohovať databázy do %@"
-          }
-        }
-      }
-    },
-    "Záznamov: %lld" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Entries: %lld"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Záznamov: %lld"
-          }
-        }
-      }
-    },
-    "automaticky" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "automatic"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "automaticky"
-          }
-        }
-      }
-    },
-    "bez ServerName" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "no ServerName"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "bez ServerName"
-          }
-        }
-      }
-    },
-    "bezpečnostné opravy do %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "security fixes until %@"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "bezpečnostné opravy do %@"
-          }
-        }
-      }
-    },
-    "beží na nej phpMyAdmin" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "phpMyAdmin runs on it"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "beží na nej phpMyAdmin"
-          }
-        }
-      }
-    },
-    "dostupné aktualizácie" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "updates available"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "dostupné aktualizácie"
-          }
-        }
-      }
-    },
-    "duplicitný záznam" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "duplicate entry"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "duplicitný záznam"
-          }
-        }
-      }
-    },
-    "je predvolená verzia (Nastavenia)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "it is the default version (Settings)"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "je predvolená verzia (Nastavenia)"
-          }
-        }
-      }
-    },
-    "len HTTPS" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "HTTPS only"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "len HTTPS"
-          }
-        }
-      }
-    },
-    "len presmerovanie" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "redirect only"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "len presmerovanie"
-          }
-        }
-      }
-    },
-    "localhost patrí RAMP" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "localhost belongs to RAMP"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "localhost patrí RAMP"
-          }
-        }
-      }
-    },
-    "mysqldump každej databázy do RAMP MySQL. MAMP MySQL musí bežať." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "mysqldump of each database into RAMP MySQL. MAMP MySQL must be running."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "mysqldump každej databázy do RAMP MySQL. MAMP MySQL musí bežať."
-          }
-        }
-      }
-    },
-    "nenájdený v RAMP.app" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "not found in RAMP.app"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "nenájdený v RAMP.app"
-          }
-        }
-      }
-    },
-    "neregistrovaný" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "not registered"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "neregistrovaný"
-          }
-        }
-      }
-    },
-    "nie" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "no"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "nie"
-          }
-        }
-      }
-    },
-    "nie je v balíku" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "not in the package"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "nie je v balíku"
-          }
-        }
-      }
-    },
-    "od %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "since %@"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "od %@"
-          }
-        }
-      }
-    },
-    "php v novom termináli" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "php in a new terminal"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "php v novom termináli"
-          }
-        }
-      }
-    },
-    "php.ini direktívy pre všetky PHP verzie" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "php.ini directives for all PHP versions"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "php.ini direktívy pre všetky PHP verzie"
-          }
-        }
-      }
-    },
-    "phpMyAdmin" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "phpMyAdmin"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "phpMyAdmin"
-          }
-        }
-      }
-    },
-    "používajú ju vhosty (%lld): %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "used by vhosts (%1$lld): %2$@"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "používajú ju vhosty (%1$lld): %2$@"
-          }
-        }
-      }
-    },
-    "povolený" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "enabled"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "povolený"
-          }
-        }
-      }
-    },
-    "predvolene len 8.2" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "default on 8.2 only"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "predvolene len 8.2"
-          }
-        }
-      }
-    },
-    "predvolená" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "default"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "predvolená"
-          }
-        }
-      }
-    },
-    "predvolená (%@)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "default (%@)"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "predvolená (%@)"
-          }
-        }
-      }
-    },
-    "predvolený catch-all vhost" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "default catch-all vhost"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "predvolený catch-all vhost"
-          }
-        }
-      }
-    },
-    "sekúnd" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "seconds"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "sekúnd"
-          }
-        }
-      }
-    },
-    "súbory %lld/%lld" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "files %1$lld/%2$lld"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "súbory %1$lld/%2$lld"
-          }
-        }
-      }
-    },
-    "už existuje v RAMP" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "already exists in RAMP"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "už existuje v RAMP"
-          }
-        }
-      }
-    },
-    "zmazanie" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "delete"
-          }
-        }
-      }
-    },
-    "· zostáva %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "· %@ left"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "· zostáva %@"
-          }
-        }
-      }
-    },
-    "Úroveň" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Level"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Úroveň"
-          }
-        }
-      }
-    },
-    "áno" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "yes"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "áno"
-          }
-        }
-      }
-    },
-    "Čaká" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Waiting"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Čaká"
-          }
-        }
-      }
-    },
-    "Čaká na schválenie v Nastaveniach systému › Položky pri prihlásení" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Awaiting approval in System Settings › Login Items"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Čaká na schválenie v Nastaveniach systému › Položky pri prihlásení"
-          }
-        }
-      }
-    },
-    "Čaká sa…" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Waiting…"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Čaká sa…"
-          }
-        }
-      }
-    },
-    "Čiastočne beží" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Partially running"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Čiastočne beží"
-          }
-        }
-      }
-    },
-    "Člen" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Member"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Člen"
-          }
-        }
-      }
-    },
-    "čaká na schválenie" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "awaiting approval"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "čaká na schválenie"
-          }
-        }
-      }
-    },
-    "Ďalej" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Next"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ďalej"
-          }
-        }
-      }
-    },
-    "Ďalšie akcie" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "More actions"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ďalšie akcie"
-          }
-        }
-      }
-    },
-    "Žiadna PHP verzia" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No PHP version"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Žiadna PHP verzia"
-          }
-        }
-      }
-    },
-    "Žiadne" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "None"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Žiadne"
-          }
-        }
-      }
-    },
-    "Žiadne FTP prístupy" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No FTP sites"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Žiadne FTP prístupy"
-          }
-        }
-      }
-    },
-    "Žiadne databázy" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No databases"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Žiadne databázy"
-          }
-        }
-      }
-    },
-    "Žiadne indexy" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No indices"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Žiadne indexy"
-          }
-        }
-      }
-    },
-    "Žiadne kľúče nezodpovedajú vzoru" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No keys match the pattern"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Žiadne kľúče nezodpovedajú vzoru"
-          }
-        }
-      }
-    },
-    "Žiadne logy" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No logs"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Žiadne logy"
-          }
-        }
-      }
-    },
-    "Žiadne pluginy" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No plugins"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Žiadne pluginy"
-          }
-        }
-      }
-    },
-    "Žiadne prístupy" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No sites"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Žiadne prístupy"
-          }
-        }
-      }
-    },
-    "Žiadne služby" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No Services"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Žiadne služby"
-          }
-        }
-      }
-    },
-    "Žiadne vhosty" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No Vhosts"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Žiadne vhosty"
-          }
-        }
-      }
-    },
-    "Žiadne zapnuté vhosty" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No enabled vhosts"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Žiadne zapnuté vhosty"
-          }
-        }
-      }
-    },
-    "Žiadne zodpovedajúce riadky" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No matching lines"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Žiadne zodpovedajúce riadky"
-          }
-        }
-      }
-    },
-    "Žiadny vhost bez skupiny nemá docroot vnorený v podpriečinku ~/Sites." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No ungrouped vhost has its docroot nested in a ~/Sites subfolder."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Žiadny vhost bez skupiny nemá docroot vnorený v podpriečinku ~/Sites."
-          }
-        }
-      }
-    },
-    "⌥-klik otvorí" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "⌥-click opens"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "⌥-klik otvorí"
           }
         }
       }

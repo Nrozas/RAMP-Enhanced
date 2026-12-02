@@ -25,7 +25,7 @@ struct VhostEditorSheet: View {
                     TextField("Doména", text: $draft.domain, prompt: Text(verbatim: "projekt"))
                     let normalized = model.normalizedDomain(draft.domain)
                     if !normalized.isEmpty {
-                        Text("Adresa: http://\(normalized)/")
+                        Text(verbatim: draft.httpsEnabled ? "https://\(normalized):\(model.config.apache.httpsPort)/" : "http://\(normalized):\(model.config.apache.port)/")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -109,6 +109,12 @@ struct VhostEditorSheet: View {
                     }
                     IssueList(issues: issues, field: .group)
 
+                    Text("RAMP configura este dominio automáticamente en este Mac. macOS puede pedir autorización al guardarlo. En otros dispositivos necesitas configurar DNS o hosts.")
+                        .font(.caption).foregroundStyle(.secondary)
+                    Toggle("HTTPS local", isOn: $draft.httpsEnabled)
+                    Toggle("Permitir acceso LAN a este proyecto", isOn: $draft.lanEnabled)
+                    Text("LAN requiere activar el acceso general en Ajustes. HTTPS usa una CA local; la confianza se instala desde Ajustes.")
+                        .font(.caption).foregroundStyle(.secondary)
                     Toggle("Zapnutý", isOn: $draft.enabled)
                     IssueList(issues: issues, field: .limits)
                 }

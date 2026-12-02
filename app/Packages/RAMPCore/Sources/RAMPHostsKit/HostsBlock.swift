@@ -15,26 +15,35 @@ public enum HostsBlock {
     /// Maximum size (bytes) of a hosts file RAMP is willing to process.
     public static let maxFileSize = 1 << 20
 
+    /// Enhanced must never replace the original application's block.
+    public enum Scope: Sendable, Equatable {
+        case standard, enhanced
+        var beginMarker: String { self == .standard ? HostsBlock.beginMarker : "# RAMP ENHANCED BEGIN" }
+        var endMarker: String { self == .standard ? HostsBlock.endMarker : "# RAMP ENHANCED END" }
+        var beginLine: String { self == .standard ? HostsBlock.beginLine : "# RAMP ENHANCED BEGIN — managed by RAMP Enhanced" }
+        var endLine: String { endMarker }
+    }
+
     // MARK: - Public API
 
     /// Renders the block (no trailing newline): validated, deduplicated, sorted names;
     /// one `127.0.0.1` and one `::1` line per name, tab-separated.
-    public static func render(names: [String]) throws -> String {
-        renderNormalized(try normalize(names))
+    public static func render(names: [String], scope: Scope = .standard) throws -> String {
+        renderNormalized(try normalize(names), scope: scope)
     }
 
     /// Returns `existing` with the RAMP block added, replaced or (for empty `names`) removed.
-    public static func merge(existing: String, names: [String]) throws -> String {
+    public static func merge(existing: String, names: [String], scope: Scope = .standard) throws -> String {
         guard existing.utf8.count <= maxFileSize else { throw HostsError.fileTooLarge }
         let normalized = try normalize(names)
-        guard let block = try locate(in: existing) else {
+        guard let block = try locate(in: existing, scope: scope) else {
             guard !normalized.isEmpty else { return existing }
             var out = existing
             if !out.isEmpty {
                 if !out.hasSuffixByte(0x0A) { out += "\n" }
                 out += "\n"
             }
-            return out + renderNormalized(normalized) + "\n"
+            return out + renderNormalized(normalized, scope: scope) + "\n"
         }
         if normalized.isEmpty {
             var start = block.start
@@ -48,12 +57,12 @@ public enum HostsBlock {
             }
             return String(existing[..<start]) + String(existing[block.endAfterNewline...])
         }
-        return String(existing[..<block.start]) + renderNormalized(normalized) + String(existing[block.endLineEnd...])
+        return String(existing[..<block.start]) + renderNormalized(normalized, scope: scope) + String(existing[block.endLineEnd...])
     }
 
     /// Names in the current RAMP block (sorted, lowercased); `nil` when there is no block or it is malformed.
-    public static func names(in content: String) -> [String]? {
-        guard let block = try? locate(in: content) else { return nil }
+    public static func names(in content: String, scope: Scope = .standard) -> [String]? {
+        guard let block = try? locate(in: content, scope: scope) else { return nil }
         var found = Set<String>()
         for line in lines(of: String(content[block.bodyStart..<block.bodyEnd])) {
             found.formUnion(hostnames(onLine: line))
@@ -62,8 +71,8 @@ public enum HostsBlock {
     }
 
     /// Which of `names` are also mapped on lines outside the RAMP block (user's own entries).
-    public static func foreignEntries(in content: String, names: [String]) -> Set<String> {
-        let block = try? locate(in: content)
+    public static func foreignEntries(in content: String, names: [String], scope: Scope = .standard) -> Set<String> {
+        let block = try? locate(in: content, scope: scope)
         var mapped = Set<String>()
         for line in lines(of: content) {
             if let block, line.startIndex >= block.start, line.startIndex < block.endAfterNewline { continue }
@@ -93,14 +102,14 @@ public enum HostsBlock {
         return set.sorted()
     }
 
-    static func renderNormalized(_ names: [String]) -> String {
-        var out = [beginLine]
+    static func renderNormalized(_ names: [String], scope: Scope = .standard) -> String {
+        var out = [scope.beginLine]
         out.reserveCapacity(names.count * 2 + 2)
         for name in names {
             out.append("127.0.0.1\t\(name)")
             out.append("::1\t\(name)")
         }
-        out.append(endLine)
+        out.append(scope.endLine)
         return out.joined(separator: "\n")
     }
 
@@ -120,20 +129,20 @@ public enum HostsBlock {
     }
 
     /// Finds exactly one well-formed block; `nil` when none; throws on anything ambiguous.
-    static func locate(in content: String) throws -> Location? {
+    static func locate(in content: String, scope: Scope = .standard) throws -> Location? {
         var begin: Substring?
         var result: Location?
         for line in lines(of: content) {
             let t = trimmedTrailing(line)
-            if t.hasPrefix(beginMarker) {
-                if begin != nil { throw HostsError.malformedBlock("nested '\(beginMarker)' before '\(endMarker)'") }
+            if t.hasPrefix(scope.beginMarker) {
+                if begin != nil { throw HostsError.malformedBlock("nested '\(scope.beginMarker)' before '\(scope.endMarker)'") }
                 if result != nil { throw HostsError.malformedBlock("more than one RAMP block") }
                 begin = line
-            } else if t.hasPrefix(endMarker) {
+            } else if t.hasPrefix(scope.endMarker) {
                 guard let b = begin else {
                     throw HostsError.malformedBlock(result == nil
-                        ? "'\(endMarker)' without preceding '\(beginMarker)'"
-                        : "extra '\(endMarker)' after the RAMP block")
+                        ? "'\(scope.endMarker)' without preceding '\(scope.beginMarker)'"
+                        : "extra '\(scope.endMarker)' after the RAMP block")
                 }
                 let bodyStart = b.endIndex < content.endIndex ? content.utf8.index(after: b.endIndex) : b.endIndex
                 let after = line.endIndex < content.endIndex ? content.utf8.index(after: line.endIndex) : line.endIndex
@@ -142,7 +151,7 @@ public enum HostsBlock {
                 begin = nil
             }
         }
-        if begin != nil { throw HostsError.malformedBlock("'\(beginMarker)' without '\(endMarker)'") }
+        if begin != nil { throw HostsError.malformedBlock("'\(scope.beginMarker)' without '\(scope.endMarker)'") }
         return result
     }
 

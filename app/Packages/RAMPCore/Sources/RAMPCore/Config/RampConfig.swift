@@ -47,6 +47,7 @@ public struct RampConfig: Codable, Sendable, Equatable {
     public var manifestURL: URL?
     /// Installed packages: component → branch → package (e.g. `installed["php"]["8.3"]`).
     public var installed: [String: [String: InstalledPackage]]
+    public var portProfile: PortProfile?
     public var apache: ApacheSettings
     public var php: PHPSettings
     public var mysql: MySQLSettings
@@ -110,6 +111,7 @@ public struct RampConfig: Codable, Sendable, Equatable {
             throw ConfigError.unsupportedSchema(found: version, supported: Self.currentSchemaVersion)
         }
         let d = RampConfig()
+        portProfile = try c.decodeIfPresent(PortProfile.self, forKey: .portProfile)
         schemaVersion = version
         manifestURL = try c.decodeIfPresent(URL.self, forKey: .manifestURL)
         installed = try c.decodeIfPresent([String: [String: InstalledPackage]].self, forKey: .installed) ?? d.installed
@@ -203,13 +205,17 @@ public struct ApacheSettings: Codable, Sendable, Equatable {
     public var defaultPHP: String?
     /// Absolute docroot for http://localhost/. `nil` = `Paths.defaultDocroot`.
     public var documentRoot: String?
+    public var lanEnabled: Bool
+    public var httpsPort: Int
 
     public init(port: Int = 80, listenAddresses: [String] = ["127.0.0.1", "::1"],
-                defaultPHP: String? = nil, documentRoot: String? = nil) {
+                defaultPHP: String? = nil, documentRoot: String? = nil, lanEnabled: Bool = false, httpsPort: Int = 8443) {
         self.port = port
         self.listenAddresses = listenAddresses
         self.defaultPHP = defaultPHP
         self.documentRoot = documentRoot
+        self.lanEnabled = lanEnabled
+        self.httpsPort = httpsPort
     }
 
     public init(from decoder: any Decoder) throws {
@@ -219,6 +225,8 @@ public struct ApacheSettings: Codable, Sendable, Equatable {
         listenAddresses = try c.decodeIfPresent([String].self, forKey: .listenAddresses) ?? d.listenAddresses
         defaultPHP = try c.decodeIfPresent(String.self, forKey: .defaultPHP)
         documentRoot = try c.decodeIfPresent(String.self, forKey: .documentRoot)
+        lanEnabled = try c.decodeIfPresent(Bool.self, forKey: .lanEnabled) ?? false
+        httpsPort = try c.decodeIfPresent(Int.self, forKey: .httpsPort) ?? 8443
     }
 }
 

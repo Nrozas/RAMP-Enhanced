@@ -46,10 +46,10 @@ func uninstallCommand(_ args: [String]) async -> Int32 {
     let hosts: HostsSyncCoordinator
     if let file = ProcessInfo.processInfo.environment["RAMP_HOSTS_FILE"], !file.isEmpty {
         let url = URL(filePath: (file as NSString).expandingTildeInPath)
-        hosts = HostsSyncCoordinator(helper: nil, fallback: DirectHostsSync(path: url),
-                                     reader: { try DirectHostsSync(path: url).read() })
+        hosts = HostsSyncCoordinator(helper: nil, fallback: DirectHostsSync(path: url, scope: .enhanced),
+                                     reader: { try DirectHostsSync(path: url).read() }, scope: .enhanced)
     } else {
-        hosts = HostsSyncCoordinator(helper: nil, fallback: AdminPromptHostsSync(paths: paths))
+        hosts = HostsSyncCoordinator(helper: nil, fallback: AdminPromptHostsSync(paths: paths, scope: .enhanced), scope: .enhanced)
     }
     let actions = LiveUninstallActions(paths: paths, config: config, stack: StackController(paths: paths),
                                        hosts: hosts, systemIntegration: false)

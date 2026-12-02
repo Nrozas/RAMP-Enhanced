@@ -8,8 +8,10 @@ import Testing
 final class FakeHostsSync: PrivilegedHostsSyncing, Sendable {
     private let state: Mutex<(calls: [[String]], status: HelperStatus, error: HostsSyncError?)>
     let channel: HostsSyncChannel
+    let managedScope: HostsBlock.Scope
 
-    init(channel: HostsSyncChannel, status: HelperStatus = .enabled, error: HostsSyncError? = nil) {
+    init(channel: HostsSyncChannel, status: HelperStatus = .enabled, error: HostsSyncError? = nil, scope: HostsBlock.Scope = .standard) {
+        self.managedScope = scope
         self.channel = channel
         state = Mutex(([], status, error))
     }
@@ -77,6 +79,24 @@ final class FakeScriptRunner: AppleScriptRunning, Sendable {
         let empty = HostsSyncCoordinator(helper: helper, fallback: fallback, reader: { Self.base })
         #expect(try await empty.apply(names: []) == .unchanged)
         #expect(helper.calls.isEmpty && fallback.calls.isEmpty)
+    }
+
+    @Test func enhancedHelperAvoidsPasswordFallback() async throws {
+        let helper = FakeHostsSync(channel: .helper, scope: .enhanced)
+        let fallback = FakeHostsSync(channel: .adminPrompt)
+        let sync = HostsSyncCoordinator(helper: helper, fallback: fallback, reader: { Self.base }, scope: .enhanced)
+        #expect(try await sync.apply(names: ["pruebas.local"]) == .updated(via: .helper))
+        #expect(helper.calls == [["pruebas.local"]])
+        #expect(fallback.calls.isEmpty)
+    }
+
+    @Test func enhancedNeverUsesTheOriginalHelper() async throws {
+        let helper = FakeHostsSync(channel: .helper, scope: .standard)
+        let fallback = FakeHostsSync(channel: .adminPrompt)
+        let sync = HostsSyncCoordinator(helper: helper, fallback: fallback, reader: { Self.base }, scope: .enhanced)
+        #expect(try await sync.apply(names: ["pruebas.local"]) == .updated(via: .adminPrompt))
+        #expect(helper.calls.isEmpty)
+        #expect(fallback.calls == [["pruebas.local"]])
     }
 
     @Test func enabledHelperIsUsed() async throws {

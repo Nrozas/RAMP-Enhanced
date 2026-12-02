@@ -56,7 +56,12 @@ public enum HelperStatus: String, Sendable, Equatable {
 
 /// A privileged helper path that is only usable in some states (see `HelperHostsSync`).
 public protocol PrivilegedHostsSyncing: HostsSyncing {
+    var managedScope: HostsBlock.Scope { get }
     var status: HelperStatus { get async }
+}
+
+extension PrivilegedHostsSyncing {
+    public var managedScope: HostsBlock.Scope { .standard }
 }
 
 /// Front door for hosts sync: reads the (world-readable) hosts file first and returns `.unchanged` without
@@ -67,10 +72,12 @@ public struct HostsSyncCoordinator: HostsSyncing {
 
     private let helper: (any PrivilegedHostsSyncing)?
     private let fallback: any HostsSyncing
+    private let scope: HostsBlock.Scope
     private let reader: Reader
 
     public init(helper: (any PrivilegedHostsSyncing)?, fallback: any HostsSyncing,
-                reader: @escaping Reader = HostsSyncCoordinator.systemReader) {
+                reader: @escaping Reader = HostsSyncCoordinator.systemReader, scope: HostsBlock.Scope = .standard) {
+        self.scope = scope
         self.helper = helper
         self.fallback = fallback
         self.reader = reader
@@ -84,12 +91,12 @@ public struct HostsSyncCoordinator: HostsSyncing {
     /// `true` when the hosts file already holds exactly the block for `names`.
     public func isInSync(names: [String]) throws -> Bool {
         let current = try reader()
-        return try HostsBlock.merge(existing: current, names: names) == current
+        return try HostsBlock.merge(existing: current, names: names, scope: scope) == current
     }
 
     public func apply(names: [String]) async throws -> HostsSyncOutcome {
         if try isInSync(names: names) { return .unchanged }
-        if let helper, await helper.status == .enabled {
+        if let helper, helper.managedScope == scope, await helper.status == .enabled {
             do {
                 return try await helper.apply(names: names)
             } catch let error as HostsSyncError where error != .cancelled {
@@ -106,15 +113,16 @@ public struct HostsSyncCoordinator: HostsSyncing {
 /// used for the system file.
 public struct DirectHostsSync: HostsSyncing {
     public let path: URL
+    private let scope: HostsBlock.Scope
 
-    public init(path: URL) { self.path = path }
+    public init(path: URL, scope: HostsBlock.Scope = .standard) { self.path = path; self.scope = scope }
 
     public func read() throws -> String {
         try HostsFileWriter(path: path).read()
     }
 
     public func apply(names: [String]) async throws -> HostsSyncOutcome {
-        try HostsFileWriter(path: path).apply(names: names) ? .updated(via: .direct) : .unchanged
+        try HostsFileWriter(path: path, scope: scope).apply(names: names) ? .updated(via: .direct) : .unchanged
     }
 }
 

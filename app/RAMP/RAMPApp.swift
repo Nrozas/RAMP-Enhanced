@@ -20,14 +20,15 @@ struct RAMPApp: App {
     var body: some Scene {
         Window("RAMP", id: "main") {
             MainWindow()
-                .mampImportOffer()   // 07-05: first-launch offer
+                .sheet(isPresented: $appModel.needsEnhancedSetup) { EnhancedSetupView().environment(appModel).interactiveDismissDisabled() }
+                // No legacy migration prompt in this isolated iteration.
                 .environment(appModel)
         }
         .windowResizability(.contentMinSize)
         .commands {
             CommandGroup(after: .appInfo) {
                 CheckForUpdatesCommand()   // 08-03 Sparkle
-                UninstallMenuButton()   // 07-07
+                // Legacy uninstall also manages shared hosts/shims; disabled for Enhanced.
             }
             CommandGroup(after: .importExport) {
                 // 09-03: FTP › FileZilla import (also in Settings › Pokročilé and the empty FTP section).

@@ -16,7 +16,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "89CD5122D187ED525350D1CE"
-               BuildableName = "RAMP.app"
+               BuildableName = "RAMPEnhanced.app"
                BlueprintName = "RAMP"
                ReferencedContainer = "container:RAMP.xcodeproj">
             </BuildableReference>
@@ -33,7 +33,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "89CD5122D187ED525350D1CE"
-            BuildableName = "RAMP.app"
+            BuildableName = "RAMPEnhanced.app"
             BlueprintName = "RAMP"
             ReferencedContainer = "container:RAMP.xcodeproj">
          </BuildableReference>
@@ -65,7 +65,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "89CD5122D187ED525350D1CE"
-            BuildableName = "RAMP.app"
+            BuildableName = "RAMPEnhanced.app"
             BlueprintName = "RAMP"
             ReferencedContainer = "container:RAMP.xcodeproj">
          </BuildableReference>
@@ -91,7 +91,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "89CD5122D187ED525350D1CE"
-            BuildableName = "RAMP.app"
+            BuildableName = "RAMPEnhanced.app"
             BlueprintName = "RAMP"
             ReferencedContainer = "container:RAMP.xcodeproj">
          </BuildableReference>

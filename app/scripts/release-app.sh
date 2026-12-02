@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# release-app.sh — build a distributable RAMP.app: archive → Developer ID export → (strip Sparkle XPC) →
+# release-app.sh — build a distributable RAMPEnhanced.app: archive → Developer ID export → (strip Sparkle XPC) →
 # verify → zip → notarize + staple → Sparkle appcast (EdDSA-signed).
 #
 # Usage:
@@ -34,7 +34,7 @@ set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 app_dir="$(cd "$here/.." && pwd)"
 repo="$(cd "$app_dir/.." && pwd)"
-TEAM=S25RFUK37U
+TEAM="${RAMP_TEAM_ID:-QHBM5UN2J4}"
 
 log()  { printf '[%s] release-app: %s\n' "$(date '+%H:%M:%S')" "$*" >&2; }
 warn() { log "WARN: $*"; }
@@ -140,13 +140,13 @@ if ! xcodebuild -exportArchive -archivePath "$archive" -exportOptionsPlist "$opt
      </dev/null >"$work/export.log" 2>&1; then
   if ((dry)); then
     warn "development export failed ($(grep -m1 -E 'error' "$work/export.log" || echo see log)) — using the archived app"
-    mkdir -p "$export_dir"; ditto "$archive/Products/Applications/RAMP.app" "$export_dir/RAMP.app"
+    mkdir -p "$export_dir"; ditto "$archive/Products/Applications/RAMPEnhanced.app" "$export_dir/RAMPEnhanced.app"
   else
     tail -n 40 "$work/export.log" >&2; die "export failed"
   fi
 fi
-app="$export_dir/RAMP.app"
-[[ -d "$app" ]] || die "no RAMP.app in the export"
+app="$export_dir/RAMPEnhanced.app"
+[[ -d "$app" ]] || die "no RAMPEnhanced.app in the export"
 
 # ---------------------------------------------------------------- strip Sparkle XPC services (not sandboxed)
 sparkle="$app/Contents/Frameworks/Sparkle.framework"
@@ -176,13 +176,13 @@ check() {  # PATH LABEL
     grep -q '^Timestamp=' <<<"$sig" || { log "  ✗ $2: no secure timestamp"; bad=$((bad+1)); }
   fi
 }
-check "$app" RAMP.app
-check "$app/Contents/MacOS/sk.tyron.ramp.hostshelper" hostshelper
+check "$app" RAMPEnhanced.app
+check "$app/Contents/MacOS/local.ramp.enhanced.hostshelper" hostshelper
 check "$sparkle" Sparkle.framework
 check "$sparkle/Versions/B/Autoupdate" Sparkle/Autoupdate
 check "$sparkle/Versions/B/Updater.app" Sparkle/Updater.app
 ents="$(codesign -d --entitlements - --xml "$app" 2>/dev/null || true)"
-if ((dry == 0)) && grep -q 'get-task-allow' <<<"$ents"; then log "  ✗ RAMP.app has get-task-allow"; bad=$((bad+1)); fi
+if ((dry == 0)) && grep -q 'get-task-allow' <<<"$ents"; then log "  ✗ RAMPEnhanced.app has get-task-allow"; bad=$((bad+1)); fi
 ((bad == 0)) || die "$bad signature problem(s)"
 plist="$app/Contents/Info.plist"
 got_v="$(plutil -extract CFBundleShortVersionString raw "$plist")" got_b="$(plutil -extract CFBundleVersion raw "$plist")"
@@ -190,7 +190,7 @@ got_v="$(plutil -extract CFBundleShortVersionString raw "$plist")" got_b="$(plut
 log "signatures OK (app, helper, Sparkle framework/Autoupdate/Updater.app: team $TEAM, runtime)"
 
 # ---------------------------------------------------------------- zip (+ notarize/staple)
-zip="$out/RAMP-$version.zip"
+zip="$out/RAMPEnhanced-$version.zip"
 rm -f "$zip"
 ditto -c -k --sequesterRsrc --keepParent "$app" "$zip"
 auth=() auth_shown=()
@@ -217,12 +217,12 @@ if ((submit)); then
   log "notarized ($id) + stapled"
 else
   log "not notarized — with --submit this runs:"
-  printf '    xcrun notarytool submit %q --wait %s\n    xcrun stapler staple RAMP.app && ditto -c -k --sequesterRsrc --keepParent RAMP.app %q\n    spctl -a -t exec -vv RAMP.app\n' \
+  printf '    xcrun notarytool submit %q --wait %s\n    xcrun stapler staple RAMPEnhanced.app && ditto -c -k --sequesterRsrc --keepParent RAMPEnhanced.app %q\n    spctl -a -t exec -vv RAMPEnhanced.app\n' \
     "$zip" "${auth_shown[*]}" "$zip" >&2
 fi
 
 # ---------------------------------------------------------------- release notes + appcast
-notes="$out/RAMP-$version.md"
+notes="$out/RAMPEnhanced-$version.md"
 if [[ -f "$app_dir/CHANGELOG.md" ]]; then
   awk -v v="$version" '$0 ~ "^## " {p = ($2 == v)} p && $0 !~ "^## " {print}' "$app_dir/CHANGELOG.md" \
     | sed -e '/./,$!d' >"$notes"

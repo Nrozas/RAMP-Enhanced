@@ -81,7 +81,7 @@
 		C9548946FFE7EAB08C29F316 /* ImportElasticsearchStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5224043DBD44EE30181F54A7 /* ImportElasticsearchStep.swift */; };
 		CFDA26B4304E3F8F8B9FAFBF /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = F8648B2C2E54D76EEA6CD7E5 /* Sparkle */; };
 		D23DECB4F18919606BB9410F /* MenuUpdateNotes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 279E54CF7A252C327F820D57 /* MenuUpdateNotes.swift */; };
-		D58E4F05AE6E3B4552D54DDE /* sk.tyron.ramp.hostshelper.plist in CopyFiles */ = {isa = PBXBuildFile; fileRef = 441E4544407CD537EBB8F817 /* sk.tyron.ramp.hostshelper.plist */; };
+		D58E4F05AE6E3B4552D54DDE /* local.ramp.enhanced.hostshelper.plist in CopyFiles */ = {isa = PBXBuildFile; fileRef = 441E4544407CD537EBB8F817 /* local.ramp.enhanced.hostshelper.plist */; };
 		D866B5494EDB4EC6B2D6A2DA /* UninstallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D46FDC403B4500A4FBC8C2F0 /* UninstallView.swift */; };
 		D891317957AFA52B15C831B4 /* RAMPCtl in Embed Dependencies */ = {isa = PBXBuildFile; fileRef = 89910240A0FE7FF96E4C6B8F /* RAMPCtl */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		D8D30373CBA3E187EED487B8 /* HostsStatusBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BA993698314A005A428865A /* HostsStatusBanner.swift */; };
@@ -93,6 +93,7 @@
 		E59665F4B10FA4788EA98897 /* HostsHelperModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86AC7BF843667D8BF9EDA207 /* HostsHelperModel.swift */; };
 		E88815F8192A7F2555E19D92 /* UpdatesModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A57E867AB267C3688DE9D6A4 /* UpdatesModel.swift */; };
 		ECA6EFF252744C634CF385C3 /* RAMPApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84E572C97FB73216366B9FDF /* RAMPApp.swift */; };
+		EEA000000000000000000001 /* EnhancedSettingsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEA000000000000000000002 /* EnhancedSettingsSection.swift */; };
 		F066C3640BA2A333E5AB97D4 /* ErrorBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AD3AEA238287FA087C99E10 /* ErrorBanner.swift */; };
 		F5E20C152D6AE538A26D04D4 /* ImportVhostsStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C38A79834F414EC89A42998 /* ImportVhostsStep.swift */; };
 		F618989D4625E7CAF9324CF2 /* RemoteBrowserModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BDDB5A0051854D38D6E71A7 /* RemoteBrowserModel.swift */; };
@@ -138,7 +139,7 @@
 			dstPath = Contents/Library/LaunchDaemons;
 			dstSubfolderSpec = 1;
 			files = (
-				D58E4F05AE6E3B4552D54DDE /* sk.tyron.ramp.hostshelper.plist in CopyFiles */,
+				D58E4F05AE6E3B4552D54DDE /* local.ramp.enhanced.hostshelper.plist in CopyFiles */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -166,13 +167,13 @@
 		410D740EEE81C25D58FF326A /* ImportCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportCommands.swift; sourceTree = "<group>"; };
 		4135089CC05C3BFFED2A2D19 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		41B5E4F1EB6793D0351AA287 /* MAMPImportCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MAMPImportCommands.swift; sourceTree = "<group>"; };
-		441E4544407CD537EBB8F817 /* sk.tyron.ramp.hostshelper.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = sk.tyron.ramp.hostshelper.plist; sourceTree = "<group>"; };
+		441E4544407CD537EBB8F817 /* local.ramp.enhanced.hostshelper.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = local.ramp.enhanced.hostshelper.plist; sourceTree = "<group>"; };
 		4BF23C663CB482967163C5F1 /* UninstallModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UninstallModel.swift; sourceTree = "<group>"; };
 		51EAACDEF699EBBB8F201B49 /* RAMPCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = RAMPCore; path = Packages/RAMPCore; sourceTree = SOURCE_ROOT; };
 		5224043DBD44EE30181F54A7 /* ImportElasticsearchStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportElasticsearchStep.swift; sourceTree = "<group>"; };
 		5660975E3D85D4014692C67E /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		58BA3617E1A3338F5EAB5CD8 /* PHPBranchDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PHPBranchDetail.swift; sourceTree = "<group>"; };
-		5BA3AACE47E4031BE6FC7125 /* RAMP.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RAMP.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5BA3AACE47E4031BE6FC7125 /* RAMPEnhanced.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RAMPEnhanced.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		5DF88DCD5F7298E0682B8C01 /* MenuServicesSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuServicesSection.swift; sourceTree = "<group>"; };
 		644D7B4F1DBDE5E39428F7DB /* IniOverrideSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IniOverrideSheet.swift; sourceTree = "<group>"; };
 		664D432E8A708A8D1C18270A /* VhostCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VhostCommands.swift; sourceTree = "<group>"; };
@@ -186,7 +187,7 @@
 		7C32A45FE68AC5A0815F98E2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		7CA53DBC7ABAD522920565C8 /* MenuBarLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarLabel.swift; sourceTree = "<group>"; };
 		7EE081BC90DAF6A7920B4DD3 /* MenuVhostList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuVhostList.swift; sourceTree = "<group>"; };
-		7FB3742335D88ADC7658D274 /* RAMPHostsHelper */ = {isa = PBXFileReference; includeInIndex = 0; path = RAMPHostsHelper; sourceTree = BUILT_PRODUCTS_DIR; };
+		7FB3742335D88ADC7658D274 /* RAMPHostsHelper */ = {isa = PBXFileReference; includeInIndex = 0; name = RAMPHostsHelper; path = local.ramp.enhanced.hostshelper; sourceTree = BUILT_PRODUCTS_DIR; };
 		814D612E74EFEF4E9ABBB871 /* MenuQuickActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuQuickActions.swift; sourceTree = "<group>"; };
 		826E8142EDD70AB486496AFD /* MainWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainWindow.swift; sourceTree = "<group>"; };
 		84E572C97FB73216366B9FDF /* RAMPApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RAMPApp.swift; sourceTree = "<group>"; };
@@ -195,7 +196,7 @@
 		87F0308D24587EC0D3B37DA1 /* LoginItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginItem.swift; sourceTree = "<group>"; };
 		88434C0E2E641DF6C25CFE24 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		88811D1CAB65A8E4F59A6E8F /* RedisBrowserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RedisBrowserView.swift; sourceTree = "<group>"; };
-		89910240A0FE7FF96E4C6B8F /* RAMPCtl */ = {isa = PBXFileReference; includeInIndex = 0; path = RAMPCtl; sourceTree = BUILT_PRODUCTS_DIR; };
+		89910240A0FE7FF96E4C6B8F /* RAMPCtl */ = {isa = PBXFileReference; includeInIndex = 0; name = RAMPCtl; path = rampctl; sourceTree = BUILT_PRODUCTS_DIR; };
 		8F18ABD4D3CF33BF2649181D /* HelperSettingsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelperSettingsSection.swift; sourceTree = "<group>"; };
 		8FA35137060BDD9C9C8C5E9B /* ServicesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServicesView.swift; sourceTree = "<group>"; };
 		8FCE2C9E8EC00AE9CD8C41FD /* THIRD_PARTY_LICENSES.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = THIRD_PARTY_LICENSES.md; sourceTree = "<group>"; };
@@ -231,6 +232,7 @@
 		DF2A18348EAF4C24BA7D4EDE /* PHPCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PHPCommands.swift; sourceTree = "<group>"; };
 		E008567F07947C6B67B2363B /* RedisBrowserModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RedisBrowserModel.swift; sourceTree = "<group>"; };
 		EA1E24BB8999C6AA5B2F2520 /* SigningInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SigningInfo.swift; sourceTree = "<group>"; };
+		EEA000000000000000000002 /* EnhancedSettingsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnhancedSettingsSection.swift; sourceTree = "<group>"; };
 		EFFB2339030AEE2A7D926DB9 /* RemoteModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteModel.swift; sourceTree = "<group>"; };
 		F08A449E2280C1C6E5F2DA44 /* FTPVaultSheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FTPVaultSheets.swift; sourceTree = "<group>"; };
 		F2FD096746FF87AF416FC3EF /* ElasticsearchServiceViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ElasticsearchServiceViews.swift; sourceTree = "<group>"; };
@@ -384,7 +386,7 @@
 		53D66E2EEAA8F0B37FEE91A8 /* LaunchDaemons */ = {
 			isa = PBXGroup;
 			children = (
-				441E4544407CD537EBB8F817 /* sk.tyron.ramp.hostshelper.plist */,
+				441E4544407CD537EBB8F817 /* local.ramp.enhanced.hostshelper.plist */,
 			);
 			path = LaunchDaemons;
 			sourceTree = "<group>";
@@ -531,6 +533,7 @@
 				A65570623912D753C386D806 /* ElasticsearchSettingsSection.swift */,
 				8F18ABD4D3CF33BF2649181D /* HelperSettingsSection.swift */,
 				85E87553F0600A73B7EDA6D8 /* SettingsView.swift */,
+				EEA000000000000000000002 /* EnhancedSettingsSection.swift */,
 				175C39A53E782DD3C4D59E18 /* TerminalSettingsSection.swift */,
 				D46FDC403B4500A4FBC8C2F0 /* UninstallView.swift */,
 				2F359D5A90FB90C004E1D948 /* UpdatesSettingsSection.swift */,
@@ -554,7 +557,7 @@
 		FADE830804F0FB481C0AFB6F /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				5BA3AACE47E4031BE6FC7125 /* RAMP.app */,
+				5BA3AACE47E4031BE6FC7125 /* RAMPEnhanced.app */,
 				89910240A0FE7FF96E4C6B8F /* RAMPCtl */,
 				7FB3742335D88ADC7658D274 /* RAMPHostsHelper */,
 			);
@@ -605,7 +608,7 @@
 				F8648B2C2E54D76EEA6CD7E5 /* Sparkle */,
 			);
 			productName = RAMP;
-			productReference = 5BA3AACE47E4031BE6FC7125 /* RAMP.app */;
+			productReference = 5BA3AACE47E4031BE6FC7125 /* RAMPEnhanced.app */;
 			productType = "com.apple.product-type.application";
 		};
 		CAE95B465C7C07AFF390B688 /* RAMPHostsHelper */ = {
@@ -637,9 +640,6 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					153882D59B78892CEC68051A = {
-						DevelopmentTeam = S25RFUK37U;
-					};
-					89CD5122D187ED525350D1CE = {
 						DevelopmentTeam = S25RFUK37U;
 					};
 					CAE95B465C7C07AFF390B688 = {
@@ -757,6 +757,7 @@
 				0219E97CF440564AF3384019 /* ServicesView.swift in Sources */,
 				5BC00C659AD8F90B493D49D1 /* SettingsModel.swift in Sources */,
 				46774654449840850C9C9BEB /* SettingsView.swift in Sources */,
+				EEA000000000000000000001 /* EnhancedSettingsSection.swift in Sources */,
 				FAB7FA9D322A512FB2F2B8BF /* SidebarSection.swift in Sources */,
 				DBB9B1C71AA9C3893FB0D5E9 /* StatusBadge.swift in Sources */,
 				BA93A7C6EEAA2DD25422DF17 /* TerminalModel.swift in Sources */,
@@ -864,7 +865,7 @@
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = S25RFUK37U;
+				DEVELOPMENT_TEAM = QHBM5UN2J4;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -905,8 +906,8 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 27.0;
-				PRODUCT_BUNDLE_IDENTIFIER = sk.tyron.ramp.hostshelper;
-				PRODUCT_NAME = sk.tyron.ramp.hostshelper;
+				PRODUCT_BUNDLE_IDENTIFIER = local.ramp.enhanced.hostshelper;
+				PRODUCT_NAME = local.ramp.enhanced.hostshelper;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
 			};
@@ -920,6 +921,7 @@
 				CODE_SIGN_ENTITLEMENTS = RAMP/RAMP.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = "$(RAMP_BUILD_NUMBER)";
+				"DEVELOPMENT_TEAM[sdk=macosx*]" = QHBM5UN2J4;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = RAMP/Info.plist;
 				INFOPLIST_KEY_LSUIElement = NO;
@@ -930,9 +932,9 @@
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MACOSX_DEPLOYMENT_TARGET = 27.0;
-				MARKETING_VERSION = 1.1.4;
-				PRODUCT_BUNDLE_IDENTIFIER = sk.tyron.ramp;
-				PRODUCT_NAME = RAMP;
+				MARKETING_VERSION = 1.1.7;
+				PRODUCT_BUNDLE_IDENTIFIER = local.ramp.enhanced;
+				PRODUCT_NAME = RAMPEnhanced;
 				SDKROOT = macosx;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 			};
@@ -976,8 +978,8 @@
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = S25RFUK37U;
-				ENABLE_HARDENED_RUNTIME = YES;
+				DEVELOPMENT_TEAM = QHBM5UN2J4;
+				ENABLE_HARDENED_RUNTIME = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -1022,8 +1024,8 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 27.0;
-				PRODUCT_BUNDLE_IDENTIFIER = sk.tyron.ramp.hostshelper;
-				PRODUCT_NAME = sk.tyron.ramp.hostshelper;
+				PRODUCT_BUNDLE_IDENTIFIER = local.ramp.enhanced.hostshelper;
+				PRODUCT_NAME = local.ramp.enhanced.hostshelper;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
 			};
@@ -1037,6 +1039,7 @@
 				CODE_SIGN_ENTITLEMENTS = RAMP/RAMP.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = "$(RAMP_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = QHBM5UN2J4;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = RAMP/Info.plist;
 				INFOPLIST_KEY_LSUIElement = NO;
@@ -1047,9 +1050,9 @@
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MACOSX_DEPLOYMENT_TARGET = 27.0;
-				MARKETING_VERSION = 1.1.4;
-				PRODUCT_BUNDLE_IDENTIFIER = sk.tyron.ramp;
-				PRODUCT_NAME = RAMP;
+				MARKETING_VERSION = 1.1.7;
+				PRODUCT_BUNDLE_IDENTIFIER = local.ramp.enhanced;
+				PRODUCT_NAME = RAMPEnhanced;
 				SDKROOT = macosx;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 			};

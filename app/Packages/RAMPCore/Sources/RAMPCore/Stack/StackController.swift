@@ -41,11 +41,14 @@ public actor StackController {
     public let supervisor: ServiceSupervisor
     /// Global lock for updates / dumps / MAMP import / uninstall (plan 07-02); `<root>/run/maintenance.lock`.
     public let maintenance: MaintenanceLock
+    private let certificates: LocalCertificates
     private let specProvider: SpecProvider
     private let renderer: Renderer
     private let managedDirectories: ManagedDirectories
     /// Services of the last `startAll` / `applyConfigChanges`, in stack order.
     private var knownIDs: [ServiceID] = []
+    private var relocatingLocalhost = false
+    private var serviceOperations = 0
     /// `/tmp/mysql.sock` compatibility link; nil = not managed (tests, one-shot tools).
     public nonisolated let tmpSocketLink: MySQLTmpSocketLink?
     /// Terminal shims (`~/.ramp/bin`), re-synced after every config render; nil = not managed (tests, tools).
@@ -59,6 +62,7 @@ public actor StackController {
                 },
                 mysqlTmpSocketLink: URL? = nil, cliHome: URL? = nil) {
         self.paths = paths
+        self.certificates = LocalCertificates(paths: paths)
         let store = configStore ?? ConfigStore(paths: paths)
         self.configStore = store
         self.installer = PackageInstaller(paths: paths, configStore: store)
@@ -114,10 +118,16 @@ public actor StackController {
     @discardableResult
     public func prepare() async throws -> Set<URL> {
         try paths.ensureDirectories()
-        try DefaultSite.ensure(paths: paths)
+
         try await ensurePhpMyAdminSetup()   // 04-04: secret + tmp dir before rendering
         let config = try await configStore.load()
+        if config.apache.documentRoot == nil { try DefaultSite.ensure(paths: paths) }
+        try await prepareCertificates(config)
         return try renderAndWrite(config)
+    }
+
+    private func prepareCertificates(_ config: RampConfig) async throws {
+        for vhost in config.vhosts where vhost.enabled && vhost.httpsEnabled { try await certificates.ensure(vhost) }
     }
 
     private func renderAndWrite(_ config: RampConfig) throws -> Set<URL> {
@@ -133,12 +143,37 @@ public actor StackController {
         return changed
     }
 
+    /// Refuses active services and prevents starts/config applies while the verified copy is running.
+    public func relocateLocalhost(to path: String, copyContents: Bool) async throws -> RampConfig {
+        guard !relocatingLocalhost, serviceOperations == 0 else { throw EnhancedError.message("Another service operation or localhost change is running.") }
+        relocatingLocalhost = true
+        defer { relocatingLocalhost = false }
+        let states = await status()
+        guard states.values.allSatisfy({ $0 == .stopped }) else {
+            throw EnhancedError.message("Stop all services before changing localhost.")
+        }
+        let previous = try await configStore.load()
+        let next = try await configStore.setLocalhostRoot(path, copyContents: copyContents)
+        do {
+            let report = try await writeConfigsTestingApache()
+            if let error = report.apacheTestFailure { throw EnhancedError.message(error) }
+        } catch {
+            try await configStore.save(previous)
+            _ = try? await writeConfigsTestingApache()
+            throw error
+        }
+        return next
+    }
+
     // MARK: Start / stop
 
     /// Bootstraps MySQL if needed, then starts FPM branches → Apache → MySQL → Redis (honoring
     /// `services[..].autostart`). Per-service failures are collected, never abort the rest.
     @discardableResult
     public func startAll() async throws -> StackStartReport {
+        guard !relocatingLocalhost else { throw EnhancedError.message("Localhost migration is running.") }
+        serviceOperations += 1
+        defer { serviceOperations -= 1 }
         var config = try await configStore.load()
         var report = StackStartReport()
         var specs = try specProvider(config, paths)
@@ -202,6 +237,9 @@ public actor StackController {
     /// when `requiresBootstrap`). Errors come back as `.failed(reason)`; never throws.
     @discardableResult
     public func start(_ id: ServiceID) async -> ServiceState {
+        guard !relocatingLocalhost else { return .failed(reason: "Localhost migration is running.") }
+        serviceOperations += 1
+        defer { serviceOperations -= 1 }
         do {
             var config = try await configStore.load()
             var specs = try specProvider(config, paths)
@@ -232,6 +270,9 @@ public actor StackController {
     /// Stop + start with a fresh spec (port / config changes apply). Throws when the service is unknown.
     @discardableResult
     public func restart(_ id: ServiceID) async throws -> ServiceState {
+        guard !relocatingLocalhost else { throw EnhancedError.message("Localhost migration is running.") }
+        serviceOperations += 1
+        defer { serviceOperations -= 1 }
         let config = try await configStore.load()
         let configured = try specProvider(config, paths).contains { $0.id == id }
         let registered = await supervisor.spec(of: id) != nil
@@ -269,9 +310,13 @@ public actor StackController {
     /// reloaded only when its files changed.
     @discardableResult
     public func applyConfigChanges() async throws -> ConfigApplyReport {
+        guard !relocatingLocalhost else { throw EnhancedError.message("Localhost migration is running.") }
+        serviceOperations += 1
+        defer { serviceOperations -= 1 }
         try await ensurePhpMyAdminSetup()   // 04-04
         let config = try await configStore.load()
         var report = ConfigApplyReport()
+        try await prepareCertificates(config)
         report.changed = try renderAndWrite(config)
         let specs = try specProvider(config, paths)
         let newIDs = specs.map(\.id)
@@ -298,7 +343,19 @@ public actor StackController {
             }
             guard registeredIDs.contains(id) else { continue }
             let state = await supervisor.state(of: id)
-            if affected.reload.contains(id) {
+            let previousSpec = await supervisor.spec(of: id)
+            let listenerChanged = previousSpec.map { $0.ports != spec.ports || $0.listenAddresses != spec.listenAddresses } ?? false
+            if listenerChanged && (state.isRunning || isBackingOff(state)) {
+                if let failure = await preflightFailure(spec) {
+                    report.errors[id] = failure
+                    report.preflightFailed[id] = failure
+                    continue
+                }
+                await supervisor.stop(id)
+                let newState = await supervisor.start(spec)
+                if case .failed(let reason) = newState { report.errors[id] = reason }
+                else { report.restarted.append(id) }
+            } else if affected.reload.contains(id) {
                 guard state.isRunning else { continue }
                 if let failure = await preflightFailure(spec) {
                     report.errors[id] = "configuration test failed, not reloaded: \(failure)"
@@ -479,6 +536,7 @@ extension StackController {
     public func writeConfigsTestingApache() async throws -> (changed: Set<URL>, apacheTestFailure: String?) {
         try paths.ensureDirectories()
         let config = try await configStore.load()
+        try await prepareCertificates(config)
         let changed = try renderAndWrite(config)
         return (changed, try await apacheConfigTestFailure())
     }

@@ -55,3 +55,19 @@ ramp-sparkle.key
 
 # SwiftPM scratch builds
 .build-*/
+
+# Local development scratch and verification output
+/work/
+
+# Machine-local instructions, websites, exported builds and credentials
+/AGENTS.md
+/www/
+/vhost/
+/Releases/
+/outputs/
+*.p8
+*.pfx
+*.mobileprovision
+*.provisionprofile
+**/ca-key.pem
+**/key.pem
