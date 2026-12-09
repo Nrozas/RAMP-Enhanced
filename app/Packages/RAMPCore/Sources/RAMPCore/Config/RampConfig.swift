@@ -205,16 +205,20 @@ public struct ApacheSettings: Codable, Sendable, Equatable {
     public var defaultPHP: String?
     /// Absolute docroot for http://localhost/. `nil` = `Paths.defaultDocroot`.
     public var documentRoot: String?
+    public var directoryListingEnabled: Bool
     public var lanEnabled: Bool
+    public var localhostHTTPS: Bool
     public var httpsPort: Int
 
     public init(port: Int = 80, listenAddresses: [String] = ["127.0.0.1", "::1"],
-                defaultPHP: String? = nil, documentRoot: String? = nil, lanEnabled: Bool = false, httpsPort: Int = 8443) {
+                defaultPHP: String? = nil, documentRoot: String? = nil, directoryListingEnabled: Bool = false, lanEnabled: Bool = false, localhostHTTPS: Bool = false, httpsPort: Int = 8443) {
         self.port = port
         self.listenAddresses = listenAddresses
         self.defaultPHP = defaultPHP
         self.documentRoot = documentRoot
+        self.directoryListingEnabled = directoryListingEnabled
         self.lanEnabled = lanEnabled
+        self.localhostHTTPS = localhostHTTPS
         self.httpsPort = httpsPort
     }
 
@@ -225,7 +229,9 @@ public struct ApacheSettings: Codable, Sendable, Equatable {
         listenAddresses = try c.decodeIfPresent([String].self, forKey: .listenAddresses) ?? d.listenAddresses
         defaultPHP = try c.decodeIfPresent(String.self, forKey: .defaultPHP)
         documentRoot = try c.decodeIfPresent(String.self, forKey: .documentRoot)
+        directoryListingEnabled = try c.decodeIfPresent(Bool.self, forKey: .directoryListingEnabled) ?? false
         lanEnabled = try c.decodeIfPresent(Bool.self, forKey: .lanEnabled) ?? false
+        localhostHTTPS = try c.decodeIfPresent(Bool.self, forKey: .localhostHTTPS) ?? false
         httpsPort = try c.decodeIfPresent(Int.self, forKey: .httpsPort) ?? 8443
     }
 }

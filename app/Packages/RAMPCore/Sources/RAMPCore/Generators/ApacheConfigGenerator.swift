@@ -10,7 +10,7 @@ public struct ApacheConfigGenerator: Sendable {
 
     /// Exactly these modules are loaded (relative to ServerRoot).
     public static let modules = [
-        "mpm_event", "authz_core", "authz_host", "unixd", "dir", "mime", "log_config", "alias",
+        "mpm_event", "authz_core", "authz_host", "unixd", "dir", "autoindex", "mime", "log_config", "alias",
         "rewrite", "headers", "setenvif", "env", "expires", "deflate", "filter", "proxy", "proxy_fcgi",
     ]
 
@@ -90,7 +90,7 @@ public struct ApacheConfigGenerator: Sendable {
         for module in Self.modules {
             try t.directive("LoadModule", "\(module)_module modules/mod_\(module).so")
         }
-        let tls = config.vhosts.contains { $0.enabled && $0.httpsEnabled }
+        let tls = (config.apache.localhostHTTPS || config.vhosts.contains { $0.enabled && $0.httpsEnabled })
         if tls {
             try GeneratorSupport.validatePort(config.apache.httpsPort, key: "apache.httpsPort")
             guard config.apache.httpsPort != port else { throw EnhancedError.message("HTTP and HTTPS ports must differ.") }
@@ -152,24 +152,35 @@ public struct ApacheConfigGenerator: Sendable {
         t.blank()
         let pma = try PhpMyAdminConfigGenerator(config: config, paths: paths).site()
         let elasticvue = ElasticvueConfigGenerator(config: config, paths: paths).site()
-        try t.block("<VirtualHost *:\(port)>", "</VirtualHost>") { v in
-            try v.directive("ServerName", "localhost")
-            try LocalNetwork.access(&v, lan: config.apache.lanEnabled)
-            try v.directive("DocumentRoot", docroot, quoted: true)
-            // Handler scoped to the docroot (not vhost-wide) so the /phpmyadmin alias can use another branch.
-            if let phpBranch {
+        for sitePort in [port] + (config.apache.localhostHTTPS ? [config.apache.httpsPort] : []) {
+            try t.block("<VirtualHost *:\(sitePort)>", "</VirtualHost>") { v in
+                if config.apache.localhostHTTPS && sitePort == config.apache.httpsPort {
+                    let certificates = LocalCertificates(paths: paths)
+                    try v.directive("SSLEngine", "on")
+                    try v.directive("SSLCertificateFile", certificates.certificate(LocalCertificates.localhost))
+                    try v.directive("SSLCertificateKeyFile", certificates.key(LocalCertificates.localhost))
+                }
+                try v.directive("ServerName", "localhost")
+                try LocalNetwork.access(&v, lan: config.apache.lanEnabled)
+                try v.directive("DocumentRoot", docroot, quoted: true)
                 try v.block("<Directory \(try v.quote(docroot))>", "</Directory>") {
-                    try phpHandler(&$0, branch: phpBranch)
+                    try Self.directoryListing(&$0, enabled: config.apache.directoryListingEnabled)
+                }
+                // Handler scoped to the docroot (not vhost-wide) so the /phpmyadmin alias can use another branch.
+                if let phpBranch {
+                    try v.block("<Directory \(try v.quote(docroot))>", "</Directory>") {
+                        try phpHandler(&$0, branch: phpBranch)
+                    }
+                }
+                if let pma {
+                    try phpMyAdminAlias(&v, pma)
+                }
+                if let elasticvue {
+                    try elasticvueAlias(&v, elasticvue)
                 }
             }
-            if let pma {
-                try phpMyAdminAlias(&v, pma)
-            }
-            if let elasticvue {
-                try elasticvueAlias(&v, elasticvue)
-            }
+            t.blank()
         }
-        t.blank()
         t.comment("Per-site virtual hosts (Phase 3).")
         try t.directive("IncludeOptional", ConfigText.path(paths.apacheVhostsDir) + "/*.conf", quoted: true)
         return t.rendered
@@ -234,6 +245,24 @@ public struct ApacheConfigGenerator: Sendable {
             out.append(ch)
         }
         return out
+    }
+
+    /// Apache 2.4 normally returns 403 without indexes; explicitly return 404 for indexless directories.
+    static func directoryListing(_ t: inout ConfigText, enabled: Bool) throws {
+        try t.directive("Options", enabled ? "+Indexes" : "-Indexes")
+        try t.directive("DirectoryIndex", "disabled")
+        try t.directive("DirectoryIndex", "index.php index.html")
+        if !enabled {
+            try t.directive("RewriteEngine", "On")
+            try t.directive("RewriteCond", "%{REQUEST_FILENAME} -d")
+            try t.directive("RewriteCond", "%{REQUEST_FILENAME}/index.php !-f")
+            try t.directive("RewriteCond", "%{REQUEST_FILENAME}/index.html !-f")
+            try t.directive("RewriteRule", "^ - [R=404,END]")
+        }
+        if enabled {
+            try t.directive("IndexOptions", "FancyIndexing HTMLTable FoldersFirst")
+            try t.directive("IndexIgnore", ".* *~")
+        }
     }
 
     private static func grantedDirectory(_ t: inout ConfigText, _ dir: String) throws {

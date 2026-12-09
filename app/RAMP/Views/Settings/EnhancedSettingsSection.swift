@@ -50,6 +50,7 @@ struct EnhancedSettingsSection: View {
     @Environment(AppModel.self) private var app
     @State private var folder = ""
     @State private var migrate = true
+    @State private var listing = false
     @State private var lan = false
     @State private var addresses: [String] = []
     @State private var busy = false
@@ -57,6 +58,7 @@ struct EnhancedSettingsSection: View {
     @State private var activeZone: Zone = .localhost
     @State private var notice: String?
     @State private var trusting = false
+    @State private var localhostHTTPS = false
 
     var body: some View {
         Group {
@@ -88,6 +90,15 @@ struct EnhancedSettingsSection: View {
             }
             .disabled(busy || app.settings.isSaving)
             Section("Ramp Enhanced — localhost") {
+                Toggle("Mostrar archivos si no hay index", isOn: $listing)
+                Text("Sin index.php ni index.html: listado activado, archivos; desactivado, Not Found (404). Los archivos ocultos no aparecen en el listado. Si permites LAN, el listado también será accesible desde la red.")
+                    .font(.caption).foregroundStyle(.secondary)
+                Button("Guardar listado de localhost") {
+                    perform {
+                        try await saveNetwork(.directoryListing(listing))
+                        notice = String(localized: "Listado de localhost guardado.")
+                    }
+                }
                 TextField("Carpeta localhost", text: $folder)
                 Button("Elegir carpeta…") {
                     let panel = NSOpenPanel(); panel.canChooseDirectories = true; panel.canChooseFiles = false
@@ -132,6 +143,13 @@ struct EnhancedSettingsSection: View {
             }
             .disabled(busy || app.settings.isSaving)
             Section("HTTPS local") {
+                Toggle("Activar HTTPS para localhost", isOn: $localhostHTTPS)
+                Button("Guardar HTTPS de localhost") {
+                    perform(.https) {
+                        try await saveNetwork(.localhostHTTPS(localhostHTTPS))
+                        notice = String(localized: "HTTPS de localhost guardado.")
+                    }
+                }
                 LabeledContent("Puerto HTTPS", value: String(app.config.apache.httpsPort))
                 Text("El puerto se ajusta automáticamente al perfil de puertos y se aplica al guardarlo en Servicios. Para elegir otro puerto, usa el perfil Personalizados.")
                     .font(.caption).foregroundStyle(.secondary)
@@ -161,6 +179,8 @@ struct EnhancedSettingsSection: View {
         .onAppear {
             Task { await app.hostsHelper.refreshStatus() }
             folder = LocalhostRoot.effective(config: app.config, paths: app.paths).path
+            localhostHTTPS = app.config.apache.localhostHTTPS
+            listing = app.config.apache.directoryListingEnabled
             lan = app.config.apache.lanEnabled
             addresses = LocalNetwork.addresses()
         }
@@ -170,14 +190,14 @@ struct EnhancedSettingsSection: View {
         let previous = try await app.configStore.load()
         let next = try change.applying(to: previous)
         _ = try ApacheConfigGenerator(config: next, paths: app.paths).render()
-        if next.apache.httpsPort != previous.apache.httpsPort {
+        if next.apache.httpsPort != previous.apache.httpsPort || (next.apache.localhostHTTPS && !previous.apache.localhostHTTPS && !previous.vhosts.contains { $0.enabled && $0.httpsEnabled }) {
             let port = next.apache.httpsPort
             let addresses = next.apache.lanEnabled ? ["0.0.0.0"] : next.apache.listenAddresses
             let status = await Task.detached { PortProbe.check(port: port, addresses: addresses, serviceName: "HTTPS") }.value
             if case .inUse(let conflict) = status { throw conflict }
         }
         let wasRunning = (await app.stack.status())[.apache]?.isRunning == true
-        let listenerChanged = previous.apache.lanEnabled != next.apache.lanEnabled || previous.apache.httpsPort != next.apache.httpsPort
+        let listenerChanged = previous.apache.localhostHTTPS != next.apache.localhostHTTPS || previous.apache.lanEnabled != next.apache.lanEnabled || previous.apache.httpsPort != next.apache.httpsPort
         // LAN may change wildcard binding even when the numeric port remains the same.
         if wasRunning && listenerChanged { await app.stack.stop(.apache) }
         do {

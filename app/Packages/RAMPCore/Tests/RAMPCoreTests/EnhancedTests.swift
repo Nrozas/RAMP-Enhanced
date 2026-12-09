@@ -11,6 +11,26 @@ import Testing
         return (root, Paths(root: root.appending(path: "runtime"), logs: root.appending(path: "logs")))
     }
 
+    @Test func localhostCertificateUsesExistingCAAndIsReused() async throws {
+        let (root, paths) = try fixture()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let certificates = LocalCertificates(paths: paths)
+        try await certificates.ensureLocalhost()
+        let certificate = certificates.certificate(LocalCertificates.localhost)
+        let original = try Data(contentsOf: certificate)
+        let authority = try Data(contentsOf: certificates.caCertificate)
+        let verify = await ProcessRunner.run(["/usr/bin/openssl", "verify", "-CAfile", certificates.caCertificate.path, certificate.path], tempDir: root)
+        #expect(verify.status == 0)
+        let detail = await ProcessRunner.run(["/usr/bin/openssl", "x509", "-in", certificate.path, "-noout", "-text"], tempDir: root)
+        #expect(detail.status == 0)
+        #expect(detail.output.contains("DNS:localhost"))
+        let permissions = try FileManager.default.attributesOfItem(atPath: certificates.key(LocalCertificates.localhost).path)
+        #expect((permissions[.posixPermissions] as? NSNumber)?.intValue == 0o600)
+        try await certificates.ensureLocalhost()
+        #expect(try Data(contentsOf: certificate) == original)
+        #expect(try Data(contentsOf: certificates.caCertificate) == authority)
+    }
+
     @Test func migrationApacheRejectionRollsBackAndKeepsBothCopies() async throws {
         let (root, paths) = try fixture()
         defer { try? FileManager.default.removeItem(at: root) }

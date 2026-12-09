@@ -3,6 +3,24 @@
 Sections are copied verbatim into the Sparkle release notes (`app/scripts/release-app.sh` takes the
 `## <version>` block) and the GitHub release. Newest first.
 
+## 1.1.16
+
+- Independent HTTPS switch/save for localhost, with a dedicated localhost certificate issued by the existing local CA.
+- Localhost toolbar and database tool URLs follow HTTPS and the selected profile port when enabled. HTTP remains available; vhost HTTPS settings remain independent.
+
+## 1.1.15
+
+- Show the localhost toolbar link as a house icon, retaining its accessible label and URL tooltip.
+
+## 1.1.14
+
+- Added a localhost link before the main toolbar start/stop controls, using the configured HTTP port.
+
+## 1.1.13
+
+- Independent, persistent directory-listing switches for localhost and each vhost, including HTTPS. Disabled by default.
+- Existing index.php/index.html retain priority; missing indexes return HTTP 404 when listing is disabled. Hidden files are excluded from listings.
+
 ## 1.1.12
 
 - System language follows the ordered supported macOS preferences and falls back to English, independently of the inherited Slovak source catalog.

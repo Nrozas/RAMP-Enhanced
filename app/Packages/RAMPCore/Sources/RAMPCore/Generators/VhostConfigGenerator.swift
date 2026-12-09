@@ -50,6 +50,7 @@ public struct VhostConfigGenerator: Sendable {
             try v.directive("DocumentRoot", docroot, quoted: true)
             try v.block("<Directory \(try v.quote(docroot))>", "</Directory>") { d in
                 try d.directive("Options", "FollowSymLinks")
+                try ApacheConfigGenerator.directoryListing(&d, enabled: vhost.directoryListingEnabled)
                 try d.directive("AllowOverride", "All")
                 try d.directive("Require", "all granted")
                 try d.directive("CGIPassAuth", "On")

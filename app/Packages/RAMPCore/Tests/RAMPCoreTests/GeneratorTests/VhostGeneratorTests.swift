@@ -57,6 +57,14 @@ enum VhostGeneratorFixture {
             DocumentRoot "/Users/t/Sites/asteel/www"
             <Directory "/Users/t/Sites/asteel/www">
                 Options FollowSymLinks
+                Options -Indexes
+                DirectoryIndex disabled
+                DirectoryIndex index.php index.html
+                RewriteEngine On
+                RewriteCond %{REQUEST_FILENAME} -d
+                RewriteCond %{REQUEST_FILENAME}/index.php !-f
+                RewriteCond %{REQUEST_FILENAME}/index.html !-f
+                RewriteRule ^ - [R=404,END]
                 AllowOverride All
                 Require all granted
                 CGIPassAuth On

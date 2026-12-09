@@ -18,6 +18,9 @@ Read the [complete list of Enhanced changes (Spanish)](CAMBIOS-COMPLETOS-RAMP-EN
 
 ## Features
 
+- Optional directory listing for localhost and each vhost: show files without an index, or return HTTP 404 when disabled.
+- Independent HTTPS switch for localhost; the home toolbar icon follows its saved protocol and profile port.
+
 - HTTP/MySQL/Redis profiles: standard `80 / 3306 / 6379`, alternative `8080 / 13306 / 16379`, or custom ports.
 - HTTPS follows the port profile automatically: `443` for standard, `8443` for alternative, or an editable port in Custom. All four ports are validated and saved together.
 - Separate LAN and HTTPS settings sections. LAN permissions and certificate trust remain independent of the port profile.
@@ -61,7 +64,7 @@ Automatic upstream app updates are disabled. The fork must use its own signing k
 
 ## Release maintainers
 
-See [experimental release packaging](docs/RELEASING.md). The current source and published experimental build are **1.1.12 (17)**. The earlier **1.1.6 (11)** experimental binary is retained in release history. Check the version/build in Settings when reporting an issue.
+See [experimental release packaging](docs/RELEASING.md). The current source and published experimental build are **1.1.16 (21)**. The earlier **1.1.6 (11)** experimental binary is retained in release history. Check the version/build in Settings when reporting an issue.
 
 ## License and attribution
 

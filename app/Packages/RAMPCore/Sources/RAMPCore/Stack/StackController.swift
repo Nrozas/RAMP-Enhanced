@@ -127,6 +127,7 @@ public actor StackController {
     }
 
     private func prepareCertificates(_ config: RampConfig) async throws {
+        if config.apache.localhostHTTPS { try await certificates.ensureLocalhost() }
         for vhost in config.vhosts where vhost.enabled && vhost.httpsEnabled { try await certificates.ensure(vhost) }
     }
 

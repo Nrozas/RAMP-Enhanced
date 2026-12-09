@@ -16,11 +16,15 @@ public enum PortProfile: String, Codable, Sendable, CaseIterable {
 
 /// Separate commands cannot persist edits from another settings section.
 public enum NetworkSettingChange: Sendable {
+    case localhostHTTPS(Bool)
+    case directoryListing(Bool)
     case lan(Bool)
     case httpsPort(Int)
     public func applying(to previous: RampConfig) throws -> RampConfig {
         var next = previous
         switch self {
+        case .localhostHTTPS(let enabled): next.apache.localhostHTTPS = enabled
+        case .directoryListing(let enabled): next.apache.directoryListingEnabled = enabled
         case .lan(let enabled): next.apache.lanEnabled = enabled
         case .httpsPort(let port):
             guard (1...65535).contains(port), ![previous.apache.port, previous.mysql.port, previous.redis.port].contains(port) else {

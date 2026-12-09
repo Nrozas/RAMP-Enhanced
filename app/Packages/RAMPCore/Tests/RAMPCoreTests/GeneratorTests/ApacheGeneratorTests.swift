@@ -57,7 +57,7 @@ import Testing
     @Test func exactModuleSet() throws {
         let text = try render()
         let modules = text.split(separator: "\n").filter { $0.hasPrefix("LoadModule ") }.map(String.init)
-        let expected = ["mpm_event", "authz_core", "authz_host", "unixd", "dir", "mime", "log_config", "alias",
+        let expected = ["mpm_event", "authz_core", "authz_host", "unixd", "dir", "autoindex", "mime", "log_config", "alias",
                         "rewrite", "headers", "setenvif", "env", "expires", "deflate", "filter", "proxy", "proxy_fcgi"]
         #expect(modules == expected.map { "LoadModule \($0)_module modules/mod_\($0).so" })
         for forbidden in ["mpm_prefork", "fastcgi", "fcgid", "ssl", "listen 443"] {
@@ -160,6 +160,56 @@ import Testing
         var c = GeneratorFixture.config
         c.apache.documentRoot = "/tmp/a\"b"
         #expect(try render(c).contains("DocumentRoot \"/tmp/a\\\"b\""))
+    }
+
+    @Test func listingDefaultsOffAndRoundTrips() throws {
+        let old = try JSONDecoder().decode(ApacheSettings.self, from: Data("{}".utf8))
+        #expect(!old.directoryListingEnabled)
+        var c = GeneratorFixture.config
+        c.apache.directoryListingEnabled = true
+        let restored = try JSONDecoder().decode(RampConfig.self, from: JSONEncoder().encode(c))
+        #expect(restored.apache.directoryListingEnabled)
+        let on = try render(c)
+        #expect(on.contains("Options +Indexes"))
+        #expect(on.contains("IndexIgnore .* *~"))
+        #expect(!on.contains("RewriteRule ^ - [R=404,END]"))
+        let off = try render()
+        #expect(off.contains("RewriteRule ^ - [R=404,END]"))
+        #expect(off.contains("RewriteCond %{REQUEST_FILENAME} -d"))
+    }
+
+    @Test func listingIsIndependentForHTTPAndHTTPSVhosts() throws {
+        var c = GeneratorFixture.config
+        var site = Vhost(domain: "files.test", docroot: "/tmp/files", httpsEnabled: true)
+        c.vhosts = [site]
+        let off = try VhostConfigGenerator(config: c, paths: GeneratorFixture.paths).files()[0].contents
+        #expect(off.components(separatedBy: "Options -Indexes").count == 3)
+        site.directoryListingEnabled = true
+        c.vhosts = [site]
+        let on = try VhostConfigGenerator(config: c, paths: GeneratorFixture.paths).files()[0].contents
+        #expect(on.components(separatedBy: "Options +Indexes").count == 3)
+        #expect(!c.apache.directoryListingEnabled)
+        let restored = try JSONDecoder().decode(Vhost.self, from: JSONEncoder().encode(site))
+        #expect(restored.directoryListingEnabled)
+    }
+
+    @Test func localhostHTTPSIsIndependentAndUsesProfilePort() throws {
+        var c = GeneratorFixture.config
+        #expect(!c.apache.localhostHTTPS)
+        c.apache.localhostHTTPS = true
+        c.apache.httpsPort = 8443
+        let text = try render(c)
+        #expect(text.contains("Listen 127.0.0.1:8443 https"))
+        #expect(text.contains("<VirtualHost *:8080>"))
+        #expect(text.contains("<VirtualHost *:8443>"))
+        #expect(text.contains("SSLEngine on"))
+        #expect(text.contains("00000000-0000-0000-0000-000000000001/cert.pem"))
+        let restored = try JSONDecoder().decode(RampConfig.self, from: JSONEncoder().encode(c))
+        #expect(restored.apache.localhostHTTPS)
+        let previous = try NetworkSettingChange.localhostHTTPS(false).applying(to: c)
+        #expect(previous.apache.httpsPort == 8443)
+        #expect(!previous.apache.localhostHTTPS)
+        #expect(!(try render(previous)).contains("SSLEngine"))
     }
 
     @Test func golden() throws {
@@ -265,6 +315,7 @@ LoadModule authz_core_module modules/mod_authz_core.so
 LoadModule authz_host_module modules/mod_authz_host.so
 LoadModule unixd_module modules/mod_unixd.so
 LoadModule dir_module modules/mod_dir.so
+LoadModule autoindex_module modules/mod_autoindex.so
 LoadModule mime_module modules/mod_mime.so
 LoadModule log_config_module modules/mod_log_config.so
 LoadModule alias_module modules/mod_alias.so
@@ -355,6 +406,16 @@ ProxyTimeout 300
         Require local
     </Location>
     DocumentRoot "/Users/t/Library/Application Support/RAMP/www/default"
+    <Directory "/Users/t/Library/Application Support/RAMP/www/default">
+        Options -Indexes
+        DirectoryIndex disabled
+        DirectoryIndex index.php index.html
+        RewriteEngine On
+        RewriteCond %{REQUEST_FILENAME} -d
+        RewriteCond %{REQUEST_FILENAME}/index.php !-f
+        RewriteCond %{REQUEST_FILENAME}/index.html !-f
+        RewriteRule ^ - [R=404,END]
+    </Directory>
     <Directory "/Users/t/Library/Application Support/RAMP/www/default">
         <FilesMatch "\.php$">
             SetHandler "proxy:unix:/Users/t/Library/Application Support/RAMP/run/php8.5.sock|fcgi://localhost"

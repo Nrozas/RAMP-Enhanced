@@ -95,8 +95,11 @@ final class AppModel {
     }
 
     var localhostURL: URL {
-        let port = config.apache.port
-        return URL(string: port == 80 ? "http://localhost/" : "http://localhost:\(port)/")!
+        let secure = config.apache.localhostHTTPS
+        let port = secure ? config.apache.httpsPort : config.apache.port
+        let scheme = secure ? "https" : "http"
+        let suffix = port == (secure ? 443 : 80) ? "" : ":\(port)"
+        return URL(string: "\(scheme)://localhost\(suffix)/")!
     }
 
     /// App launch: install missing packages (dev: `RAMP_DEV_MANIFEST`), render configs, start the stack.

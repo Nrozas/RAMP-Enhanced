@@ -14,6 +14,13 @@ public actor LocalCertificates {
     public nonisolated func certificate(_ vhost: Vhost) -> URL { siteDirectory(vhost).appending(path: "cert.pem") }
     public nonisolated func key(_ vhost: Vhost) -> URL { siteDirectory(vhost).appending(path: "key.pem") }
 
+    /// Dedicated fixed identity, never added to hosts or the user's vhost catalog.
+    public static let localhost = Vhost(id: UUID(uuidString: "00000000-0000-0000-0000-000000000001")!, domain: "localhost", docroot: "/")
+
+    public func ensureLocalhost() async throws {
+        try await ensure(Self.localhost, names: ["localhost"])
+    }
+
     private func acquireLock() throws -> Int32 {
         try secureDirectory(directory)
         let fd = open(directory.appending(path: ".issuance.lock").path, O_RDWR | O_CREAT | O_NOFOLLOW | O_CLOEXEC, 0o600)
@@ -75,10 +82,14 @@ public actor LocalCertificates {
 
     /// Regenerates when aliases change or the leaf has less than 30 days left.
     public func ensure(_ vhost: Vhost) async throws {
-        let fd = try acquireLock()
-        defer { flock(fd, LOCK_UN); close(fd) }
         let names = try Set(vhost.hostnames.map { try Hostname.validate($0) }).sorted()
         guard !names.isEmpty else { throw EnhancedError.message("A certificate needs a hostname.") }
+        try await ensure(vhost, names: names)
+    }
+
+    private func ensure(_ vhost: Vhost, names: [String]) async throws {
+        let fd = try acquireLock()
+        defer { flock(fd, LOCK_UN); close(fd) }
         try await ensureCA()
         let fm = FileManager.default
         let dir = siteDirectory(vhost)

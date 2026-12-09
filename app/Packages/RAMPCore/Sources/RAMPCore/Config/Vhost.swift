@@ -15,6 +15,7 @@ public struct Vhost: Codable, Sendable, Equatable, Identifiable {
     public var phpBranch: String?
     public var enabled: Bool
     public var httpsEnabled: Bool
+    public var directoryListingEnabled: Bool
     public var lanEnabled: Bool
     /// UI folder the vhost is listed under ("ASTEEL"); `nil` = ungrouped. Stored trimmed, ≤ `maxGroupLength`
     /// characters. Purely organizational — never affects Apache or hosts output. Optional key (schema stays v1).
@@ -23,7 +24,7 @@ public struct Vhost: Codable, Sendable, Equatable, Identifiable {
     public static let maxGroupLength = 40
 
     public init(id: UUID = UUID(), domain: String, aliases: [String] = [], docroot: String,
-                phpBranch: String? = nil, enabled: Bool = true, group: String? = nil, httpsEnabled: Bool = false, lanEnabled: Bool = false) {
+                phpBranch: String? = nil, enabled: Bool = true, group: String? = nil, httpsEnabled: Bool = false, directoryListingEnabled: Bool = false, lanEnabled: Bool = false) {
         self.id = id
         self.domain = domain
         self.aliases = aliases
@@ -31,6 +32,7 @@ public struct Vhost: Codable, Sendable, Equatable, Identifiable {
         self.phpBranch = phpBranch
         self.enabled = enabled
         self.httpsEnabled = httpsEnabled
+        self.directoryListingEnabled = directoryListingEnabled
         self.lanEnabled = lanEnabled
         self.group = group
     }
@@ -44,6 +46,7 @@ public struct Vhost: Codable, Sendable, Equatable, Identifiable {
         phpBranch = try c.decodeIfPresent(String.self, forKey: .phpBranch)
         enabled = try c.decodeIfPresent(Bool.self, forKey: .enabled) ?? true
         httpsEnabled = try c.decodeIfPresent(Bool.self, forKey: .httpsEnabled) ?? false
+        directoryListingEnabled = try c.decodeIfPresent(Bool.self, forKey: .directoryListingEnabled) ?? false
         lanEnabled = try c.decodeIfPresent(Bool.self, forKey: .lanEnabled) ?? false
         group = try c.decodeIfPresent(String.self, forKey: .group)
     }

@@ -72,6 +72,16 @@ struct MainWindow: View {
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
         let services = app.services
         ToolbarItemGroup(placement: .primaryAction) {
+            Link(destination: app.localhostURL) {
+                Label {
+                    Text(verbatim: "localhost")
+                } icon: {
+                    Image(systemName: "house")
+                }
+            }
+            .labelStyle(.iconOnly)
+            .help(Text(verbatim: app.localhostURL.absoluteString))
+
             Button {
                 Task { await services.startAll() }
             } label: {

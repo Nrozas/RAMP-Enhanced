@@ -4,7 +4,7 @@ Desarrollo de Enhanced: [Nrozas](https://github.com/Nrozas). Proyecto de origen:
 
 Este documento reúne las mejoras del fork, las adaptaciones de funciones heredadas y las diferencias de distribución. No es solo una lista de novedades de la última release. RAMP Enhanced conserva las funciones de la base original —servicios, vhosts, herramientas de bases de datos y gestión de PHP— y no las presenta como desarrollo propio.
 
-El código y la descarga de esta entrega corresponden a **1.1.12 (17)** e incluyen la corrección del idioma del sistema y la ampliación al español.
+El código y la descarga de esta entrega corresponden a **1.1.16 (21)**.
 
 ## 1. Identidad, autoría e información
 
@@ -39,6 +39,9 @@ El código y la descarga de esta entrega corresponden a **1.1.12 (17)** e incluy
 - Para trasladar el contenido se exige detener los servicios y se indica que deben cerrarse también los editores que estén escribiendo. Las ubicaciones incompatibles se rechazan y una configuración rechazada por Apache se revierte.
 - La operación no es un traslado de las bases de datos MySQL o Redis a la carpeta web.
 
+- Enlace directo a localhost con icono de casa en la barra superior, antes de iniciar/detener servicios, que utiliza HTTP o HTTPS y el puerto configurado según el estado de HTTPS para localhost.
+- Listado de archivos opcional para localhost y configurable de forma independiente en cada vhost, también por HTTPS. Se guarda desactivado por defecto. Con `index.php` o `index.html` se sirve la página; sin ellos muestra los archivos al activarlo y devuelve `Not Found` (HTTP 404) al desactivarlo. Oculta nombres que empiezan por punto y copias `*~` del listado; esto no sustituye los permisos de acceso a los archivos. Con LAN habilitada también se expone el listado a los clientes autorizados. Los proyectos pueden personalizar Apache mediante `.htaccess`.
+
 ## 5. Vhosts y acciones de proyecto
 
 - Cada vhost puede activar HTTPS y autorizar o denegar su propio acceso por LAN.
@@ -57,7 +60,9 @@ El código y la descarga de esta entrega corresponden a **1.1.12 (17)** e incluy
 
 ## 7. HTTPS local
 
-- El RAMP original excluía SSL en sus configuraciones generadas; Enhanced añade carga de módulos y configuración TLS en Apache cuando hay vhosts HTTPS activos.
+- HTTPS para localhost con interruptor y guardado independientes. Usa el puerto HTTPS del perfil y un certificado propio para `localhost`, emitido por la misma CA local. El icono de casa y los enlaces de herramientas locales usan HTTPS al activarlo; HTTP sigue disponible. No altera el HTTPS de los vhosts.
+
+- El RAMP original excluía SSL en sus configuraciones generadas; Enhanced añade carga de módulos y configuración TLS en Apache cuando HTTPS está activo para localhost o algún vhost.
 - Generación de una CA local privada y certificados para los nombres y alias de cada vhost.
 - Las claves privadas se guardan fuera de los document roots, con permisos restringidos. No se incluyen en el repositorio ni en las descargas.
 - Los certificados de vhost se regeneran al cambiar sus nombres o cuando queda menos de un mes de vigencia, al preparar la configuración. No es un servicio de renovación independiente ejecutándose continuamente.
@@ -113,8 +118,8 @@ El código y la descarga de esta entrega corresponden a **1.1.12 (17)** e incluy
 
 - [Código fuente y documentación](https://github.com/Nrozas/RAMP-Enhanced).
 - [Todas las versiones publicadas](https://github.com/Nrozas/RAMP-Enhanced/releases).
-- [Descarga de esta entrega: 1.1.12 (17)](https://github.com/Nrozas/RAMP-Enhanced/releases/tag/v1.1.12-experimental).
-- [Descargar el ZIP de 1.1.12 (17)](https://github.com/Nrozas/RAMP-Enhanced/releases/download/v1.1.12-experimental/RAMPEnhanced-1.1.12-build17-experimental-arm64.zip).
+- [Descarga de esta entrega: 1.1.16 (21)](https://github.com/Nrozas/RAMP-Enhanced/releases/tag/v1.1.16-experimental).
+- [Descargar el ZIP de 1.1.16 (21)](https://github.com/Nrozas/RAMP-Enhanced/releases/download/v1.1.16-experimental/RAMPEnhanced-1.1.16-build21-experimental-arm64.zip).
 - [Comparación y detalles de esa publicación](CAMBIOS-RESPECTO-A-RAMP.md).
 
 Las descargas actuales son para **Apple Silicon (arm64), macOS 27 o posterior**, y se publican como prerelease. Utilizan firma **Apple Development**, sin firma Developer ID de distribución ni notarización de Apple. macOS puede pedir autorización o impedir la ejecución en otro equipo; no se ha validado exhaustivamente la instalación y todas las combinaciones de proyectos, redes y navegadores. No se debe desactivar Gatekeeper globalmente para instalarlas. Puede compilarse el código con un equipo propio en Xcode.

@@ -20,6 +20,7 @@ struct VhostDraft: Identifiable, Equatable {
     /// UI folder; "" = ungrouped.
     var group: String
     var httpsEnabled = false
+    var directoryListingEnabled = false
     var lanEnabled = false
 
     static func new() -> VhostDraft {
@@ -43,12 +44,13 @@ struct VhostDraft: Identifiable, Equatable {
         self.init(id: vhost.id, isNew: false, domain: vhost.domain, aliases: vhost.aliases.map { Alias(name: $0) },
                   docroot: vhost.docroot, phpBranch: vhost.phpBranch, enabled: vhost.enabled, group: vhost.group ?? "")
         httpsEnabled = vhost.httpsEnabled
+        directoryListingEnabled = vhost.directoryListingEnabled
         lanEnabled = vhost.lanEnabled
     }
 
     var vhost: Vhost {
         Vhost(id: id, domain: domain, aliases: aliases.map(\.name), docroot: docroot, phpBranch: phpBranch,
-              enabled: enabled, group: Vhost.normalizeGroup(group), httpsEnabled: httpsEnabled, lanEnabled: lanEnabled)
+              enabled: enabled, group: Vhost.normalizeGroup(group), httpsEnabled: httpsEnabled, directoryListingEnabled: directoryListingEnabled, lanEnabled: lanEnabled)
     }
 }
 
