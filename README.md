@@ -12,11 +12,15 @@ Extract the ZIP and move `RAMPEnhanced.app` to Applications. macOS may require e
 
 The app downloads the stack services separately from the upstream `getramp.net` manifest and verifies their checksums. These service binaries are not included in the application ZIP. Their availability and licensing remain separate from this fork; see [third-party licenses](THIRD_PARTY_LICENSES.md).
 
+## Changes from original RAMP
+
+Read the [Spanish comparison and experimental-release information](CAMBIOS-RESPECTO-A-RAMP.md), including direct download links and migration limitations. RAMP Enhanced is developed by [Nrozas](https://github.com/Nrozas), with credit to the original RAMP authors preserved.
+
 ## Features
 
 - HTTP/MySQL/Redis profiles: standard `80 / 3306 / 6379`, alternative `8080 / 13306 / 16379`, or custom ports.
-- HTTPS port presets `443` and `8443`, saved separately from the other ports.
-- Separate LAN and HTTPS settings sections and independent save actions.
+- HTTPS follows the port profile automatically: `443` for standard, `8443` for alternative, or an editable port in Custom. All four ports are validated and saved together.
+- Separate LAN and HTTPS settings sections. LAN permissions and certificate trust remain independent of the port profile.
 - Vhosts, PHP selection, project grouping, database tools and service management inherited from RAMP.
 - Finder opens the exact document root configured for a vhost.
 - Automatic local domain mapping in a dedicated `# RAMP ENHANCED BEGIN/END` hosts block. The original RAMP block is preserved.
@@ -55,7 +59,7 @@ Automatic upstream app updates are disabled. The fork must use its own signing k
 
 ## Release maintainers
 
-See [experimental release packaging](docs/RELEASING.md). The current source and downloadable development build are **1.1.9 (14)**. The earlier **1.1.6 (11)** experimental binary is retained in release history. Check the version/build in Settings when reporting an issue.
+See [experimental release packaging](docs/RELEASING.md). The current source and downloadable experimental build are **1.1.11 (16)**. The earlier **1.1.6 (11)** experimental binary is retained in release history. Check the version/build in Settings when reporting an issue.
 
 ## License and attribution
 

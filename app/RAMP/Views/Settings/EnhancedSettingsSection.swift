@@ -51,7 +51,6 @@ struct EnhancedSettingsSection: View {
     @State private var folder = ""
     @State private var migrate = true
     @State private var lan = false
-    @State private var httpsPort = "8443"
     @State private var addresses: [String] = []
     @State private var busy = false
     private enum Zone { case domains, localhost, lan, https }
@@ -133,16 +132,9 @@ struct EnhancedSettingsSection: View {
             }
             .disabled(busy || app.settings.isSaving)
             Section("HTTPS local") {
-                TextField("Puerto HTTPS", text: $httpsPort)
-                Button("Guardar HTTPS") {
-                    perform(.https) {
-                        guard let port = Int(httpsPort.trimmingCharacters(in: .whitespaces)) else {
-                            throw EnhancedError.message("El puerto HTTPS debe ser un número entre 1 y 65535.")
-                        }
-                        try await saveNetwork(.httpsPort(port))
-                        notice = "Puerto HTTPS guardado. LAN y los demás ajustes pendientes se conservan."
-                    }
-                }
+                LabeledContent("Puerto HTTPS", value: String(app.config.apache.httpsPort))
+                Text("El puerto se ajusta automáticamente al perfil de puertos y se aplica al guardarlo en Servicios. Para elegir otro puerto, usa el perfil Personalizados.")
+                    .font(.caption).foregroundStyle(.secondary)
                 Button("Confiar en la CA local en este Mac…") { trusting = true }
                 Button("Mostrar certificado público de la CA") {
                     NSWorkspace.shared.activateFileViewerSelecting([LocalCertificates(paths: app.paths).caCertificate])
@@ -166,14 +158,10 @@ struct EnhancedSettingsSection: View {
         .onChange(of: app.hostsHelper.status) { _, status in
             if status == .enabled { Task { await app.syncHosts() } }
         }
-        .onChange(of: app.settings.draft.profile) { _, profile in
-            if let ports = profile.ports { httpsPort = String(ports[1]) }
-        }
         .onAppear {
             Task { await app.hostsHelper.refreshStatus() }
             folder = LocalhostRoot.effective(config: app.config, paths: app.paths).path
             lan = app.config.apache.lanEnabled
-            httpsPort = String(app.config.apache.httpsPort)
             addresses = LocalNetwork.addresses()
         }
     }

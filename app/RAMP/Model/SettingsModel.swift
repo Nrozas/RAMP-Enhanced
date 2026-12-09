@@ -15,6 +15,7 @@ final class SettingsModel {
     struct Draft: Equatable {
         var profile: PortProfile = .custom
         var apachePort = ""
+        var httpsPort = ""
         var defaultPHP: String?
         var tld = ""
         var manageHostsFile = true
@@ -25,7 +26,7 @@ final class SettingsModel {
     }
 
     enum Field: Hashable {
-        case apachePort, mysqlPort, redisPort, tld, rootPassword
+        case apachePort, httpsPort, mysqlPort, redisPort, tld, rootPassword
     }
 
     var draft = Draft()
@@ -50,6 +51,7 @@ final class SettingsModel {
         let fresh = Draft(
             profile: config.portProfile ?? PortProfile.inferred(http: config.apache.port, https: config.apache.httpsPort, mysql: config.mysql.port, redis: config.redis.port),
             apachePort: String(config.apache.port),
+            httpsPort: String(config.apache.httpsPort),
             defaultPHP: config.apache.defaultPHP,
             tld: config.hosts.defaultTLD,
             manageHostsFile: config.hosts.manageHostsFile,
@@ -57,7 +59,11 @@ final class SettingsModel {
             redisPort: String(config.redis.port),
             rootPassword: config.mysql.rootPassword,
             tmpSocketSymlink: config.mysql.tmpSocketSymlink)
-        if force || !isDirty { draft = fresh }
+        if force || !isDirty {
+            draft = fresh
+            // Repair the old two-step save: a persisted preset also determines HTTPS.
+            if let ports = fresh.profile.ports { draft.httpsPort = String(ports[1]) }
+        }
         loaded = fresh
     }
 
@@ -70,6 +76,7 @@ final class SettingsModel {
         draft.profile = profile
         guard let ports = profile.ports else { return }
         draft.apachePort = String(ports[0])
+        draft.httpsPort = String(ports[1])
         draft.mysqlPort = String(ports[2])
         draft.redisPort = String(ports[3])
         errors = [:]
@@ -78,7 +85,7 @@ final class SettingsModel {
     // MARK: Validation
 
     struct Validated: Sendable {
-        var apachePort: Int, mysqlPort: Int, redisPort: Int
+        var apachePort: Int, httpsPort: Int, mysqlPort: Int, redisPort: Int
         var defaultPHP: String?
         var tld: String
         var manageHostsFile: Bool
@@ -94,23 +101,22 @@ final class SettingsModel {
                 errors[field] = String(localized: "Port musí byť číslo 1–65535")
                 return 0
             }
-            guard value != 443 else {
+            guard field == .httpsPort || value != 443 else {
                 errors[field] = String(localized: "Port 443 je vyhradený pre HTTPS")
                 return 0
             }
             return value
         }
         let apache = port(draft.apachePort, .apachePort)
+        let https = port(draft.httpsPort, .httpsPort)
         let mysql = port(draft.mysqlPort, .mysqlPort)
         let redis = port(draft.redisPort, .redisPort)
         let duplicate = String(localized: "Port už používa iná služba")
         if errors[.mysqlPort] == nil, mysql == apache { errors[.mysqlPort] = duplicate }
         if errors[.redisPort] == nil, redis == apache || redis == mysql { errors[.redisPort] = duplicate }
 
-        if let https = app?.config.apache.httpsPort {
-            if apache == https { errors[.apachePort] = duplicate }
-            if mysql == https { errors[.mysqlPort] = duplicate }
-            if redis == https { errors[.redisPort] = duplicate }
+        if errors[.httpsPort] == nil, [apache, mysql, redis].contains(https) {
+            errors[.httpsPort] = duplicate
         }
         let tld = draft.tld.trimmingCharacters(in: CharacterSet(charactersIn: ". \t\n")).lowercased()
         if tld.wholeMatch(of: /[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?/) == nil {
@@ -127,7 +133,7 @@ final class SettingsModel {
         }
         self.errors = errors
         guard errors.isEmpty else { return nil }
-        return Validated(apachePort: apache, mysqlPort: mysql, redisPort: redis, defaultPHP: draft.defaultPHP,
+        return Validated(apachePort: apache, httpsPort: https, mysqlPort: mysql, redisPort: redis, defaultPHP: draft.defaultPHP,
                          tld: tld, manageHostsFile: draft.manageHostsFile, rootPassword: password,
                          tmpSocketSymlink: draft.tmpSocketSymlink)
     }
@@ -144,6 +150,7 @@ final class SettingsModel {
         guard let current else { app.report(title: "Configuración", message: "No se pudo leer ramp.json."); return }
         let checks: [(Field, Int, Int, [String], String)] = [
             (.apachePort, v.apachePort, current.apache.port, current.apache.lanEnabled ? ["0.0.0.0"] : current.apache.listenAddresses, "Apache"),
+            (.httpsPort, v.httpsPort, current.apache.httpsPort, current.apache.lanEnabled ? ["0.0.0.0"] : current.apache.listenAddresses, "HTTPS"),
             (.mysqlPort, v.mysqlPort, current.mysql.port, [current.mysql.bindAddress], "MySQL"),
             (.redisPort, v.redisPort, current.redis.port, [current.redis.bindAddress], "Redis")]
         for (field, port, old, addresses, name) in checks where port != old {
@@ -157,6 +164,7 @@ final class SettingsModel {
             try await app.configStore.update { config in
                 config.portProfile = profile
                 config.apache.port = v.apachePort
+                config.apache.httpsPort = v.httpsPort
                 config.apache.defaultPHP = v.defaultPHP
                 config.hosts.defaultTLD = v.tld
                 config.hosts.manageHostsFile = v.manageHostsFile

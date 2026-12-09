@@ -106,7 +106,7 @@ struct SettingsView: View {
 
     private var aboutSection: some View {
         Section("O aplikácii") {
-            LabeledContent("Verzia RAMP") { Text(verbatim: Self.appVersion).textSelection(.enabled) }
+            LabeledContent("Verzia RAMP Enhanced") { Text(verbatim: Self.appVersion).textSelection(.enabled) }
             LabeledContent("Verzia RAMPCore") { Text(verbatim: RAMPCore.version).textSelection(.enabled) }
             pathRow("Application Support", url: app.paths.root)
             pathRow("Logy", url: app.paths.logs)
@@ -114,12 +114,37 @@ struct SettingsView: View {
                 Button("Zobraziť…") { showLicenses = true }
                     .disabled(LicensesSheet.url == nil)
             }
-            LabeledContent("Web") {
-                Link(destination: URL(string: "https://getramp.net")!) { Text(verbatim: "getramp.net") }
+            LabeledContent("Vývoj Enhanced") {
+                Link(destination: URL(string: "https://github.com/Nrozas")!) {
+                    Text(verbatim: "Nrozas")
+                }
             }
-            LabeledContent("Kontakt") {
-                Link(destination: URL(string: "mailto:info@getramp.net")!) { Text(verbatim: "info@getramp.net") }
+            LabeledContent("Repozitár Enhanced") {
+                Link(destination: URL(string: "https://github.com/Nrozas/RAMP-Enhanced")!) {
+                    Text(verbatim: "Nrozas/RAMP-Enhanced")
+                }
             }
+            LabeledContent("Vydania a stiahnutie") {
+                Link("Otvoriť vydania na GitHube", destination: URL(string: "https://github.com/Nrozas/RAMP-Enhanced/releases")!)
+            }
+            LabeledContent("Zmeny oproti pôvodnému RAMP") {
+                Link("Zobraziť porovnanie", destination: URL(string: "https://github.com/Nrozas/RAMP-Enhanced/blob/main/CAMBIOS-RESPECTO-A-RAMP.md")!)
+            }
+            LabeledContent("Kontakt a hlásenie chýb") {
+                Link("GitHub Issues", destination: URL(string: "https://github.com/Nrozas/RAMP-Enhanced/issues")!)
+            }
+            LabeledContent("Pôvodný projekt") {
+                Link(destination: URL(string: "https://github.com/Tyron-s-r-o/ramp")!) {
+                    Text(verbatim: "RAMP — Tyron s.r.o.")
+                }
+            }
+            LabeledContent("Stav vydania") {
+                Text("Experimentálne zostavenie").foregroundStyle(.orange)
+            }
+            Text("Komunitný fork vyvíjaný Nrozas. Táto experimentálna verzia nie je notarizovaná spoločnosťou Apple a nie je úplne overená na iných Macoch. Pred importom zachovajte zálohu. Pôvodný projekt RAMP a jeho licencia MIT zostávajú uvedené.")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -193,9 +218,10 @@ struct ServicesSettingsSection: View {
                 Text("Alternativos — 8080 / 8443 / 13306 / 16379").tag(PortProfile.alternative)
                 Text("Personalizados").tag(PortProfile.custom)
             }
-            Text("Este guardado aplica HTTP, MySQL y Redis. HTTPS y LAN tienen botones independientes. Los puertos privilegiados se comprueban sin elevar los permisos de RAMP.")
+            Text("El perfil aplica HTTP, HTTPS, MySQL y Redis al guardar. En Personalizados puedes editar cada puerto. El acceso LAN y la confianza de los certificados se gestionan por separado.")
                 .font(.caption).foregroundStyle(.secondary)
             portField("Port Apache", text: $model.draft.apachePort, field: .apachePort)
+            portField("Puerto HTTPS", text: $model.draft.httpsPort, field: .httpsPort)
             Picker("Predvolená PHP verzia", selection: $model.draft.defaultPHP) {
                 Text("Najvyššia nainštalovaná").tag(String?.none)
                 ForEach(model.phpBranches, id: \.self) { branch in

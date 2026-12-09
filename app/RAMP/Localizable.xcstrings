@@ -1,6 +1,292 @@
 {
   "sourceLanguage" : "sk",
   "strings" : {
+    "Verzia RAMP Enhanced" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verzia RAMP Enhanced"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RAMP Enhanced version"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versión de RAMP Enhanced"
+          }
+        }
+      }
+    },
+    "Vývoj Enhanced" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vývoj Enhanced"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enhanced development"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desarrollo de Enhanced"
+          }
+        }
+      }
+    },
+    "Repozitár Enhanced" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repozitár Enhanced"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enhanced repository"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repositorio de Enhanced"
+          }
+        }
+      }
+    },
+    "Vydania a stiahnutie" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vydania a stiahnutie"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Releases and downloads"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versiones y descargas"
+          }
+        }
+      }
+    },
+    "Otvoriť vydania na GitHube" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otvoriť vydania na GitHube"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open GitHub releases"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir versiones en GitHub"
+          }
+        }
+      }
+    },
+    "Zmeny oproti pôvodnému RAMP" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zmeny oproti pôvodnému RAMP"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changes from original RAMP"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambios respecto a RAMP original"
+          }
+        }
+      }
+    },
+    "Zobraziť porovnanie" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobraziť porovnanie"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View comparison"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver comparación"
+          }
+        }
+      }
+    },
+    "Kontakt a hlásenie chýb" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontakt a hlásenie chýb"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contact and bug reports"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contacto e incidencias"
+          }
+        }
+      }
+    },
+    "GitHub Issues" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub Issues"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub Issues"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incidencias en GitHub"
+          }
+        }
+      }
+    },
+    "Pôvodný projekt" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pôvodný projekt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Original project"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proyecto original"
+          }
+        }
+      }
+    },
+    "Stav vydania" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stav vydania"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Release status"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estado de la versión"
+          }
+        }
+      }
+    },
+    "Experimentálne zostavenie" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Experimentálne zostavenie"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Experimental build"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versión experimental"
+          }
+        }
+      }
+    },
+    "Komunitný fork vyvíjaný Nrozas. Táto experimentálna verzia nie je notarizovaná spoločnosťou Apple a nie je úplne overená na iných Macoch. Pred importom zachovajte zálohu. Pôvodný projekt RAMP a jeho licencia MIT zostávajú uvedené." : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Komunitný fork vyvíjaný Nrozas. Táto experimentálna verzia nie je notarizovaná spoločnosťou Apple a nie je úplne overená na iných Macoch. Pred importom zachovajte zálohu. Pôvodný projekt RAMP a jeho licencia MIT zostávajú uvedené."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Community fork developed by Nrozas. This experimental build is not notarized by Apple and has not been fully validated on other Macs. Keep a backup before importing. Credit to the original RAMP project and its MIT license is preserved."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fork comunitario desarrollado por Nrozas. Esta versión experimental no está notarizada por Apple ni se ha validado completamente en otros Mac. Conserva una copia de seguridad antes de importar. Se mantiene el reconocimiento al proyecto RAMP original y su licencia MIT."
+          }
+        }
+      }
+    },
     "· zostáva %@" : {
       "localizations" : {
         "en" : {

@@ -1,7 +1,14 @@
-# RAMP changelog
+# RAMP Enhanced changelog
 
 Sections are copied verbatim into the Sparkle release notes (`app/scripts/release-app.sh` takes the
 `## <version>` block) and the GitHub release. Newest first.
+
+## 1.1.11
+
+- Port profiles now validate and save HTTP, HTTPS, MySQL and Redis together; HTTPS follows 443/8443 automatically, with custom editing in the same section.
+- About identifies Enhanced development by Nrozas, links the repository, downloads, comparison document and Issues, and preserves attribution to original RAMP / Tyron s.r.o.
+- Experimental build status is explained in the application and comparison documentation. About additions are localized in Slovak, English and Spanish.
+- Added `CAMBIOS-RESPECTO-A-RAMP.md` with feature differences, migration limitations, direct release downloads and experimental-distribution information.
 
 ## 1.0.0
 
