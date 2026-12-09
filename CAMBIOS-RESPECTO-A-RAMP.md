@@ -1,7 +1,9 @@
 # RAMP Enhanced: cambios respecto a RAMP original
 
-**Desarrollo de Enhanced:** [Nrozas](https://github.com/Nrozas).  
-**Proyecto original:** [RAMP, de Tyron s.r.o.](https://github.com/Tyron-s-r-o/ramp).  
+**Desarrollo de Enhanced:** [Nrozas](https://github.com/Nrozas).
+
+**Proyecto original:** [RAMP, de Tyron s.r.o.](https://github.com/Tyron-s-r-o/ramp).
+
 **Repositorio comunitario:** [Nrozas/RAMP-Enhanced](https://github.com/Nrozas/RAMP-Enhanced).
 
 RAMP Enhanced conserva la base de RAMP y añade mejoras para gestionar puertos, HTTPS, dominios locales y acceso por red. Es un fork comunitario independiente; no sustituye la autoría del proyecto original. Se mantiene su licencia MIT y el reconocimiento de las dependencias y sus licencias.
