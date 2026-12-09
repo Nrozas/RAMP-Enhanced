@@ -8,6 +8,7 @@ struct RAMPApp: App {
     @State private var appModel: AppModel
 
     init() {
+        AppLanguage.prepareForLaunch()
         ScreenshotMode.prepare()   // DEBUG `-RAMPScreenshots <dir>`: sandbox + demo data (no-op otherwise)
         // Older builds could autosave a split-view height far larger than the window (content off-screen).
         UserDefaults.standard.removeObject(forKey: "NSSplitView Subview Frames main, SidebarNavigationSplitView")
@@ -23,6 +24,7 @@ struct RAMPApp: App {
                 .sheet(isPresented: $appModel.needsEnhancedSetup) { EnhancedSetupView().environment(appModel).interactiveDismissDisabled() }
                 // No legacy migration prompt in this isolated iteration.
                 .environment(appModel)
+                .environment(\.locale, Locale(identifier: AppLanguage.effective.rawValue))
         }
         .windowResizability(.contentMinSize)
         .commands {
@@ -46,6 +48,7 @@ struct RAMPApp: App {
         Window("Redis", id: "redis-browser") {
             RedisBrowserWindow()
                 .environment(appModel)
+                .environment(\.locale, Locale(identifier: AppLanguage.effective.rawValue))
                 .frame(minWidth: 900, minHeight: 560)
         }
         .windowResizability(.contentMinSize)
@@ -53,12 +56,14 @@ struct RAMPApp: App {
         Window("Import z MAMP PRO", id: "mamp-import") {
             ImportWizardView()
                 .environment(appModel)
+                .environment(\.locale, Locale(identifier: AppLanguage.effective.rawValue))
         }
         .windowResizability(.contentMinSize)
 
         Window("Odinštalovať RAMP", id: "uninstall") {
             UninstallView()
                 .environment(appModel)
+                .environment(\.locale, Locale(identifier: AppLanguage.effective.rawValue))
         }
         .windowResizability(.contentMinSize)
 
@@ -67,14 +72,17 @@ struct RAMPApp: App {
             SettingsView(isSettingsScene: true)
                 .frame(minWidth: 600, idealWidth: 660, minHeight: 520, idealHeight: 720)
                 .environment(appModel)
+                .environment(\.locale, Locale(identifier: AppLanguage.effective.rawValue))
         }
 
         MenuBarExtra {
             MenuBarContent()
                 .environment(appModel)
+                .environment(\.locale, Locale(identifier: AppLanguage.effective.rawValue))
         } label: {
             MenuBarLabel()
                 .environment(appModel)
+                .environment(\.locale, Locale(identifier: AppLanguage.effective.rawValue))
         }
         .menuBarExtraStyle(.window)
     }

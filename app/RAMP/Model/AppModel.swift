@@ -148,7 +148,7 @@ final class AppModel {
             do {
                 try await configStore.update { $0.hosts.manageHostsFile = true }
                 UserDefaults.standard.set(true, forKey: hostsMigrationKey)
-            } catch { report(title: "No se pudo activar la resolución de dominios", error: error) }
+            } catch { report(title: String(localized: "No se pudo activar la resolución de dominios"), error: error) }
         }
         await reloadConfig()
         // Enhanced development builds do not install shared terminal shims.

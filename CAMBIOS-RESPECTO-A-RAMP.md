@@ -8,6 +8,8 @@
 
 RAMP Enhanced conserva la base de RAMP y añade mejoras para gestionar puertos, HTTPS, dominios locales y acceso por red. Es un fork comunitario independiente; no sustituye la autoría del proyecto original. Se mantiene su licencia MIT y el reconocimiento de las dependencias y sus licencias.
 
+Para consultar el inventario completo y actualizado de mejoras, incluidos la carpeta personalizada de localhost y los idiomas, abre [Cambios completos de RAMP Enhanced](CAMBIOS-COMPLETOS-RAMP-ENHANCED.md). Este documento conserva los enlaces y datos de la publicación 1.1.11.
+
 ## Descargar la versión publicada
 
 **Versión: 1.1.11 (16), experimental. Requisitos: macOS 27 o posterior y Apple Silicon (arm64).**

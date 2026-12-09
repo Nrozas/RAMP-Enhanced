@@ -69,6 +69,11 @@ struct SettingsView: View {
                 ForEach(AppLanguage.allCases) { Text($0.title).tag($0) }
             }
             .onChange(of: language) { _, value in AppLanguage.set(value) }
+            if language == .system {
+                Text("Idioma de macOS si está disponible; inglés en caso contrario.")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+            }
             if language != launchLanguage {
                 LabeledContent {
                     Button("Reštartovať teraz") { AppLanguage.relaunch() }
@@ -128,7 +133,7 @@ struct SettingsView: View {
                 Link("Otvoriť vydania na GitHube", destination: URL(string: "https://github.com/Nrozas/RAMP-Enhanced/releases")!)
             }
             LabeledContent("Zmeny oproti pôvodnému RAMP") {
-                Link("Zobraziť porovnanie", destination: URL(string: "https://github.com/Nrozas/RAMP-Enhanced/blob/main/CAMBIOS-RESPECTO-A-RAMP.md")!)
+                Link("Zobraziť porovnanie", destination: URL(string: "https://github.com/Nrozas/RAMP-Enhanced/blob/main/CAMBIOS-COMPLETOS-RAMP-ENHANCED.md")!)
             }
             LabeledContent("Kontakt a hlásenie chýb") {
                 Link("GitHub Issues", destination: URL(string: "https://github.com/Nrozas/RAMP-Enhanced/issues")!)

@@ -3,6 +3,13 @@
 Sections are copied verbatim into the Sparkle release notes (`app/scripts/release-app.sh` takes the
 `## <version>` block) and the GitHub release. Newest first.
 
+## 1.1.12
+
+- System language follows the ordered supported macOS preferences and falls back to English, independently of the inherited Slovak source catalog.
+- Added Spanish to the language picker, completed English/Spanish catalog coverage and localized Enhanced settings feedback.
+- Preserve legacy explicit language choices and refresh System selection on each launch. Interface language changes still require a restart.
+- Added a complete change inventory covering the custom localhost folder and all Enhanced features, tools and distribution changes.
+
 ## 1.1.11
 
 - Port profiles now validate and save HTTP, HTTPS, MySQL and Redis together; HTTPS follows 443/8443 automatically, with custom editing in the same section.

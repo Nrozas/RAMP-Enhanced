@@ -18,7 +18,7 @@ struct EnhancedSetupView: View {
                 if panel.runModal() == .OK, let url = panel.url { folder = url.path }
             }
             if let error { Text(error).foregroundStyle(.red).textSelection(.enabled) }
-            Button(saving ? "Preparando…" : "Guardar e iniciar instalación") {
+            Button(saving ? String(localized: "Preparando…") : String(localized: "Guardar e iniciar instalación")) {
                 saving = true
                 Task {
                     do {
@@ -69,15 +69,15 @@ struct EnhancedSettingsSection: View {
                         .font(.caption).foregroundStyle(.orange)
                 }
                 if app.hostsHelper.status != .enabled {
-                    Button(app.hostsHelper.status == .requiresApproval ? "Abrir aprobación en macOS…" : "Autorizar una vez…") {
+                    Button(app.hostsHelper.status == .requiresApproval ? String(localized: "Abrir aprobación en macOS…") : String(localized: "Autorizar una vez…")) {
                         perform(.domains) {
                             await app.hostsHelper.approve()
                             if let error = app.hostsHelper.approvalError { throw EnhancedError.message(error) }
                             if app.hostsHelper.status == .enabled {
                                 await app.syncHosts()
-                                notice = "Helper autorizado. Los cambios de dominios usarán este permiso."
+                                notice = String(localized: "Helper autorizado. Los cambios de dominios usarán este permiso.")
                             } else {
-                                notice = "Activa Ramp Enhanced en Ajustes del Sistema › General › Ítems de inicio y extensiones."
+                                notice = String(localized: "Activa Ramp Enhanced en Ajustes del Sistema › General › Ítems de inicio y extensiones.")
                             }
                         }
                     }
@@ -100,11 +100,11 @@ struct EnhancedSettingsSection: View {
                     perform {
                         let states = await app.stack.status()
                         guard states.values.allSatisfy({ $0 == .stopped }) else {
-                            throw EnhancedError.message("Detén todos los servicios antes de cambiar localhost.")
+                            throw EnhancedError.message(String(localized: "Detén todos los servicios antes de cambiar localhost."))
                         }
                         _ = try await app.stack.relocateLocalhost(to: folder, copyContents: migrate)
                         await app.reloadConfig()
-                        notice = "Carpeta guardada. El original se conserva. Los servicios siguen detenidos."
+                        notice = String(localized: "Carpeta guardada. El original se conserva. Los servicios siguen detenidos.")
                     }
                 }
                 feedback(for: .localhost)
@@ -126,7 +126,7 @@ struct EnhancedSettingsSection: View {
                 }
                 Button("Actualizar IP") { addresses = LocalNetwork.addresses() }
                 Button("Guardar LAN") {
-                    perform(.lan) { try await saveNetwork(.lan(lan)); notice = "LAN guardada. Los demás ajustes pendientes se conservan." }
+                    perform(.lan) { try await saveNetwork(.lan(lan)); notice = String(localized: "LAN guardada. Los demás ajustes pendientes se conservan.") }
                 }
                 feedback(for: .lan)
             }
@@ -148,7 +148,7 @@ struct EnhancedSettingsSection: View {
                 Button("Instalar confianza para mi usuario") {
                     perform(.https) {
                         try await LocalCertificates(paths: app.paths).trustForCurrentUser()
-                        notice = "CA añadida al llavero de inicio de sesión. Reinicia el navegador si es necesario."
+                        notice = String(localized: "CA añadida al llavero de inicio de sesión. Reinicia el navegador si es necesario.")
                     }
                 }
             } message: {
@@ -186,7 +186,7 @@ struct EnhancedSettingsSection: View {
             if !report.errors.isEmpty { throw EnhancedError.message(report.errors.values.joined(separator: "\n")) }
             if wasRunning && listenerChanged {
                 let state = await app.stack.start(.apache)
-                guard state.isRunning else { throw EnhancedError.message("Apache no pudo reiniciarse: \(state)") }
+                guard state.isRunning else { throw EnhancedError.message(String(format: String(localized: "Apache no pudo reiniciarse: %@"), String(describing: state))) }
             }
         } catch {
             if wasRunning && listenerChanged { await app.stack.stop(.apache) }

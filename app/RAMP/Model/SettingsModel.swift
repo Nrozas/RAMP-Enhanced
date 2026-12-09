@@ -147,7 +147,7 @@ final class SettingsModel {
         defer { isSaving = false }
         savedAt = nil
         let current = try? await app.configStore.load()
-        guard let current else { app.report(title: "Configuración", message: "No se pudo leer ramp.json."); return }
+        guard let current else { app.report(title: String(localized: "Configuración"), message: String(localized: "No se pudo leer ramp.json.")); return }
         let checks: [(Field, Int, Int, [String], String)] = [
             (.apachePort, v.apachePort, current.apache.port, current.apache.lanEnabled ? ["0.0.0.0"] : current.apache.listenAddresses, "Apache"),
             (.httpsPort, v.httpsPort, current.apache.httpsPort, current.apache.lanEnabled ? ["0.0.0.0"] : current.apache.listenAddresses, "HTTPS"),

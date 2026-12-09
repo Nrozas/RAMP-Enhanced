@@ -5,7 +5,8 @@ options:
   deploymentTarget:
     macOS: "27.0"
   createIntermediateGroups: true
-  # Slovak is the source language of the String Catalog (English = translation), plan 05-01.
+  # Keep the inherited Slovak catalog keys; English/Spanish are translated.
+  # System language selection is resolved explicitly with an English fallback.
   developmentLanguage: sk
 
 packages:
@@ -96,7 +97,7 @@ targets:
         INFOPLIST_KEY_LSUIElement: NO
         SWIFT_EMIT_LOC_STRINGS: YES
         LOCALIZATION_PREFERS_STRING_CATALOGS: YES
-        MARKETING_VERSION: "1.1.11"
+        MARKETING_VERSION: "1.1.12"
         CURRENT_PROJECT_VERSION: "$(RAMP_BUILD_NUMBER)"   # Distribution.xcconfig; release-app.sh --build
     scheme:
       testTargets: []

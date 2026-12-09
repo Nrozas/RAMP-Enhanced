@@ -24,10 +24,10 @@ final class HostsHelperModel {
 
     var statusText: String {
         switch status {
-        case .enabled: "Autorizado"
-        case .requiresApproval: "Pendiente de aprobación en macOS"
-        case .notRegistered: "Sin autorizar"
-        case .notFound: "Helper no disponible en esta aplicación"
+        case .enabled: String(localized: "Autorizado")
+        case .requiresApproval: String(localized: "Pendiente de aprobación en macOS")
+        case .notRegistered: String(localized: "Sin autorizar")
+        case .notFound: String(localized: "Helper no disponible en esta aplicación")
         }
     }
 

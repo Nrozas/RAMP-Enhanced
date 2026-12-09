@@ -60,7 +60,7 @@ final class ProjectOpener {
     func revealInFinder(_ path: String) throws(ProjectOpenerError) {
         let url = try existingFolder(path)
         guard NSWorkspace.shared.open(url) else {
-            throw ProjectOpenerError(title: "No se pudo abrir la carpeta", message: path)
+            throw ProjectOpenerError(title: String(localized: "No se pudo abrir la carpeta"), message: path)
         }
     }
 

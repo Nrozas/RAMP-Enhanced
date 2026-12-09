@@ -14,7 +14,7 @@ The app downloads the stack services separately from the upstream `getramp.net` 
 
 ## Changes from original RAMP
 
-Read the [Spanish comparison and experimental-release information](CAMBIOS-RESPECTO-A-RAMP.md), including direct download links and migration limitations. RAMP Enhanced is developed by [Nrozas](https://github.com/Nrozas), with credit to the original RAMP authors preserved.
+Read the [complete list of Enhanced changes (Spanish)](CAMBIOS-COMPLETOS-RAMP-ENHANCED.md), including the customizable localhost folder, languages, ports, HTTPS, LAN, domain permissions, migration and distribution. The [comparison and published-release information](CAMBIOS-RESPECTO-A-RAMP.md) includes direct download links and migration limitations. RAMP Enhanced is developed by [Nrozas](https://github.com/Nrozas), with credit to the original RAMP authors preserved.
 
 ## Features
 
@@ -22,6 +22,8 @@ Read the [Spanish comparison and experimental-release information](CAMBIOS-RESPE
 - HTTPS follows the port profile automatically: `443` for standard, `8443` for alternative, or an editable port in Custom. All four ports are validated and saved together.
 - Separate LAN and HTTPS settings sections. LAN permissions and certificate trust remain independent of the port profile.
 - Vhosts, PHP selection, project grouping, database tools and service management inherited from RAMP.
+- Choose a custom localhost folder in Settings, with an optional verified copy that preserves the original and rebases nested project roots.
+- System language selection follows supported macOS preferences, with English fallback. English, Spanish and Slovak can also be selected explicitly.
 - Finder opens the exact document root configured for a vhost.
 - Automatic local domain mapping in a dedicated `# RAMP ENHANCED BEGIN/END` hosts block. The original RAMP block is preserved.
 - Dedicated, code-signature-pinned hosts helper. Persistent approval requires a valid team-signed application/helper and macOS approval. If unavailable, domain updates use the per-operation administrator prompt.
@@ -59,7 +61,7 @@ Automatic upstream app updates are disabled. The fork must use its own signing k
 
 ## Release maintainers
 
-See [experimental release packaging](docs/RELEASING.md). The current source and downloadable experimental build are **1.1.11 (16)**. The earlier **1.1.6 (11)** experimental binary is retained in release history. Check the version/build in Settings when reporting an issue.
+See [experimental release packaging](docs/RELEASING.md). The current source and published experimental build are **1.1.12 (17)**. The earlier **1.1.6 (11)** experimental binary is retained in release history. Check the version/build in Settings when reporting an issue.
 
 ## License and attribution
 
